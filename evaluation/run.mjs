@@ -23,6 +23,7 @@ const { values } = parseArgs({
     dast: { type: 'string' },
     'skip-sast': { type: 'boolean', default: false },
     holdout: { type: 'boolean', default: false },
+    holdout2: { type: 'boolean', default: false },
   },
 });
 if (!values.aegiscode) {
@@ -70,7 +71,10 @@ if (!values['skip-sast']) {
   await sast.checkPrerequisites();
   // --holdout scans only the held-out apps (holdout/README.md), which were not used while the
   // rules were changed.
-  const targets = values.holdout
+  const H2 = path.join(HERE, 'holdout2', 'apps');
+  const targets = values.holdout2
+    ? ['dvws-node', 'DVSA', 'vuln-nodejs-app'].map((app) => [`holdout2-${app}`, path.join(H2, app)])
+    : values.holdout
     ? [
         ['holdout-vulnerable-node', path.join(HERE, 'holdout', 'apps', 'vulnerable-node')],
         ['holdout-vulnerable-node-seeds', path.join(HERE, 'holdout', 'apps', 'vulnerable-node', 'sast', 'seeds')],

@@ -215,6 +215,25 @@ function scoreHoldout(engine) {
   return Object.keys(out).length ? out : null;
 }
 summary.holdout = scoreHoldout('sast');
+// Held-out set 2 (holdout2/), scored like the public apps.
+const HOLDOUT2 = path.join(HERE, 'holdout2');
+const H2_APPS = ['dvws-node', 'DVSA', 'vuln-nodejs-app'];
+function scoreHoldout2(engine) {
+  const out = {};
+  for (const app of H2_APPS) {
+    const run = raw(`holdout2-${app}`, engine);
+    if (run) out[app] = scoreApp(app, run, HOLDOUT2);
+  }
+  return Object.keys(out).length ? out : null;
+}
+summary.holdout2 = scoreHoldout2('sast');
+summary.holdout2Tools = {};
+for (const [engine, label] of Object.entries({ 'semgrep-default': 'Semgrep p/default', njsscan: 'njsscan' })) {
+  const h = scoreHoldout2(engine);
+  if (h) summary.holdout2Tools[label] = h;
+}
+const h2Run = raw('holdout2-dvws-node', 'sast');
+if (h2Run) summary.holdout2Aegiscode = h2Run.aegiscode;
 summary.holdoutTools = {};
 for (const [engine, label] of Object.entries({ 'semgrep-default': 'Semgrep p/default', njsscan: 'njsscan' })) {
   const h = scoreHoldout(engine);
@@ -258,6 +277,7 @@ fs.writeFileSync(path.join(HERE, 'results', 'RESULTS.md'), renderMarkdown(summar
 const pending = [
   ...Object.entries(summary.apps),
   ...Object.entries(summary.holdout ?? {}).filter(([k]) => !k.includes('seeds')),
+  ...Object.entries(summary.holdout2 ?? {}),
 ].filter(([, a]) => a.untriaged?.length);
 for (const [app, a] of pending) console.log(`${app}: ${a.untriaged.length} findings still need triage (see summary.json)`);
 console.log('Wrote evaluation/results/summary.json and RESULTS.md');
@@ -384,6 +404,28 @@ function renderMarkdown(s) {
       out.push('| Seed | Class | Found |', '|---|---|---|');
       for (const x of h[sd].seeds) out.push(`| ${x.file.replace('sast/seeds/', '')} | ${x.class} | ${x.found ? 'yes' : '**no**'} |`);
       for (const c of h[sd].clean) out.push(`| ${c.file.replace('sast/seeds/', '')} | clean | ${c.findings ? `**${c.findings} finding(s)**` : 'no findings'} |`);
+      out.push('');
+    }
+  }
+  if (s.holdout2) {
+    const h = s.holdout2;
+    const tools = { AegisCode: h, ...s.holdout2Tools };
+    out.push('## Held-out apps, set 2 (not used while generalising the engines)', '');
+    if (s.holdout2Aegiscode) out.push(`Scanned with AegisCode \`${s.holdout2Aegiscode.commit.slice(0, 7)}\`${s.holdout2Aegiscode.dirty ? ' (with uncommitted changes)' : ''}. Protocol: holdout2/README.md.`, '');
+    out.push('| App: official items found | ' + Object.keys(tools).join(' | ') + ' |', '|---|' + Object.keys(tools).map(() => '---').join('|') + '|');
+    const tot = Object.fromEntries(Object.keys(tools).map((t) => [t, [0, 0]]));
+    for (const app of H2_APPS) {
+      if (!h[app]) continue;
+      out.push(`| ${app} | ${Object.entries(tools).map(([t, x]) => { const a = x[app]; if (!a) return 'n/a'; tot[t][0] += a.officialList.found; tot[t][1] += a.officialList.inScope; return `${a.officialList.found} / ${a.officialList.inScope} (${pct(a.officialList.recall)})`; }).join(' | ')} |`);
+    }
+    out.push(`| **All** | ${Object.values(tot).map(([f, n]) => `**${f} / ${n} (${pct(n ? f / n : null)})**`).join(' | ')} |`, '');
+    for (const app of H2_APPS) {
+      const a = h[app];
+      if (!a) continue;
+      const f = a.findings;
+      out.push(`**${app} (AegisCode):** ${f.inScope} in-scope findings, ${f.matchingOfficialList} on official items, ${f.realButUnlisted} real but unlisted, ${f.falsePositive} false positives${f.untriaged ? `, ${f.untriaged} not yet triaged` : ''}; precision ${pct(f.precision)}.`, '');
+      out.push('| Id | Class | Found |', '|---|---|---|');
+      for (const v of a.vulnerabilities) out.push(`| ${v.id} | ${v.class} | ${v.found ? 'yes' : '**no**'} |`);
       out.push('');
     }
   }

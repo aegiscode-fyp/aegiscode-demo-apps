@@ -41,6 +41,30 @@
         "^exploits/"
       ],
       "why": "exploits/ holds the attack scripts, not the app."
+    },
+    "dvws-node": {
+      "exclude": [
+        "^fixtures/",
+        "^scripts/",
+        "^docs/",
+        "^public/"
+      ],
+      "why": "fixtures/ and scripts/ seed the lab; docs/ is documentation; public/ holds built front-end bundles and uploads."
+    },
+    "DVSA": {
+      "exclude": [
+        "^scripts/",
+        "^client/build/"
+      ],
+      "why": "scripts/ deploys the stack; client/build/ is the built front end."
+    },
+    "vuln-nodejs-app": {
+      "exclude": [
+        "^solutions/",
+        "^assets/",
+        "^vuln_react_app/build/"
+      ],
+      "why": "solutions/ is the walkthrough; assets/ holds third-party front-end libraries; the React build output is generated."
     }
   }
 }
