@@ -1,0 +1,436 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/apps/NodeGoat",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T18:10:06.918Z",
+  "durationMs": 14573,
+  "findings": [
+    {
+      "findingId": "4b581454ec64835b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/e2e-test.yml",
+        "line": 16
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "0e8e2c33a0b1a76b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/e2e-test.yml",
+        "line": 21
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "82a7bea3ffb391cc",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/e2e-test.yml",
+        "line": 26
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "a4560a4522810a87",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/e2e-test.yml",
+        "line": 58
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "63e63ea8919119b3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/lint.yml",
+        "line": 16
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "ef59b7c3d0c198da",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/lint.yml",
+        "line": 21
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "2774e114f70b8820",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 32
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "145b8f831c034776",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 32
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "c3c20f20c65f8f37",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 33
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "e96b01350333bfbd",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 33
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "b03ad50e4234a764",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 34
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "6c665e4f6c055fd6",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 34
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "9af1fc8c60786b9f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "app/routes/index.js",
+        "line": 72
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+      "cwe": "CWE-601",
+      "message": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website."
+    },
+    {
+      "findingId": "5aa1eb7b8ae8c7f7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/benefits.html",
+        "line": 54
+      },
+      "ruleId": "rules.python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+    },
+    {
+      "findingId": "801689ce2db00fad",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/login.html",
+        "line": 107
+      },
+      "ruleId": "rules.python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+    },
+    {
+      "findingId": "1908afb0f60c673c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/memos.html",
+        "line": 15
+      },
+      "ruleId": "rules.python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+    },
+    {
+      "findingId": "ef7a42d1018a04f1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/tutorial/a2.html",
+        "line": 207
+      },
+      "ruleId": "rules.html.security.plaintext-http-link.plaintext-http-link",
+      "cwe": "CWE-319",
+      "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+    },
+    {
+      "findingId": "28014f44e09ec0bd",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/tutorial/a2.html",
+        "line": 209
+      },
+      "ruleId": "rules.html.security.plaintext-http-link.plaintext-http-link",
+      "cwe": "CWE-319",
+      "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+    },
+    {
+      "findingId": "73f6e9c1ace6b623",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/tutorial/a2.html",
+        "line": 210
+      },
+      "ruleId": "rules.html.security.plaintext-http-link.plaintext-http-link",
+      "cwe": "CWE-319",
+      "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+    },
+    {
+      "findingId": "c8a566911dea3bba",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/tutorial/a5.html",
+        "line": 50
+      },
+      "ruleId": "rules.html.security.plaintext-http-link.plaintext-http-link",
+      "cwe": "CWE-319",
+      "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+    },
+    {
+      "findingId": "299f141142f23697",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/views/tutorial/a5.html",
+        "line": 51
+      },
+      "ruleId": "rules.html.security.plaintext-http-link.plaintext-http-link",
+      "cwe": "CWE-319",
+      "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+    },
+    {
+      "findingId": "8e72dce3d9a22dce",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "artifacts/cert/server.key",
+        "line": 1
+      },
+      "ruleId": "rules.generic.secrets.security.detected-private-key.detected-private-key",
+      "cwe": "CWE-798",
+      "message": "Private Key detected. This is a sensitive credential and should not be hardcoded here. Instead, store this in a separate, private file."
+    },
+    {
+      "findingId": "e0e4f4c40c6eb7ee",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 19
+      },
+      "ruleId": "rules.generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+      "cwe": "CWE-798",
+      "message": "bcrypt hash detected"
+    },
+    {
+      "findingId": "1428930f05038348",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 28
+      },
+      "ruleId": "rules.generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+      "cwe": "CWE-798",
+      "message": "bcrypt hash detected"
+    },
+    {
+      "findingId": "098b6f8644257938",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 36
+      },
+      "ruleId": "rules.generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+      "cwe": "CWE-798",
+      "message": "bcrypt hash detected"
+    },
+    {
+      "findingId": "2cbd59c11c9df8c6",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 13
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'mongo' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "25c28fa93701754f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 13
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'mongo' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "1a07dd287b85da8e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 15
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "d61cc04507e4cda6",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-default-name",
+      "cwe": "CWE-522",
+      "message": "Don’t use the default session cookie name Using the default session cookie name can open your app to attacks. The security issue posed is similar to X-Powered-By: a potential attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "9516c2530332a627",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "1c21517ea48d8f2c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+    },
+    {
+      "findingId": "cbe051864f88a356",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-httponly",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `httpOnly` not set. It ensures the cookie is sent only over HTTP(S), not client JavaScript, helping to protect against cross-site scripting attacks."
+    },
+    {
+      "findingId": "c809beb69226bfa2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "6395eb0b1f249cb0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "85da9638316e6a1b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 145
+      },
+      "ruleId": "rules.problem-based-packs.insecure-transport.js-node.using-http-server.using-http-server",
+      "cwe": "CWE-319",
+      "message": "Checks for any usage of http servers instead of https servers. Encourages the usage of https protocol instead of http, which does not have TLS and is therefore unencrypted. Using http can lead to man-in-the-middle attacks in which the attacker is able to read sensitive information."
+    }
+  ]
+}

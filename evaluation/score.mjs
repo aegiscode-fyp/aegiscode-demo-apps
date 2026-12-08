@@ -187,6 +187,36 @@ for (const app of ['juice-shop', 'nodegoat', 'dvna']) {
   summary.timings[`${app} SAST`] = run.durationMs;
 }
 
+// ---------- Comparison with other SAST tools (compare/run-tools.mjs) ----------
+// Every tool is scored with the same ground truth, scope and matching. On the public apps only
+// recall against the official list is compared: the other tools' extra findings are not triaged.
+const TOOLS = { sast: 'AegisCode', 'semgrep-default': 'Semgrep p/default', njsscan: 'njsscan' };
+const compare = { benchmark: {}, apps: {}, timings: {} };
+for (const [tool, label] of Object.entries(TOOLS)) {
+  const bench = raw('benchmark', tool);
+  if (bench) {
+    const b = scoreBenchmark(bench, 'SAST');
+    compare.benchmark[label] = { overall: b.overall, bySet: b.bySet, byClass: b.byClass, perCase: b.perCase };
+    compare.timings[label] = { benchmark: bench.durationMs };
+  }
+  for (const app of ['juice-shop', 'nodegoat', 'dvna']) {
+    const run = raw(app, tool);
+    if (!run) continue;
+    const a = scoreApp(app, run);
+    compare.apps[app] ??= {};
+    compare.apps[app][label] = {
+      found: a.officialList.found,
+      inScope: a.officialList.inScope,
+      recall: a.officialList.recall,
+      findingsInScope: a.findings.inScope,
+      findingsInClasses: run.findings.filter((f) => f.vulnerabilityType !== 'other').length,
+      vulnerabilities: Object.fromEntries(a.vulnerabilities.map((v) => [v.id, v.inScope ? v.found : null])),
+    };
+    (compare.timings[label] ??= {})[app] = run.durationMs;
+  }
+}
+if (Object.keys(compare.benchmark).length > 1) summary.compare = compare;
+
 fs.writeFileSync(path.join(HERE, 'results', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 fs.writeFileSync(path.join(HERE, 'results', 'RESULTS.md'), renderMarkdown(summary));
 const pending = Object.entries(summary.apps).filter(([, a]) => a.untriaged.length);
@@ -257,8 +287,43 @@ function renderMarkdown(s) {
     }
     out.push('');
   }
+  if (s.compare) {
+    const c = s.compare;
+    out.push('## Comparison with other SAST tools', '');
+    out.push('Same ground truth, scope and matching for every tool. Other tools\' findings get a class from their CWE (`compare/cwe-classes.json`).', '');
+    out.push('### Benchmark (OSV + CWE sets)', '', head);
+    for (const [tool, b] of Object.entries(c.benchmark)) out.push(row(`**${tool}**`, b.overall));
+    for (const set of ['osv', 'cwe']) {
+      out.push('', `${set.toUpperCase()} set:`, '', head);
+      for (const [tool, b] of Object.entries(c.benchmark)) if (b.bySet[set]) out.push(row(tool, b.bySet[set]));
+    }
+    const classes = [...new Set(Object.values(c.benchmark).flatMap((b) => Object.keys(b.byClass)))].sort();
+    const tools = Object.keys(c.benchmark);
+    out.push('', 'Recall / FPR by class:', '', `| Class | ${tools.join(' | ')} |`, `|---|${tools.map(() => '---').join('|')}|`);
+    for (const k of classes) {
+      out.push(`| ${k} | ${tools.map((t) => { const m = c.benchmark[t].byClass[k]; return m ? `${pct(m.recall)} / ${pct(m.fpr)}` : 'n/a'; }).join(' | ')} |`);
+    }
+    out.push('', '### Public apps: official vulnerabilities found', '');
+    for (const [app, byTool] of Object.entries(c.apps)) {
+      const ts = Object.keys(byTool);
+      out.push(`**${app}**`, '', `| | ${ts.join(' | ')} |`, `|---|${ts.map(() => '---').join('|')}|`);
+      out.push(`| Found | ${ts.map((t) => `${byTool[t].found} / ${byTool[t].inScope} (${pct(byTool[t].recall)})`).join(' | ')} |`);
+      out.push(`| Findings in the 12 classes | ${ts.map((t) => byTool[t].findingsInClasses).join(' | ')} |`);
+      for (const id of Object.keys(byTool[ts[0]].vulnerabilities)) {
+        if (byTool[ts[0]].vulnerabilities[id] === null) continue;
+        out.push(`| ${id} | ${ts.map((t) => (byTool[t].vulnerabilities[id] ? 'yes' : '—')).join(' | ')} |`);
+      }
+      out.push('');
+    }
+  }
   out.push('## Scan time', '', '| Scan | Seconds |', '|---|---|');
   for (const [k, ms] of Object.entries(s.timings)) out.push(`| ${k} | ${(ms / 1000).toFixed(1)} |`);
+  if (s.compare) {
+    for (const [tool, t] of Object.entries(s.compare.timings)) {
+      if (tool === 'AegisCode') continue;
+      for (const [target, ms] of Object.entries(t)) out.push(`| ${target} ${tool} | ${(ms / 1000).toFixed(1)} |`);
+    }
+  }
   out.push('');
   return out.join('\n');
 }

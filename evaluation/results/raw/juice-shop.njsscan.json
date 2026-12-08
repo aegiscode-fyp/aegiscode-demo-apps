@@ -1,0 +1,10 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/apps/juice-shop",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T18:10:49.275Z",
+  "durationMs": 28208,
+  "findings": []
+}

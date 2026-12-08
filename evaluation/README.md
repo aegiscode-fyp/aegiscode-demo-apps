@@ -98,6 +98,33 @@ Official lists are not complete, so some findings will not match any listed item
 finding is checked by hand and recorded as a real issue missing from the list, or as a false
 positive. The triage lives next to the results, so anyone can review the decisions.
 
+## Comparison with other tools
+
+`compare/run-tools.mjs` runs two other SAST tools on the same benchmark and apps:
+
+| Tool | What it is | How it runs |
+|---|---|---|
+| Semgrep `p/default` | Semgrep's own recommended ruleset (1,073 rules, 252 for JavaScript) | Same Semgrep image (1.185.0) and flags as AegisCode, offline, so only the rules differ. The ruleset is downloaded once into `compare/.cache/` (not committed, under the Semgrep Rules License); its SHA-256 is recorded with the results. |
+| [njsscan](https://github.com/ajinabraham/njsscan) 1.0.2 | A SAST tool for Node.js, built on Semgrep and regex rules | Official `opensecurity/njsscan` Docker image, offline. Its image digest is recorded. |
+
+```bash
+node evaluation/compare/run-tools.mjs
+node evaluation/score.mjs
+```
+
+Every tool is scored with the same ground truth, scope and matching. Other tools name their
+findings by CWE, so `compare/cwe-classes.json` maps CWE ids to AegisCode's 12 classes. A few
+rules are mapped by name, because their CWE is too broad: cookie-flag rules filed under CWE-522,
+and Semgrep's JWT decode rule under CWE-345. Findings with no mapped class are counted as
+"other" and not scored. On the public apps only recall against the official list is compared,
+because the other tools' extra findings were not triaged.
+
+Known limits of the comparison:
+
+- njsscan scans `.js` files only, so it finds nothing in Juice Shop, which is TypeScript.
+- AegisCode's CWE set was written by the same people who wrote AegisCode's rules. The OSV set and
+  the public apps are the fairer comparison.
+
 ## Results
 
 The latest scores are in [results/RESULTS.md](results/RESULTS.md); the full numbers, with every

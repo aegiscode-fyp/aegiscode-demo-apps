@@ -119,6 +119,108 @@ DAST findings that no scored case explains:
 | dvna | DV-08 | open-redirect | yes |
 | dvna | DV-09 | code-injection | out of scope |
 
+## Comparison with other SAST tools
+
+Same ground truth, scope and matching for every tool. Other tools' findings get a class from their CWE (`compare/cwe-classes.json`).
+
+### Benchmark (OSV + CWE sets)
+
+| | TP | FN | FP | TN | Recall (TPR) | Precision | F1 | FPR | Score (TPR−FPR) |
+|---|---|---|---|---|---|---|---|---|---|
+| **AegisCode** | 42 | 3 | 16 | 29 | 93.3% | 72.4% | 0.82 | 35.6% | 0.58 |
+| **Semgrep p/default** | 17 | 28 | 4 | 41 | 37.8% | 81.0% | 0.52 | 8.9% | 0.29 |
+| **njsscan** | 19 | 26 | 5 | 40 | 42.2% | 79.2% | 0.55 | 11.1% | 0.31 |
+
+OSV set:
+
+| | TP | FN | FP | TN | Recall (TPR) | Precision | F1 | FPR | Score (TPR−FPR) |
+|---|---|---|---|---|---|---|---|---|---|
+| AegisCode | 6 | 3 | 3 | 6 | 66.7% | 66.7% | 0.67 | 33.3% | 0.33 |
+| Semgrep p/default | 4 | 5 | 2 | 7 | 44.4% | 66.7% | 0.53 | 22.2% | 0.22 |
+| njsscan | 3 | 6 | 1 | 8 | 33.3% | 75.0% | 0.46 | 11.1% | 0.22 |
+
+CWE set:
+
+| | TP | FN | FP | TN | Recall (TPR) | Precision | F1 | FPR | Score (TPR−FPR) |
+|---|---|---|---|---|---|---|---|---|---|
+| AegisCode | 36 | 0 | 13 | 23 | 100.0% | 73.5% | 0.85 | 36.1% | 0.64 |
+| Semgrep p/default | 13 | 23 | 2 | 34 | 36.1% | 86.7% | 0.51 | 5.6% | 0.31 |
+| njsscan | 16 | 20 | 4 | 32 | 44.4% | 80.0% | 0.57 | 11.1% | 0.33 |
+
+Recall / FPR by class:
+
+| Class | AegisCode | Semgrep p/default | njsscan |
+|---|---|---|---|
+| code-injection | 100.0% / 0.0% | 80.0% / 20.0% | 80.0% / 0.0% |
+| command-injection | 100.0% / 0.0% | 100.0% / 0.0% | 66.7% / 0.0% |
+| hardcoded-secret | 100.0% / 0.0% | 33.3% / 0.0% | 33.3% / 0.0% |
+| insecure-auth-config | 100.0% / 0.0% | 33.3% / 0.0% | 0.0% / 0.0% |
+| nosql-injection | 100.0% / 66.7% | 0.0% / 0.0% | 66.7% / 33.3% |
+| open-redirect | 100.0% / 100.0% | 0.0% / 0.0% | 66.7% / 33.3% |
+| path-traversal | 100.0% / 75.0% | 75.0% / 50.0% | 25.0% / 25.0% |
+| prototype-pollution | 75.0% / 50.0% | 0.0% / 0.0% | 0.0% / 0.0% |
+| sql-injection | 75.0% / 25.0% | 25.0% / 0.0% | 0.0% / 0.0% |
+| ssrf | 100.0% / 100.0% | 0.0% / 0.0% | 40.0% / 0.0% |
+| weak-crypto | 75.0% / 0.0% | 25.0% / 0.0% | 50.0% / 0.0% |
+| xss | 100.0% / 0.0% | 75.0% / 25.0% | 75.0% / 50.0% |
+
+### Public apps: official vulnerabilities found
+
+**juice-shop**
+
+| | AegisCode | Semgrep p/default | njsscan |
+|---|---|---|---|
+| Found | 8 / 20 (40.0%) | 5 / 20 (25.0%) | 0 / 20 (0.0%) |
+| Findings in the 12 classes | 108 | 45 | 0 |
+| JS-01 | yes | yes | — |
+| JS-02 | yes | yes | — |
+| JS-03 | — | — | — |
+| JS-04 | yes | — | — |
+| JS-05 | yes | — | — |
+| JS-06 | — | — | — |
+| JS-07 | yes | yes | — |
+| JS-08 | — | — | — |
+| JS-09 | — | — | — |
+| JS-10 | — | — | — |
+| JS-11 | — | — | — |
+| JS-12 | — | — | — |
+| JS-13 | — | — | — |
+| JS-14 | — | yes | — |
+| JS-15 | — | — | — |
+| JS-16 | — | yes | — |
+| JS-17 | yes | — | — |
+| JS-18 | — | — | — |
+| JS-19 | yes | — | — |
+| JS-20 | yes | — | — |
+
+**nodegoat**
+
+| | AegisCode | Semgrep p/default | njsscan |
+|---|---|---|---|
+| Found | 5 / 6 (83.3%) | 3 / 6 (50.0%) | 4 / 6 (66.7%) |
+| Findings in the 12 classes | 14 | 13 | 24 |
+| NG-01 | yes | yes | yes |
+| NG-02 | yes | — | — |
+| NG-03 | yes | — | — |
+| NG-04 | — | yes | yes |
+| NG-05 | yes | yes | yes |
+| NG-06 | yes | — | yes |
+
+**dvna**
+
+| | AegisCode | Semgrep p/default | njsscan |
+|---|---|---|---|
+| Found | 8 / 8 (100.0%) | 6 / 8 (75.0%) | 4 / 8 (50.0%) |
+| Findings in the 12 classes | 20 | 13 | 12 |
+| DV-01 | yes | yes | — |
+| DV-02 | yes | — | — |
+| DV-03 | yes | — | — |
+| DV-04 | yes | yes | — |
+| DV-05 | yes | yes | yes |
+| DV-06 | yes | yes | yes |
+| DV-07 | yes | yes | yes |
+| DV-08 | yes | yes | yes |
+
 ## Scan time
 
 | Scan | Seconds |
@@ -128,3 +230,11 @@ DAST findings that no scored case explains:
 | juice-shop SAST | 12.8 |
 | nodegoat SAST | 3.1 |
 | dvna SAST | 3.0 |
+| benchmark Semgrep p/default | 14.4 |
+| juice-shop Semgrep p/default | 25.1 |
+| nodegoat Semgrep p/default | 14.6 |
+| dvna Semgrep p/default | 14.5 |
+| benchmark njsscan | 13.3 |
+| juice-shop njsscan | 28.2 |
+| nodegoat njsscan | 8.9 |
+| dvna njsscan | 6.7 |

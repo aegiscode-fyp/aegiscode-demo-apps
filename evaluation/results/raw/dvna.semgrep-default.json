@@ -1,0 +1,292 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/apps/dvna",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T18:10:21.491Z",
+  "durationMs": 14472,
+  "findings": [
+    {
+      "findingId": "1538b2891e4d3ab3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "Dockerfile",
+        "line": 13
+      },
+      "ruleId": "rules.dockerfile.security.missing-user.missing-user",
+      "cwe": "CWE-250",
+      "message": "By not specifying a USER, a program in the container may run as 'root'. This is a security hazard. If an attacker can control a process running as root, they may have control over the container. Ensure that the last USER in a Dockerfile is a USER other than 'root'."
+    },
+    {
+      "findingId": "7bb20e274fce360f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "config/db.js",
+        "line": 1
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-enforce-tls.sequelize-enforce-tls",
+      "cwe": "CWE-319",
+      "message": "If TLS is disabled on server side (Postgresql server), Sequelize establishes connection without TLS and no error will be thrown. To prevent MITN (Man In The Middle) attack, TLS must be enforce by Sequelize. Set \"ssl: true\" or define settings \"ssl: {...}\""
+    },
+    {
+      "findingId": "234436dcafa755ab",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "fc970feb72becdd4",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 188
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+      "cwe": "CWE-601",
+      "message": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website."
+    },
+    {
+      "findingId": "aa2b3db16f6ea3c8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 218
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "34bb4edbc35d540a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 235
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-libxml-noent.express-libxml-noent",
+      "cwe": "CWE-611",
+      "message": "The libxml library processes user-input with the `noent` attribute is set to `true` which can lead to being vulnerable to XML External Entities (XXE) type attacks. It is recommended to set `noent` to `false` when using this feature to ensure you are protected."
+    },
+    {
+      "findingId": "98b3bd3991c5ff0a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 18
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'mysql-db' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "2841edcd371a8ade",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 18
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'mysql-db' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "e74d4f2b849c2a2f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "models/index.js",
+        "line": 43
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "75cada6b6cb6746d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "393acf07fcce2338",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-default-name",
+      "cwe": "CWE-522",
+      "message": "Don’t use the default session cookie name Using the default session cookie name can open your app to attacks. The security issue posed is similar to X-Powered-By: a potential attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "36dadbe8f2aa76cf",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "a0ed85d8dc49a379",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+    },
+    {
+      "findingId": "d4f202d53d2d75bd",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-httponly",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `httpOnly` not set. It ensures the cookie is sent only over HTTP(S), not client JavaScript, helping to protect against cross-site scripting attacks."
+    },
+    {
+      "findingId": "a7330dc51a558092",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "0b83a707b177d054",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "cee813eb05f6d574",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "server.js",
+        "line": 24
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-session-hardcoded-secret.express-session-hardcoded-secret",
+      "cwe": "CWE-798",
+      "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+    },
+    {
+      "findingId": "156a5e3ca928d33d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 20
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "2f395cd736a2fa7b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 49
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "020ff07b7006fed0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 50
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "4ef9a4b366392527",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 51
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "53a426e382538d17",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 52
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "b186495f637bce0b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 53
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    }
+  ]
+}

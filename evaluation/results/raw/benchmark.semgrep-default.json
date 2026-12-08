@@ -1,0 +1,556 @@
+{
+  "engine": "semgrep-default",
+  "target": "benchmark",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T18:09:27.354Z",
+  "durationMs": 14412,
+  "findings": [
+    {
+      "findingId": "4d4fe015443fc047",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "cases/cwe/AUTH-01-jwt-decode/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.jsonwebtoken.security.audit.jwt-decode-without-verify.jwt-decode-without-verify",
+      "cwe": "CWE-345",
+      "message": "Detected the decoding of a JWT token without a verify step. JWT tokens must be verified before use, otherwise the token's integrity is unknown. This means a malicious actor could forge a JWT token with any claims. Call '.verify()' before using the token."
+    },
+    {
+      "findingId": "571a4f1ec84de6f5",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "cases/cwe/CMDI-01-ping-exec/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.lang.security.detect-child-process.detect-child-process",
+      "cwe": "CWE-78",
+      "message": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. "
+    },
+    {
+      "findingId": "459904418085a8dc",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "cases/cwe/CMDI-02-git-log/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.lang.security.detect-child-process.detect-child-process",
+      "cwe": "CWE-78",
+      "message": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. "
+    },
+    {
+      "findingId": "c7a2dc50cc6cd71f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "cases/cwe/CMDI-03-spawn-shell/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.lang.security.audit.spawn-shell-true.spawn-shell-true",
+      "cwe": "CWE-78",
+      "message": "Found '$SPAWN' with '{shell: true}'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use '{shell: false}' instead."
+    },
+    {
+      "findingId": "61929ce49e5fa414",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-01-eval-calculator/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "dac890ff2ae18811",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-01-eval-calculator/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "c17f3ab2e87eb2fe",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-03-vm-rules/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.express.security.express-vm-injection.express-vm-injection",
+      "cwe": "CWE-94",
+      "message": "Make sure that unverified user data can not reach `vm`."
+    },
+    {
+      "findingId": "974d72f99690db50",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "cases/cwe/CRYPTO-01-md5-password/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.lang.security.audit.md5-used-as-password.md5-used-as-password",
+      "cwe": "CWE-327",
+      "message": "It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function such as bcrypt. You can use the `bcrypt` node.js package."
+    },
+    {
+      "findingId": "fffe7c4472eecbfe",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "f113bbc9a64f9598",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "5da2a3e75a1f58a1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
+        "line": 13
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "bc7a820b749de56e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
+        "line": 13
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "df19146fe7c166a7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-03-write-note/vulnerable/route.js",
+        "line": 14
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "65353aea3b2801e7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-03-write-note/vulnerable/route.js",
+        "line": 14
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "61c36b1ac4ffe208",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+      "cwe": "CWE-798",
+      "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+    },
+    {
+      "findingId": "bc6090fcc87f2501",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-default-name",
+      "cwe": "CWE-522",
+      "message": "Don’t use the default session cookie name Using the default session cookie name can open your app to attacks. The security issue posed is similar to X-Powered-By: a potential attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "67ec8cbcd029a099",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "8b35c4db60c1ec29",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+    },
+    {
+      "findingId": "e5945ae150f2bed9",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "be8080fba59693c2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "688b5dfbb3624185",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-default-name",
+      "cwe": "CWE-522",
+      "message": "Don’t use the default session cookie name Using the default session cookie name can open your app to attacks. The security issue posed is similar to X-Powered-By: a potential attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "79a92185aed8f62e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "80057031fa133655",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+    },
+    {
+      "findingId": "e628f1c044fc9a01",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "bf8664b6f5fbc210",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "9444b6e0b87ddcd1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-session-hardcoded-secret.express-session-hardcoded-secret",
+      "cwe": "CWE-798",
+      "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+    },
+    {
+      "findingId": "f4a506e92c68dcfa",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "cases/cwe/SQLI-03-sequelize-raw/vulnerable/route.js",
+        "line": 16
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "e2a65edb438d3d45",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SSRF-01-http-get/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.problem-based-packs.insecure-transport.js-node.using-http-server.using-http-server",
+      "cwe": "CWE-319",
+      "message": "Checks for any usage of http servers instead of https servers. Encourages the usage of https protocol instead of http, which does not have TLS and is therefore unencrypted. Using http can lead to man-in-the-middle attacks in which the attacker is able to read sensitive information."
+    },
+    {
+      "findingId": "b0feb1b8f42f10ce",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/safe/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+      "cwe": "CWE-79",
+      "message": "User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a sanitization library such as DOMPurify to sanitize the HTML within."
+    },
+    {
+      "findingId": "703480f84ed3d762",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/safe/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "4597a55215b4d967",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/vulnerable/route.js",
+        "line": 9
+      },
+      "ruleId": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+      "cwe": "CWE-79",
+      "message": "User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a sanitization library such as DOMPurify to sanitize the HTML within."
+    },
+    {
+      "findingId": "49d007b537baee16",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/vulnerable/route.js",
+        "line": 9
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "e327acba5882616c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-02-ejs-unescaped/vulnerable/views/guestbook.ejs",
+        "line": 6
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "22fcdb6d7866d75a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/osv/V006-node-serialize/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "8fdb1cc86a6cfa85",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/osv/V009-ejs/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.express-insecure-template-usage.express-insecure-template-usage",
+      "cwe": "CWE-1336",
+      "message": "User data from `req` is being compiled into the template, which can lead to a Server Side Template Injection (SSTI) vulnerability."
+    },
+    {
+      "findingId": "ca7c777a656f49ea",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V009-ejs/safe/route.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "311712946970d4ef",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.express-insecure-template-usage.express-insecure-template-usage",
+      "cwe": "CWE-1336",
+      "message": "User data from `req` is being compiled into the template, which can lead to a Server Side Template Injection (SSTI) vulnerability."
+    },
+    {
+      "findingId": "5170ec5441d7303d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.res-render-injection.res-render-injection",
+      "cwe": "CWE-706",
+      "message": "User controllable data `req` enters `res.render(...)` this can lead to the loading of other HTML/templating pages that they may not be authorized to render. An attacker may attempt to use directory traversal techniques e.g. `../folder/index` to access other HTML pages on the file system. Where possible, do not allow users to define what should be  loaded in res.render or use an allow list for the existing application."
+    },
+    {
+      "findingId": "c5e873145b0992da",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "4851df125bcf3b3a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/osv/V013-jszip/safe/route.js",
+        "line": 18
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "a651e6c625bb912a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/osv/V013-jszip/safe/route.js",
+        "line": 18
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "1469aef744df5efe",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/osv/V013-jszip/vulnerable/route.js",
+        "line": 18
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "9fc2710e6b6a9739",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/osv/V013-jszip/vulnerable/route.js",
+        "line": 18
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "f779a7f9eab61a4a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V023-marked/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "1a07dd287b85da8e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 15
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    }
+  ]
+}

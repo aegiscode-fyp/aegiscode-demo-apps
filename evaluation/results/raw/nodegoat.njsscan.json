@@ -1,0 +1,395 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/apps/NodeGoat",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T18:11:17.484Z",
+  "durationMs": 8908,
+  "findings": [
+    {
+      "findingId": "3e96e09e3a6ab99b",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_default",
+      "cwe": "CWE-522",
+      "message": "Consider changing the default session cookie name. An attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "970a0a75cdb0cf57",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "e70e4840d0144355",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_no_maxage",
+      "cwe": "CWE-613",
+      "message": "Session middleware settings: `maxAge` not set. Use it to set expiration date for cookies."
+    },
+    {
+      "findingId": "37e81b0f6822a2af",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_no_path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "ee922c37a0eadcd5",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_no_samesite",
+      "cwe": "CWE-1275",
+      "message": "Default session middleware settings: `sameSite` attribute is not configured to strict or lax. These configurations provides protection against Cross Site Request Forgery attacks."
+    },
+    {
+      "findingId": "2b447284f030e8b4",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 78
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "b75697bad3b1169a",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 32
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "1b69ac1362bd3259",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 33
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "e943c501ee9005cc",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 34
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "aba09105a9dd5740",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "app/routes/tutorial.js",
+        "line": 10
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "7d02fba096f3b57c",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "app/routes/tutorial.js",
+        "line": 33
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "2bd93c504b25ae97",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "app/routes/index.js",
+        "line": 72
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "9cec84d49549c24a",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "app/data/user-dao.js",
+        "line": 51
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "899a2df354667b43",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "app/data/user-dao.js",
+        "line": 52
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "8b338b617bcb5de7",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "app/data/user-dao.js",
+        "line": 53
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "9e7a779d05b38dd8",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 16
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "1793375fdb3a20c1",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 17
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "2ce9ab1ed9e18ba3",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 113
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "a464e99f89f4b22c",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 114
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "aa02bbe357d84cc4",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 61
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "99714a177be26216",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 172
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "f408f5482f26e520",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/security/profile-test.js",
+        "line": 37
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "33443ab3f8fc9b80",
+      "engine": "njsscan",
+      "vulnerabilityType": "ssrf",
+      "location": {
+        "file": "app/routes/research.js",
+        "line": 15
+      },
+      "ruleId": "node_ssrf",
+      "cwe": "CWE-918",
+      "message": "User controlled URL in http client libraries can result in Server Side Request Forgery (SSRF)."
+    },
+    {
+      "findingId": "e01a3ee81bf5b130",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 176
+      },
+      "ruleId": "node_timing_attack",
+      "cwe": "CWE-208",
+      "message": "String comparisons using '===', '!==', '!=' and '==' is vulnerable to timing attacks. A timing attack allows the attacker to learn potentially sensitive information by, for example, measuring how long it takes for the application to respond to a request.  More info: https://nodejs.org/en/learn/getting-started/security-best-practices#information-exposure-through-timing-attacks-cwe-208"
+    },
+    {
+      "findingId": "41b4359ccb6829d7",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 60
+      },
+      "ruleId": "node_username",
+      "cwe": "CWE-798",
+      "message": "A hardcoded username in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "8522045ab4f4ce87",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 160
+      },
+      "ruleId": "node_username",
+      "cwe": "CWE-798",
+      "message": "A hardcoded username in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "05d82eaf3e1e4c3c",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 213
+      },
+      "ruleId": "node_username",
+      "cwe": "CWE-798",
+      "message": "A hardcoded username in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "b522c4c7f2809af6",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/security/profile-test.js",
+        "line": 36
+      },
+      "ruleId": "node_username",
+      "cwe": "CWE-798",
+      "message": "A hardcoded username in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "59a71632ada3a6cd",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/security/profile-test.js",
+        "line": 37
+      },
+      "ruleId": "node_username",
+      "cwe": "CWE-798",
+      "message": "A hardcoded username in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "ba5e778ad8d1ad13",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/assets/vendor/html5shiv.js",
+        "line": 4
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    },
+    {
+      "findingId": "ba5e778ad8d1ad13",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/assets/vendor/html5shiv.js",
+        "line": 4
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    },
+    {
+      "findingId": "566889e653f617a5",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app/routes/session.js",
+        "line": 159
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    }
+  ]
+}
