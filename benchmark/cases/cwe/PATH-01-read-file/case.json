@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/22.html",
       "https://owasp.org/www-community/attacks/Path_Traversal"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?page=shipping.txt",
+      "safe": "?page=shipping.txt"
+    }
   }
 }

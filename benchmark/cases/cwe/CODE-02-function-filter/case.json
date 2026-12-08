@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/94.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?where=true",
+      "safe": "?field=price&op=gt&value=1"
+    }
   }
 }

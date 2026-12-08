@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/918.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?url=https://example.com/",
+      "safe": "?url=https://example.com/"
+    }
   }
 }

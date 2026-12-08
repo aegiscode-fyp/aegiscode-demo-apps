@@ -20,5 +20,12 @@
     "url": "https://www.npmjs.com/package/semver/v/5.7.0"
   },
   "safeTwin": "semver@5.7.2 and safe usage",
-  "note": "Out of scope: the flaw is inside the library regex. A dependency scanner (npm audit, OSV-Scanner) finds it, a code scanner should not."
+  "note": "Out of scope: the flaw is inside the library regex. A dependency scanner (npm audit, OSV-Scanner) finds it, a code scanner should not.",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?v=1.0.0",
+      "safe": "?v=1.0.0"
+    }
+  }
 }

@@ -16,5 +16,7 @@
     "advisories": [
       "GHSA-fvqr-27wr-82fm"
     ]
-  }
+  },
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
 }

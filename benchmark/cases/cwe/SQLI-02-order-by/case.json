@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/89.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?sort=name",
+      "safe": "?sort=name"
+    }
   }
 }

@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/601.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?returnTo=cart",
+      "safe": "?returnTo=cart"
+    }
   }
 }

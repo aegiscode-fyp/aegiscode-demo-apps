@@ -14,5 +14,12 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
     ]
   },
-  "labelledFile": "public/welcome.js"
+  "labelledFile": "public/welcome.js",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "/",
+      "safe": "/"
+    }
+  }
 }

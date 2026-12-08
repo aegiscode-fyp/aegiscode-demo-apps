@@ -26,5 +26,7 @@
     "url": "https://www.npmjs.com/package/crypto-js/v/3.3.0"
   },
   "safeTwin": "safe usage without the library",
-  "note": "The safe twin uses Node crypto with 600,000 iterations and a random salt."
+  "note": "The safe twin uses Node crypto with 600,000 iterations and a random salt.",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
 }

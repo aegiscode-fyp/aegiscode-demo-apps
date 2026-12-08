@@ -27,5 +27,12 @@
     "maxCvss": 10,
     "url": "https://www.npmjs.com/package/sequelize/v/6.19.0"
   },
-  "safeTwin": "sequelize@6.37.8 and safe usage"
+  "safeTwin": "sequelize@6.37.8 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?filter=%7B%22color%22%3A%22red%22%7D",
+      "safe": "?color=red"
+    }
+  }
 }

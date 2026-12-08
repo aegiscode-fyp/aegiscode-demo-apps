@@ -46,6 +46,7 @@ for (const set of fs.readdirSync(CASES).sort()) {
         file: file.split(path.sep).join('/'),
         line: hits[0].line,
         route: `/${set}/${meta.id}/${variant}`,
+        dastEntry: meta.dast ? `/${set}/${meta.id}/${variant}${meta.dast.example[variant]}` : null,
       });
     }
   }

@@ -13,5 +13,12 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       "https://github.com/expressjs/session#secret"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
   }
 }

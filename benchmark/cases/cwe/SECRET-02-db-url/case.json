@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/798.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
   }
 }

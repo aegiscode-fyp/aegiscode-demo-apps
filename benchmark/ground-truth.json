@@ -18,7 +18,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-01-jwt-decode/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/AUTH-01/vulnerable"
+      "route": "/cwe/AUTH-01/vulnerable",
+      "dastEntry": "/cwe/AUTH-01/vulnerable"
     },
     {
       "id": "AUTH-01-safe",
@@ -32,7 +33,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-01-jwt-decode/safe/route.js",
       "line": 13,
-      "route": "/cwe/AUTH-01/safe"
+      "route": "/cwe/AUTH-01/safe",
+      "dastEntry": "/cwe/AUTH-01/safe"
     },
     {
       "id": "AUTH-02-vulnerable",
@@ -46,7 +48,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-02-cookie-flags/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/AUTH-02/vulnerable"
+      "route": "/cwe/AUTH-02/vulnerable",
+      "dastEntry": "/cwe/AUTH-02/vulnerable"
     },
     {
       "id": "AUTH-02-safe",
@@ -60,7 +63,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-02-cookie-flags/safe/route.js",
       "line": 10,
-      "route": "/cwe/AUTH-02/safe"
+      "route": "/cwe/AUTH-02/safe",
+      "dastEntry": "/cwe/AUTH-02/safe"
     },
     {
       "id": "AUTH-03-vulnerable",
@@ -74,7 +78,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-03-cors-reflect/vulnerable/route.js",
       "line": 9,
-      "route": "/cwe/AUTH-03/vulnerable"
+      "route": "/cwe/AUTH-03/vulnerable",
+      "dastEntry": "/cwe/AUTH-03/vulnerable"
     },
     {
       "id": "AUTH-03-safe",
@@ -88,7 +93,8 @@
       "inScope": true,
       "file": "cases/cwe/AUTH-03-cors-reflect/safe/route.js",
       "line": 8,
-      "route": "/cwe/AUTH-03/safe"
+      "route": "/cwe/AUTH-03/safe",
+      "dastEntry": "/cwe/AUTH-03/safe"
     },
     {
       "id": "CMDI-01-vulnerable",
@@ -102,7 +108,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-01-ping-exec/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/CMDI-01/vulnerable"
+      "route": "/cwe/CMDI-01/vulnerable",
+      "dastEntry": "/cwe/CMDI-01/vulnerable?host=127.0.0.1"
     },
     {
       "id": "CMDI-01-safe",
@@ -116,7 +123,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-01-ping-exec/safe/route.js",
       "line": 12,
-      "route": "/cwe/CMDI-01/safe"
+      "route": "/cwe/CMDI-01/safe",
+      "dastEntry": "/cwe/CMDI-01/safe?host=127.0.0.1"
     },
     {
       "id": "CMDI-02-vulnerable",
@@ -130,7 +138,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-02-git-log/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/CMDI-02/vulnerable"
+      "route": "/cwe/CMDI-02/vulnerable",
+      "dastEntry": "/cwe/CMDI-02/vulnerable?count=5"
     },
     {
       "id": "CMDI-02-safe",
@@ -144,7 +153,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-02-git-log/safe/route.js",
       "line": 11,
-      "route": "/cwe/CMDI-02/safe"
+      "route": "/cwe/CMDI-02/safe",
+      "dastEntry": "/cwe/CMDI-02/safe?count=5"
     },
     {
       "id": "CMDI-03-vulnerable",
@@ -158,7 +168,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-03-spawn-shell/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/CMDI-03/vulnerable"
+      "route": "/cwe/CMDI-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "CMDI-03-safe",
@@ -172,7 +183,8 @@
       "inScope": true,
       "file": "cases/cwe/CMDI-03-spawn-shell/safe/route.js",
       "line": 11,
-      "route": "/cwe/CMDI-03/safe"
+      "route": "/cwe/CMDI-03/safe",
+      "dastEntry": null
     },
     {
       "id": "CODE-01-vulnerable",
@@ -186,7 +198,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-01-eval-calculator/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/CODE-01/vulnerable"
+      "route": "/cwe/CODE-01/vulnerable",
+      "dastEntry": "/cwe/CODE-01/vulnerable?expr=1+%2B+1"
     },
     {
       "id": "CODE-01-safe",
@@ -200,7 +213,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-01-eval-calculator/safe/route.js",
       "line": 11,
-      "route": "/cwe/CODE-01/safe"
+      "route": "/cwe/CODE-01/safe",
+      "dastEntry": "/cwe/CODE-01/safe?expr=1+%2B+1"
     },
     {
       "id": "CODE-02-vulnerable",
@@ -214,7 +228,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-02-function-filter/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/CODE-02/vulnerable"
+      "route": "/cwe/CODE-02/vulnerable",
+      "dastEntry": "/cwe/CODE-02/vulnerable?where=true"
     },
     {
       "id": "CODE-02-safe",
@@ -228,7 +243,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-02-function-filter/safe/route.js",
       "line": 14,
-      "route": "/cwe/CODE-02/safe"
+      "route": "/cwe/CODE-02/safe",
+      "dastEntry": "/cwe/CODE-02/safe?field=price&op=gt&value=1"
     },
     {
       "id": "CODE-03-vulnerable",
@@ -242,7 +258,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-03-vm-rules/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/CODE-03/vulnerable"
+      "route": "/cwe/CODE-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "CODE-03-safe",
@@ -256,7 +273,8 @@
       "inScope": true,
       "file": "cases/cwe/CODE-03-vm-rules/safe/route.js",
       "line": 13,
-      "route": "/cwe/CODE-03/safe"
+      "route": "/cwe/CODE-03/safe",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-01-vulnerable",
@@ -270,7 +288,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-01-md5-password/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/CRYPTO-01/vulnerable"
+      "route": "/cwe/CRYPTO-01/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-01-safe",
@@ -284,7 +303,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-01-md5-password/safe/route.js",
       "line": 13,
-      "route": "/cwe/CRYPTO-01/safe"
+      "route": "/cwe/CRYPTO-01/safe",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-02-vulnerable",
@@ -298,7 +318,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-02-reset-token/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/CRYPTO-02/vulnerable"
+      "route": "/cwe/CRYPTO-02/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-02-safe",
@@ -312,7 +333,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-02-reset-token/safe/route.js",
       "line": 11,
-      "route": "/cwe/CRYPTO-02/safe"
+      "route": "/cwe/CRYPTO-02/safe",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-03-vulnerable",
@@ -326,7 +348,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-03-static-iv/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/CRYPTO-03/vulnerable"
+      "route": "/cwe/CRYPTO-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "CRYPTO-03-safe",
@@ -340,7 +363,8 @@
       "inScope": true,
       "file": "cases/cwe/CRYPTO-03-static-iv/safe/route.js",
       "line": 11,
-      "route": "/cwe/CRYPTO-03/safe"
+      "route": "/cwe/CRYPTO-03/safe",
+      "dastEntry": null
     },
     {
       "id": "NOSQL-01-vulnerable",
@@ -354,7 +378,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-01-login-operator/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/NOSQL-01/vulnerable"
+      "route": "/cwe/NOSQL-01/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "NOSQL-01-safe",
@@ -368,7 +393,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-01-login-operator/safe/route.js",
       "line": 15,
-      "route": "/cwe/NOSQL-01/safe"
+      "route": "/cwe/NOSQL-01/safe",
+      "dastEntry": null
     },
     {
       "id": "NOSQL-02-vulnerable",
@@ -382,7 +408,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-02-where-js/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/NOSQL-02/vulnerable"
+      "route": "/cwe/NOSQL-02/vulnerable",
+      "dastEntry": "/cwe/NOSQL-02/vulnerable?name=Mug"
     },
     {
       "id": "NOSQL-02-safe",
@@ -396,7 +423,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-02-where-js/safe/route.js",
       "line": 12,
-      "route": "/cwe/NOSQL-02/safe"
+      "route": "/cwe/NOSQL-02/safe",
+      "dastEntry": "/cwe/NOSQL-02/safe?name=Mug"
     },
     {
       "id": "NOSQL-03-vulnerable",
@@ -410,7 +438,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-03-filter-object/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/NOSQL-03/vulnerable"
+      "route": "/cwe/NOSQL-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "NOSQL-03-safe",
@@ -424,7 +453,8 @@
       "inScope": true,
       "file": "cases/cwe/NOSQL-03-filter-object/safe/route.js",
       "line": 15,
-      "route": "/cwe/NOSQL-03/safe"
+      "route": "/cwe/NOSQL-03/safe",
+      "dastEntry": null
     },
     {
       "id": "PATH-01-vulnerable",
@@ -438,7 +468,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
       "line": 13,
-      "route": "/cwe/PATH-01/vulnerable"
+      "route": "/cwe/PATH-01/vulnerable",
+      "dastEntry": "/cwe/PATH-01/vulnerable?page=shipping.txt"
     },
     {
       "id": "PATH-01-safe",
@@ -452,7 +483,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-01-read-file/safe/route.js",
       "line": 13,
-      "route": "/cwe/PATH-01/safe"
+      "route": "/cwe/PATH-01/safe",
+      "dastEntry": "/cwe/PATH-01/safe?page=shipping.txt"
     },
     {
       "id": "PATH-02-vulnerable",
@@ -466,7 +498,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-02-download/vulnerable/route.js",
       "line": 9,
-      "route": "/cwe/PATH-02/vulnerable"
+      "route": "/cwe/PATH-02/vulnerable",
+      "dastEntry": "/cwe/PATH-02/vulnerable/1001.txt"
     },
     {
       "id": "PATH-02-safe",
@@ -480,7 +513,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-02-download/safe/route.js",
       "line": 10,
-      "route": "/cwe/PATH-02/safe"
+      "route": "/cwe/PATH-02/safe",
+      "dastEntry": "/cwe/PATH-02/safe/1001.txt"
     },
     {
       "id": "PATH-03-vulnerable",
@@ -494,7 +528,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-03-write-note/vulnerable/route.js",
       "line": 14,
-      "route": "/cwe/PATH-03/vulnerable"
+      "route": "/cwe/PATH-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "PATH-03-safe",
@@ -508,7 +543,8 @@
       "inScope": true,
       "file": "cases/cwe/PATH-03-write-note/safe/route.js",
       "line": 16,
-      "route": "/cwe/PATH-03/safe"
+      "route": "/cwe/PATH-03/safe",
+      "dastEntry": null
     },
     {
       "id": "PROTO-01-vulnerable",
@@ -522,7 +558,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-01-deep-merge/vulnerable/route.js",
       "line": 14,
-      "route": "/cwe/PROTO-01/vulnerable"
+      "route": "/cwe/PROTO-01/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "PROTO-01-safe",
@@ -536,7 +573,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-01-deep-merge/safe/route.js",
       "line": 15,
-      "route": "/cwe/PROTO-01/safe"
+      "route": "/cwe/PROTO-01/safe",
+      "dastEntry": null
     },
     {
       "id": "PROTO-02-vulnerable",
@@ -550,7 +588,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-02-dynamic-keys/vulnerable/route.js",
       "line": 12,
-      "route": "/cwe/PROTO-02/vulnerable"
+      "route": "/cwe/PROTO-02/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "PROTO-02-safe",
@@ -564,7 +603,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-02-dynamic-keys/safe/route.js",
       "line": 12,
-      "route": "/cwe/PROTO-02/safe"
+      "route": "/cwe/PROTO-02/safe",
+      "dastEntry": null
     },
     {
       "id": "PROTO-03-vulnerable",
@@ -578,7 +618,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-03-lodash-merge/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/PROTO-03/vulnerable"
+      "route": "/cwe/PROTO-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "PROTO-03-safe",
@@ -592,7 +633,8 @@
       "inScope": true,
       "file": "cases/cwe/PROTO-03-lodash-merge/safe/route.js",
       "line": 10,
-      "route": "/cwe/PROTO-03/safe"
+      "route": "/cwe/PROTO-03/safe",
+      "dastEntry": null
     },
     {
       "id": "REDIR-01-vulnerable",
@@ -606,7 +648,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-01-login-next/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/REDIR-01/vulnerable"
+      "route": "/cwe/REDIR-01/vulnerable",
+      "dastEntry": "/cwe/REDIR-01/vulnerable?next=/account"
     },
     {
       "id": "REDIR-01-safe",
@@ -620,7 +663,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-01-login-next/safe/route.js",
       "line": 10,
-      "route": "/cwe/REDIR-01/safe"
+      "route": "/cwe/REDIR-01/safe",
+      "dastEntry": "/cwe/REDIR-01/safe?next=/account"
     },
     {
       "id": "REDIR-02-vulnerable",
@@ -634,7 +678,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-02-location-header/vulnerable/route.js",
       "line": 8,
-      "route": "/cwe/REDIR-02/vulnerable"
+      "route": "/cwe/REDIR-02/vulnerable",
+      "dastEntry": "/cwe/REDIR-02/vulnerable?returnTo=cart"
     },
     {
       "id": "REDIR-02-safe",
@@ -648,7 +693,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-02-location-header/safe/route.js",
       "line": 10,
-      "route": "/cwe/REDIR-02/safe"
+      "route": "/cwe/REDIR-02/safe",
+      "dastEntry": "/cwe/REDIR-02/safe?returnTo=cart"
     },
     {
       "id": "REDIR-03-vulnerable",
@@ -662,7 +708,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-03-writehead/vulnerable/route.js",
       "line": 9,
-      "route": "/cwe/REDIR-03/vulnerable"
+      "route": "/cwe/REDIR-03/vulnerable",
+      "dastEntry": "/cwe/REDIR-03/vulnerable?url=/account"
     },
     {
       "id": "REDIR-03-safe",
@@ -676,7 +723,8 @@
       "inScope": true,
       "file": "cases/cwe/REDIR-03-writehead/safe/route.js",
       "line": 16,
-      "route": "/cwe/REDIR-03/safe"
+      "route": "/cwe/REDIR-03/safe",
+      "dastEntry": "/cwe/REDIR-03/safe?url=/account"
     },
     {
       "id": "SECRET-01-vulnerable",
@@ -690,7 +738,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
       "line": 8,
-      "route": "/cwe/SECRET-01/vulnerable"
+      "route": "/cwe/SECRET-01/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "SECRET-01-safe",
@@ -704,7 +753,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-01-jwt-key/safe/route.js",
       "line": 9,
-      "route": "/cwe/SECRET-01/safe"
+      "route": "/cwe/SECRET-01/safe",
+      "dastEntry": null
     },
     {
       "id": "SECRET-02-vulnerable",
@@ -718,7 +768,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-02-db-url/vulnerable/route.js",
       "line": 6,
-      "route": "/cwe/SECRET-02/vulnerable"
+      "route": "/cwe/SECRET-02/vulnerable",
+      "dastEntry": "/cwe/SECRET-02/vulnerable"
     },
     {
       "id": "SECRET-02-safe",
@@ -732,7 +783,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-02-db-url/safe/route.js",
       "line": 6,
-      "route": "/cwe/SECRET-02/safe"
+      "route": "/cwe/SECRET-02/safe",
+      "dastEntry": "/cwe/SECRET-02/safe"
     },
     {
       "id": "SECRET-03-vulnerable",
@@ -746,7 +798,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/SECRET-03/vulnerable"
+      "route": "/cwe/SECRET-03/vulnerable",
+      "dastEntry": "/cwe/SECRET-03/vulnerable"
     },
     {
       "id": "SECRET-03-safe",
@@ -760,7 +813,8 @@
       "inScope": true,
       "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
       "line": 12,
-      "route": "/cwe/SECRET-03/safe"
+      "route": "/cwe/SECRET-03/safe",
+      "dastEntry": "/cwe/SECRET-03/safe"
     },
     {
       "id": "SQLI-01-vulnerable",
@@ -774,7 +828,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-01-login-concat/vulnerable/route.js",
       "line": 16,
-      "route": "/cwe/SQLI-01/vulnerable"
+      "route": "/cwe/SQLI-01/vulnerable",
+      "dastEntry": "/cwe/SQLI-01/vulnerable?name=alice"
     },
     {
       "id": "SQLI-01-safe",
@@ -788,7 +843,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-01-login-concat/safe/route.js",
       "line": 15,
-      "route": "/cwe/SQLI-01/safe"
+      "route": "/cwe/SQLI-01/safe",
+      "dastEntry": "/cwe/SQLI-01/safe?name=alice"
     },
     {
       "id": "SQLI-02-vulnerable",
@@ -802,7 +858,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-02-order-by/vulnerable/route.js",
       "line": 16,
-      "route": "/cwe/SQLI-02/vulnerable"
+      "route": "/cwe/SQLI-02/vulnerable",
+      "dastEntry": "/cwe/SQLI-02/vulnerable?sort=name"
     },
     {
       "id": "SQLI-02-safe",
@@ -816,7 +873,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-02-order-by/safe/route.js",
       "line": 16,
-      "route": "/cwe/SQLI-02/safe"
+      "route": "/cwe/SQLI-02/safe",
+      "dastEntry": "/cwe/SQLI-02/safe?sort=name"
     },
     {
       "id": "SQLI-03-vulnerable",
@@ -830,7 +888,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-03-sequelize-raw/vulnerable/route.js",
       "line": 16,
-      "route": "/cwe/SQLI-03/vulnerable"
+      "route": "/cwe/SQLI-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "SQLI-03-safe",
@@ -844,7 +903,8 @@
       "inScope": true,
       "file": "cases/cwe/SQLI-03-sequelize-raw/safe/route.js",
       "line": 16,
-      "route": "/cwe/SQLI-03/safe"
+      "route": "/cwe/SQLI-03/safe",
+      "dastEntry": null
     },
     {
       "id": "SSRF-01-vulnerable",
@@ -858,7 +918,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-01-http-get/vulnerable/route.js",
       "line": 11,
-      "route": "/cwe/SSRF-01/vulnerable"
+      "route": "/cwe/SSRF-01/vulnerable",
+      "dastEntry": "/cwe/SSRF-01/vulnerable?url=https://example.com/"
     },
     {
       "id": "SSRF-01-safe",
@@ -872,7 +933,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-01-http-get/safe/route.js",
       "line": 19,
-      "route": "/cwe/SSRF-01/safe"
+      "route": "/cwe/SSRF-01/safe",
+      "dastEntry": "/cwe/SSRF-01/safe?url=https://example.com/"
     },
     {
       "id": "SSRF-02-vulnerable",
@@ -886,7 +948,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-02-fetch-host/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/SSRF-02/vulnerable"
+      "route": "/cwe/SSRF-02/vulnerable",
+      "dastEntry": "/cwe/SSRF-02/vulnerable?service=benchmark"
     },
     {
       "id": "SSRF-02-safe",
@@ -900,7 +963,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-02-fetch-host/safe/route.js",
       "line": 15,
-      "route": "/cwe/SSRF-02/safe"
+      "route": "/cwe/SSRF-02/safe",
+      "dastEntry": "/cwe/SSRF-02/safe?service=benchmark"
     },
     {
       "id": "SSRF-03-vulnerable",
@@ -914,7 +978,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-03-webhook-axios/vulnerable/route.js",
       "line": 10,
-      "route": "/cwe/SSRF-03/vulnerable"
+      "route": "/cwe/SSRF-03/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "SSRF-03-safe",
@@ -928,7 +993,8 @@
       "inScope": true,
       "file": "cases/cwe/SSRF-03-webhook-axios/safe/route.js",
       "line": 19,
-      "route": "/cwe/SSRF-03/safe"
+      "route": "/cwe/SSRF-03/safe",
+      "dastEntry": null
     },
     {
       "id": "XSS-01-vulnerable",
@@ -942,7 +1008,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-01-reflected-search/vulnerable/route.js",
       "line": 9,
-      "route": "/cwe/XSS-01/vulnerable"
+      "route": "/cwe/XSS-01/vulnerable",
+      "dastEntry": "/cwe/XSS-01/vulnerable?q=mug"
     },
     {
       "id": "XSS-01-safe",
@@ -956,7 +1023,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-01-reflected-search/safe/route.js",
       "line": 10,
-      "route": "/cwe/XSS-01/safe"
+      "route": "/cwe/XSS-01/safe",
+      "dastEntry": "/cwe/XSS-01/safe?q=mug"
     },
     {
       "id": "XSS-02-vulnerable",
@@ -970,7 +1038,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-02-ejs-unescaped/vulnerable/views/guestbook.ejs",
       "line": 6,
-      "route": "/cwe/XSS-02/vulnerable"
+      "route": "/cwe/XSS-02/vulnerable",
+      "dastEntry": "/cwe/XSS-02/vulnerable?entry=hello"
     },
     {
       "id": "XSS-02-safe",
@@ -984,7 +1053,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-02-ejs-unescaped/safe/views/guestbook.ejs",
       "line": 6,
-      "route": "/cwe/XSS-02/safe"
+      "route": "/cwe/XSS-02/safe",
+      "dastEntry": "/cwe/XSS-02/safe?entry=hello"
     },
     {
       "id": "XSS-03-vulnerable",
@@ -998,7 +1068,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-03-dom-hash/vulnerable/public/welcome.js",
       "line": 5,
-      "route": "/cwe/XSS-03/vulnerable"
+      "route": "/cwe/XSS-03/vulnerable",
+      "dastEntry": "/cwe/XSS-03/vulnerable/"
     },
     {
       "id": "XSS-03-safe",
@@ -1012,7 +1083,8 @@
       "inScope": true,
       "file": "cases/cwe/XSS-03-dom-hash/safe/public/welcome.js",
       "line": 4,
-      "route": "/cwe/XSS-03/safe"
+      "route": "/cwe/XSS-03/safe",
+      "dastEntry": "/cwe/XSS-03/safe/"
     },
     {
       "id": "V002-vulnerable",
@@ -1026,7 +1098,8 @@
       "inScope": true,
       "file": "cases/osv/V002-minimist/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V002/vulnerable"
+      "route": "/osv/V002/vulnerable",
+      "dastEntry": "/osv/V002/vulnerable?args=--verbose=true"
     },
     {
       "id": "V002-safe",
@@ -1040,7 +1113,8 @@
       "inScope": true,
       "file": "cases/osv/V002-minimist/safe/route.js",
       "line": 12,
-      "route": "/osv/V002/safe"
+      "route": "/osv/V002/safe",
+      "dastEntry": "/osv/V002/safe?args=--verbose=true"
     },
     {
       "id": "V006-vulnerable",
@@ -1054,7 +1128,8 @@
       "inScope": true,
       "file": "cases/osv/V006-node-serialize/vulnerable/route.js",
       "line": 10,
-      "route": "/osv/V006/vulnerable"
+      "route": "/osv/V006/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "V006-safe",
@@ -1068,7 +1143,8 @@
       "inScope": true,
       "file": "cases/osv/V006-node-serialize/safe/route.js",
       "line": 10,
-      "route": "/osv/V006/safe"
+      "route": "/osv/V006/safe",
+      "dastEntry": null
     },
     {
       "id": "V009-vulnerable",
@@ -1082,7 +1158,8 @@
       "inScope": true,
       "file": "cases/osv/V009-ejs/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V009/vulnerable"
+      "route": "/osv/V009/vulnerable",
+      "dastEntry": "/osv/V009/vulnerable?greeting=Hello"
     },
     {
       "id": "V009-safe",
@@ -1096,7 +1173,8 @@
       "inScope": true,
       "file": "cases/osv/V009-ejs/safe/route.js",
       "line": 11,
-      "route": "/osv/V009/safe"
+      "route": "/osv/V009/safe",
+      "dastEntry": "/osv/V009/safe?greeting=Hello"
     },
     {
       "id": "V013-vulnerable",
@@ -1110,7 +1188,8 @@
       "inScope": true,
       "file": "cases/osv/V013-jszip/vulnerable/route.js",
       "line": 18,
-      "route": "/osv/V013/vulnerable"
+      "route": "/osv/V013/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "V013-safe",
@@ -1124,7 +1203,8 @@
       "inScope": true,
       "file": "cases/osv/V013-jszip/safe/route.js",
       "line": 18,
-      "route": "/osv/V013/safe"
+      "route": "/osv/V013/safe",
+      "dastEntry": null
     },
     {
       "id": "V018-vulnerable",
@@ -1138,7 +1218,8 @@
       "inScope": true,
       "file": "cases/osv/V018-crypto-js/vulnerable/route.js",
       "line": 13,
-      "route": "/osv/V018/vulnerable"
+      "route": "/osv/V018/vulnerable",
+      "dastEntry": null
     },
     {
       "id": "V018-safe",
@@ -1152,7 +1233,8 @@
       "inScope": true,
       "file": "cases/osv/V018-crypto-js/safe/route.js",
       "line": 14,
-      "route": "/osv/V018/safe"
+      "route": "/osv/V018/safe",
+      "dastEntry": null
     },
     {
       "id": "V023-vulnerable",
@@ -1166,7 +1248,8 @@
       "inScope": true,
       "file": "cases/osv/V023-marked/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V023/vulnerable"
+      "route": "/osv/V023/vulnerable",
+      "dastEntry": "/osv/V023/vulnerable?md=hello"
     },
     {
       "id": "V023-safe",
@@ -1180,7 +1263,8 @@
       "inScope": true,
       "file": "cases/osv/V023-marked/safe/route.js",
       "line": 11,
-      "route": "/osv/V023/safe"
+      "route": "/osv/V023/safe",
+      "dastEntry": "/osv/V023/safe?md=hello"
     },
     {
       "id": "V026-vulnerable",
@@ -1194,7 +1278,8 @@
       "inScope": false,
       "file": "cases/osv/V026-semver/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V026/vulnerable"
+      "route": "/osv/V026/vulnerable",
+      "dastEntry": "/osv/V026/vulnerable?v=1.0.0"
     },
     {
       "id": "V026-safe",
@@ -1208,7 +1293,8 @@
       "inScope": false,
       "file": "cases/osv/V026-semver/safe/route.js",
       "line": 11,
-      "route": "/osv/V026/safe"
+      "route": "/osv/V026/safe",
+      "dastEntry": "/osv/V026/safe?v=1.0.0"
     },
     {
       "id": "V040-vulnerable",
@@ -1222,7 +1308,8 @@
       "inScope": true,
       "file": "cases/osv/V040-node-fetch/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V040/vulnerable"
+      "route": "/osv/V040/vulnerable",
+      "dastEntry": "/osv/V040/vulnerable?url=https://example.com/"
     },
     {
       "id": "V040-safe",
@@ -1236,7 +1323,8 @@
       "inScope": true,
       "file": "cases/osv/V040-node-fetch/safe/route.js",
       "line": 21,
-      "route": "/osv/V040/safe"
+      "route": "/osv/V040/safe",
+      "dastEntry": "/osv/V040/safe?url=https://example.com/"
     },
     {
       "id": "V041-vulnerable",
@@ -1250,7 +1338,8 @@
       "inScope": true,
       "file": "cases/osv/V041-axios/vulnerable/route.js",
       "line": 11,
-      "route": "/osv/V041/vulnerable"
+      "route": "/osv/V041/vulnerable",
+      "dastEntry": "/osv/V041/vulnerable?url=https://example.com/"
     },
     {
       "id": "V041-safe",
@@ -1264,7 +1353,8 @@
       "inScope": true,
       "file": "cases/osv/V041-axios/safe/route.js",
       "line": 20,
-      "route": "/osv/V041/safe"
+      "route": "/osv/V041/safe",
+      "dastEntry": "/osv/V041/safe?url=https://example.com/"
     },
     {
       "id": "V043-vulnerable",
@@ -1278,7 +1368,8 @@
       "inScope": true,
       "file": "cases/osv/V043-sequelize/vulnerable/route.js",
       "line": 18,
-      "route": "/osv/V043/vulnerable"
+      "route": "/osv/V043/vulnerable",
+      "dastEntry": "/osv/V043/vulnerable?filter=%7B%22color%22%3A%22red%22%7D"
     },
     {
       "id": "V043-safe",
@@ -1292,7 +1383,8 @@
       "inScope": true,
       "file": "cases/osv/V043-sequelize/safe/route.js",
       "line": 17,
-      "route": "/osv/V043/safe"
+      "route": "/osv/V043/safe",
+      "dastEntry": "/osv/V043/safe?color=red"
     }
   ]
 }

@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/347.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
   }
 }

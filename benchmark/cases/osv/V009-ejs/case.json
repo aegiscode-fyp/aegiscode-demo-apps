@@ -22,5 +22,12 @@
     "maxCvss": 9.8,
     "url": "https://www.npmjs.com/package/ejs/v/3.1.6"
   },
-  "safeTwin": "ejs@3.1.10 and safe usage"
+  "safeTwin": "ejs@3.1.10 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?greeting=Hello",
+      "safe": "?greeting=Hello"
+    }
+  }
 }

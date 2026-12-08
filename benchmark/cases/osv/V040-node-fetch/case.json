@@ -25,5 +25,12 @@
     "url": "https://www.npmjs.com/package/node-fetch/v/2.6.0"
   },
   "safeTwin": "node-fetch@2.6.7 and safe usage",
-  "note": "The advisories (header forwarding on redirect, CWE-200/CWE-601) are library-level and SCA scope; the app-level weakness a code scanner can see is the SSRF."
+  "note": "The advisories (header forwarding on redirect, CWE-200/CWE-601) are library-level and SCA scope; the app-level weakness a code scanner can see is the SSRF.",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?url=https://example.com/",
+      "safe": "?url=https://example.com/"
+    }
+  }
 }

@@ -61,5 +61,12 @@
     "maxCvss": 8.6,
     "url": "https://www.npmjs.com/package/axios/v/0.21.0"
   },
-  "safeTwin": "axios@1.22.0 and safe usage"
+  "safeTwin": "axios@1.22.0 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?url=https://example.com/",
+      "safe": "?url=https://example.com/"
+    }
+  }
 }

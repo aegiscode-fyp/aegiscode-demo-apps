@@ -20,5 +20,12 @@
     "maxCvss": 9.8,
     "url": "https://www.npmjs.com/package/minimist/v/1.2.0"
   },
-  "safeTwin": "minimist@1.2.6 and safe usage"
+  "safeTwin": "minimist@1.2.6 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?args=--verbose=true",
+      "safe": "?args=--verbose=true"
+    }
+  }
 }

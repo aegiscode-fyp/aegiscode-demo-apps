@@ -13,5 +13,12 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
     ]
   },
-  "labelledFile": "views/guestbook.ejs"
+  "labelledFile": "views/guestbook.ejs",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?entry=hello",
+      "safe": "?entry=hello"
+    }
+  }
 }

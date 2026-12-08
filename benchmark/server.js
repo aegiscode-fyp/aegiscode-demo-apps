@@ -21,15 +21,24 @@ for (const set of fs.readdirSync(CASES).sort()) {
     for (const variant of ['vulnerable', 'safe']) {
       const mount = `/${set}/${meta.id}/${variant}`;
       app.use(mount, require(path.join(CASES, set, dir, variant, 'route.js')));
-      routes.push({ mount, title: meta.title, class: meta.class, variant });
+      const example = meta.dast ? meta.dast.example[variant] : '';
+      routes.push({ mount, href: meta.dast ? mount + example : null, title: meta.title, class: meta.class, variant });
     }
   }
 }
 
-// An index page with a link to every route, so a DAST spider can find them all.
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+// An index page with a link to every GET route (with a sample query string), so a DAST spider can find them all.
 app.get('/', (req, res) => {
   const items = routes
-    .map((r) => `<li><a href="${r.mount}">${r.mount}</a> (${r.variant}, ${r.class})</li>`)
+    .map((r) =>
+      r.href
+        ? `<li><a href="${escapeHtml(r.href)}">${r.mount}</a> (${r.variant}, ${r.class})</li>`
+        : `<li>POST ${r.mount} (${r.variant}, ${r.class})</li>`,
+    )
     .join('\n');
   res.send(`<!doctype html><title>AegisCode Benchmark</title><h1>AegisCode Benchmark</h1><ul>\n${items}\n</ul>`);
 });

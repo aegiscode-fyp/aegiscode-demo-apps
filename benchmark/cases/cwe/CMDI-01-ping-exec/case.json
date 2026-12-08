@@ -13,5 +13,12 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
       "https://nodejs.org/api/child_process.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?host=127.0.0.1",
+      "safe": "?host=127.0.0.1"
+    }
   }
 }

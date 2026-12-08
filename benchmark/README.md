@@ -57,7 +57,9 @@ npm start                             # http://127.0.0.1:4000, localhost only
 The NoSQL cases read `MONGO_URL` (default `mongodb://127.0.0.1:27019`). Without MongoDB they
 answer 503; every other case runs on its own.
 
-The index page links every route, so a DAST spider can find them. Routes are mounted at
+The index page links every GET route with a sample query string (the `dast` field of
+`case.json`), so a DAST spider can reach it with a parameter to attack. POST routes are listed
+without a link. Routes are mounted at
 `/<set>/<case>/<variant>`, for example `/osv/V043/vulnerable`.
 
 ## Ground truth

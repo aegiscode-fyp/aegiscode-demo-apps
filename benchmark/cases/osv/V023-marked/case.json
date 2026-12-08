@@ -26,5 +26,12 @@
     "maxCvss": 7.5,
     "url": "https://www.npmjs.com/package/marked/v/0.3.5"
   },
-  "safeTwin": "marked@4.0.10 and safe usage"
+  "safeTwin": "marked@4.0.10 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?md=hello",
+      "safe": "?md=hello"
+    }
+  }
 }

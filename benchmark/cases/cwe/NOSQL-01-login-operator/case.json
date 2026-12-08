@@ -14,5 +14,7 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
     ]
   },
-  "needs": "MongoDB (MONGO_URL)"
+  "needs": "MongoDB (MONGO_URL)",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
 }

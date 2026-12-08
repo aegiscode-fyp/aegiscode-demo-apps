@@ -14,5 +14,12 @@
       "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
     ]
   },
-  "needs": "MongoDB (MONGO_URL)"
+  "needs": "MongoDB (MONGO_URL)",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?name=Mug",
+      "safe": "?name=Mug"
+    }
+  }
 }

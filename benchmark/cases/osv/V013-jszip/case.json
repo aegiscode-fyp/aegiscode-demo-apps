@@ -19,5 +19,7 @@
     "maxCvss": 7.3,
     "url": "https://www.npmjs.com/package/jszip/v/3.7.0"
   },
-  "safeTwin": "jszip@3.8.0 and safe usage"
+  "safeTwin": "jszip@3.8.0 and safe usage",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
 }

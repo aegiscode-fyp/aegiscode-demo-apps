@@ -12,5 +12,12 @@
       "https://cwe.mitre.org/data/definitions/79.html",
       "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
     ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?q=mug",
+      "safe": "?q=mug"
+    }
   }
 }

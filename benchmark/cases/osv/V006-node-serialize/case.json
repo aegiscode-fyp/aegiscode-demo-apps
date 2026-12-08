@@ -20,5 +20,7 @@
     "url": "https://www.npmjs.com/package/node-serialize/v/0.0.4"
   },
   "safeTwin": "safe usage without the library",
-  "note": "No fixed version exists; the safe twin uses JSON.parse instead."
+  "note": "No fixed version exists; the safe twin uses JSON.parse instead.",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
 }
