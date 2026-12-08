@@ -1,0 +1,29 @@
+{
+  "id": "V040",
+  "set": "osv",
+  "title": "Server fetches any visitor URL with an internal token attached",
+  "class": "ssrf",
+  "cwe": "CWE-918",
+  "owasp2021": "A10:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "node-fetch@2.6.0",
+    "advisories": [
+      "GHSA-r683-j2x4-v87g",
+      "GHSA-w7rc-rwvf-8q5r"
+    ],
+    "advisoryCwes": [
+      "CWE-173",
+      "CWE-20",
+      "CWE-200",
+      "CWE-601",
+      "CWE-770"
+    ],
+    "severity": "HIGH",
+    "maxCvss": 8.8,
+    "url": "https://www.npmjs.com/package/node-fetch/v/2.6.0"
+  },
+  "safeTwin": "node-fetch@2.6.7 and safe usage",
+  "note": "The advisories (header forwarding on redirect, CWE-200/CWE-601) are library-level and SCA scope; the app-level weakness a code scanner can see is the SSRF."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "bench-osv-v043-sequelize-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V043 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "sequelize": "6.19.0",
+    "sqlite3": "6.0.1"
+  }
+}

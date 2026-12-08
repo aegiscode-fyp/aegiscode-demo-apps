@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v013-jszip-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V013 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "jszip": "3.7.0"
+  }
+}

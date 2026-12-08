@@ -1,0 +1,11 @@
+{
+  "name": "bench-osv-v043-sequelize-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V043 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "sequelize": "6.37.8",
+    "sqlite3": "6.0.1"
+  }
+}

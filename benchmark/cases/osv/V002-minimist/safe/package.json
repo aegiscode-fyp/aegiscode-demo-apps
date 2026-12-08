@@ -1,0 +1,8 @@
+{
+  "name": "bench-osv-v002-minimist-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V002 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v006-node-serialize-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V006 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "node-serialize": "0.0.4"
+  }
+}
