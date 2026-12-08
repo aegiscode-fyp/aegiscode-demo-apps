@@ -1,0 +1,270 @@
+// Scores the raw findings in evaluation/results/raw/ against the ground truth and writes
+// evaluation/results/summary.json and evaluation/results/RESULTS.md.
+//
+//   node evaluation/score.mjs
+//
+// Benchmark (OSV + CWE sets), as in the OWASP Benchmark Project:
+//   vulnerable variant: TP if a finding of the case class is in the labelled file within ±2
+//                       lines (SAST), or on the case route (DAST); otherwise FN.
+//   safe twin:          FP if any finding of the case class is in its folder (SAST) or on its
+//                       route (DAST); otherwise TN.
+// Public apps: recall against the official list; precision over in-scope findings, using the
+// hand triage in evaluation/triage/ for findings the official list does not name.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const RAW = path.join(HERE, 'results', 'raw');
+const TOLERANCE = 2;
+// The classes AegisCode's DAST engine attacks (TARGETED_RULES in engine-dast).
+const DAST_CLASSES = new Set(['sql-injection', 'xss', 'path-traversal']);
+
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const raw = (name, engine) => {
+  const p = path.join(RAW, `${name}.${engine}.json`);
+  return fs.existsSync(p) ? readJson(p) : null;
+};
+
+function metrics({ tp, fn, fp, tn }) {
+  const div = (a, b) => (b === 0 ? null : a / b);
+  const recall = div(tp, tp + fn);
+  const precision = div(tp, tp + fp);
+  const fpr = tn === undefined ? null : div(fp, fp + tn);
+  const f1 = recall !== null && precision !== null && recall + precision > 0 ? (2 * precision * recall) / (precision + recall) : null;
+  const youden = recall !== null && fpr !== null ? recall - fpr : null;
+  return { tp, fn, fp, ...(tn === undefined ? {} : { tn }), recall, precision, f1, ...(tn === undefined ? {} : { fpr, youden }) };
+}
+
+const add = (map, key, field) => {
+  map[key] ??= { tp: 0, fn: 0, fp: 0, tn: 0 };
+  map[key][field] += 1;
+};
+
+// ---------- Benchmark ----------
+function scoreBenchmark(run, engine) {
+  const truth = readJson(path.join(ROOT, 'benchmark', 'ground-truth.json')).cases.filter((c) => c.inScope);
+  const findings = run.findings;
+  const pathOf = (f) => {
+    try {
+      return new URL(f.location.url).pathname;
+    } catch {
+      return null;
+    }
+  };
+  const onRoute = (f, c) => {
+    const p = pathOf(f);
+    return p !== null && (p === c.route || p.startsWith(c.route + '/'));
+  };
+  const cases = engine === 'SAST' ? truth : truth.filter((c) => c.dastEntry && DAST_CLASSES.has(c.class));
+  const perCase = {};
+  const total = { tp: 0, fn: 0, fp: 0, tn: 0 };
+  const bySet = {};
+  const byClass = {};
+  for (const c of cases) {
+    const folder = c.file.split('/').slice(0, 4).join('/') + '/';
+    const sameClass = findings.filter((f) => f.vulnerabilityType === c.class);
+    let hit;
+    if (engine === 'SAST') {
+      hit = c.vulnerable
+        ? sameClass.some((f) => f.location.file === c.file && Math.abs(f.location.line - c.line) <= TOLERANCE)
+        : sameClass.some((f) => f.location.file?.startsWith(folder));
+    } else {
+      hit = sameClass.some((f) => onRoute(f, c));
+    }
+    const field = c.vulnerable ? (hit ? 'tp' : 'fn') : hit ? 'fp' : 'tn';
+    perCase[c.id] = field;
+    total[field] += 1;
+    add(bySet, c.set, field);
+    add(byClass, c.class, field);
+  }
+  const m = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, metrics(v)]));
+  // DAST findings of an attacked class that no scored case explains, for example a path
+  // traversal alert on an open redirect route. Listed so nothing is hidden.
+  const unexplained =
+    engine === 'DAST'
+      ? findings
+          .filter((f) => DAST_CLASSES.has(f.vulnerabilityType))
+          .filter((f) => !cases.some((c) => c.class === f.vulnerabilityType && onRoute(f, c)))
+          .map((f) => {
+            const owner = truth.find((c) => onRoute(f, c));
+            return {
+              class: f.vulnerabilityType,
+              url: pathOf(f),
+              param: f.location.param ?? null,
+              routeCase: owner ? `${owner.id} (${owner.class})` : null,
+            };
+          })
+      : undefined;
+  return { cases: cases.length, overall: metrics(total), bySet: m(bySet), byClass: m(byClass), perCase, ...(unexplained ? { unexplained } : {}) };
+}
+
+// Either engine: a case is found if SAST or DAST found it (DAST-scored cases only).
+function scoreUnion(sast, dast) {
+  const total = { tp: 0, fn: 0, fp: 0, tn: 0 };
+  for (const [id, d] of Object.entries(dast.perCase)) {
+    const s = sast.perCase[id];
+    if (d === 'tp' || d === 'fn') total[s === 'tp' || d === 'tp' ? 'tp' : 'fn'] += 1;
+    else total[s === 'fp' || d === 'fp' ? 'fp' : 'tn'] += 1;
+  }
+  return { cases: Object.keys(dast.perCase).length, overall: metrics(total) };
+}
+
+// ---------- Public apps ----------
+const scope = readJson(path.join(HERE, 'scope.json'));
+const triageKey = (f) => `${f.ruleId}|${f.location.file}|${f.location.line}`;
+
+function scoreApp(app, run) {
+  const truth = readJson(path.join(HERE, 'ground-truth', `${app}.json`));
+  const rules = [...scope.excludeEverywhere, ...scope.apps[app].exclude].map((r) => new RegExp(r));
+  const inScope = run.findings.filter((f) => !rules.some((r) => r.test(f.location.file)));
+  const triagePath = path.join(HERE, 'triage', `${app}.json`);
+  const triage = fs.existsSync(triagePath) ? readJson(triagePath).findings : {};
+
+  const matched = new Map(); // findingId -> vulnerability id
+  const vulns = [];
+  for (const v of truth.vulnerabilities) {
+    const hits = inScope.filter(
+      (f) =>
+        f.vulnerabilityType === v.class &&
+        v.locations.some((l) => l.file === f.location.file && l.lines.some((n) => Math.abs(n - f.location.line) <= TOLERANCE)),
+    );
+    hits.forEach((f) => matched.set(f.findingId, v.id));
+    vulns.push({ id: v.id, class: v.class, inScope: v.inScope, found: hits.length > 0, findings: hits.length });
+  }
+  const scored = vulns.filter((v) => v.inScope);
+  const found = scored.filter((v) => v.found).length;
+
+  const extra = inScope.filter((f) => !matched.has(f.findingId));
+  const verdicts = { real: 0, 'false-positive': 0 };
+  const untriaged = [];
+  for (const f of extra) {
+    const t = triage[triageKey(f)];
+    if (t && t.verdict in verdicts) verdicts[t.verdict] += 1;
+    else untriaged.push(triageKey(f));
+  }
+  const tpFindings = matched.size + verdicts.real;
+  const byClass = {};
+  for (const v of scored) add(byClass, v.class, v.found ? 'tp' : 'fn');
+  return {
+    commit: truth.commit,
+    officialList: { inScope: scored.length, found, missed: scored.length - found, recall: found / scored.length },
+    findings: {
+      total: run.findings.length,
+      outsideScope: run.findings.length - inScope.length,
+      inScope: inScope.length,
+      matchingOfficialList: matched.size,
+      realButUnlisted: verdicts.real,
+      falsePositive: verdicts['false-positive'],
+      untriaged: untriaged.length,
+      precision: untriaged.length ? null : tpFindings / inScope.length,
+    },
+    byClass: Object.fromEntries(Object.entries(byClass).map(([k, v]) => [k, { found: v.tp, missed: v.fn }])),
+    vulnerabilities: vulns,
+    untriaged,
+  };
+}
+
+// ---------- Run ----------
+const summary = { generatedAt: new Date().toISOString(), aegiscode: null, benchmark: {}, apps: {}, timings: {} };
+const benchSast = raw('benchmark', 'sast');
+const benchDast = raw('benchmark', 'dast');
+if (benchSast) {
+  summary.aegiscode = benchSast.aegiscode;
+  summary.benchmark.sast = scoreBenchmark(benchSast, 'SAST');
+  summary.timings['benchmark SAST'] = benchSast.durationMs;
+}
+if (benchDast) {
+  summary.benchmark.dast = scoreBenchmark(benchDast, 'DAST');
+  summary.timings['benchmark DAST'] = benchDast.durationMs;
+  if (benchSast) summary.benchmark.either = scoreUnion(summary.benchmark.sast, summary.benchmark.dast);
+}
+for (const app of ['juice-shop', 'nodegoat', 'dvna']) {
+  const run = raw(app, 'sast');
+  if (!run) continue;
+  summary.apps[app] = scoreApp(app, run);
+  summary.timings[`${app} SAST`] = run.durationMs;
+}
+
+fs.writeFileSync(path.join(HERE, 'results', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+fs.writeFileSync(path.join(HERE, 'results', 'RESULTS.md'), renderMarkdown(summary));
+const pending = Object.entries(summary.apps).filter(([, a]) => a.untriaged.length);
+for (const [app, a] of pending) console.log(`${app}: ${a.untriaged.length} findings still need triage (see summary.json)`);
+console.log('Wrote evaluation/results/summary.json and RESULTS.md');
+
+// ---------- Markdown ----------
+function renderMarkdown(s) {
+  const pct = (x) => (x === null || x === undefined ? 'n/a' : `${(x * 100).toFixed(1)}%`);
+  const num = (x) => (x === null || x === undefined ? 'n/a' : x.toFixed(2));
+  const row = (name, m) =>
+    `| ${name} | ${m.tp} | ${m.fn} | ${m.fp} | ${m.tn ?? ''} | ${pct(m.recall)} | ${pct(m.precision)} | ${num(m.f1)} | ${pct(m.fpr)} | ${num(m.youden)} |`;
+  const head =
+    '| | TP | FN | FP | TN | Recall (TPR) | Precision | F1 | FPR | Score (TPR−FPR) |\n|---|---|---|---|---|---|---|---|---|---|';
+  const out = [];
+  out.push('# Evaluation results', '');
+  out.push(`Generated by \`evaluation/score.mjs\` on ${s.generatedAt.slice(0, 10)}.`);
+  if (s.aegiscode) {
+    out.push(
+      `AegisCode commit \`${s.aegiscode.commit.slice(0, 7)}\`${s.aegiscode.dirty ? ' (with uncommitted changes)' : ''}, ${s.aegiscode.sastRules} SAST rules.`,
+    );
+  }
+  out.push('');
+  if (s.benchmark.sast) {
+    const b = s.benchmark.sast;
+    out.push('## AegisCode Benchmark: SAST', '', `${b.cases} in-scope cases (vulnerable variants and safe twins).`, '', head);
+    out.push(row('**All**', b.overall));
+    for (const [k, m] of Object.entries(b.bySet)) out.push(row(`${k.toUpperCase()} set`, m));
+    out.push('', '### By class', '', head);
+    for (const [k, m] of Object.entries(b.byClass).sort()) out.push(row(k, m));
+    out.push('');
+  }
+  if (s.benchmark.dast) {
+    const d = s.benchmark.dast;
+    out.push(
+      '## AegisCode Benchmark: DAST',
+      '',
+      `${d.cases} cases: the GET routes in the classes the DAST engine attacks (${[...DAST_CLASSES].join(', ')}).`,
+      '',
+      head,
+      row('**DAST**', d.overall),
+    );
+    if (s.benchmark.either) {
+      out.push(row('SAST on the same cases', metrics(countOf(s.benchmark.sast.perCase, d.perCase))));
+      out.push(row('SAST or DAST', s.benchmark.either.overall));
+    }
+    out.push('', '| Case | DAST result |', '|---|---|');
+    for (const [id, r] of Object.entries(d.perCase)) out.push(`| ${id} | ${r.toUpperCase()} |`);
+    if (d.unexplained?.length) {
+      out.push('', 'DAST findings that no scored case explains:', '', '| Class reported | Route | Parameter | Case on that route |', '|---|---|---|---|');
+      for (const u of d.unexplained) out.push(`| ${u.class} | ${u.url} | ${u.param ?? ''} | ${u.routeCase ?? ''} |`);
+    }
+    out.push('');
+  }
+  if (Object.keys(s.apps).length) {
+    out.push('## Public apps: SAST', '');
+    out.push('| App | Official vulnerabilities in scope | Found | Recall | In-scope findings | Real (listed + unlisted) | False positives | Precision | Outside scope |');
+    out.push('|---|---|---|---|---|---|---|---|---|');
+    for (const [app, a] of Object.entries(s.apps)) {
+      const f = a.findings;
+      out.push(
+        `| ${app} | ${a.officialList.inScope} | ${a.officialList.found} | ${pct(a.officialList.recall)} | ${f.inScope} | ${f.matchingOfficialList} + ${f.realButUnlisted} | ${f.falsePositive}${f.untriaged ? ` (+${f.untriaged} untriaged)` : ''} | ${pct(f.precision)} | ${f.outsideScope} |`,
+      );
+    }
+    out.push('', '### Official vulnerabilities', '', '| App | Id | Class | Found |', '|---|---|---|---|');
+    for (const [app, a] of Object.entries(s.apps)) {
+      for (const v of a.vulnerabilities) out.push(`| ${app} | ${v.id} | ${v.class} | ${v.inScope ? (v.found ? 'yes' : '**no**') : 'out of scope'} |`);
+    }
+    out.push('');
+  }
+  out.push('## Scan time', '', '| Scan | Seconds |', '|---|---|');
+  for (const [k, ms] of Object.entries(s.timings)) out.push(`| ${k} | ${(ms / 1000).toFixed(1)} |`);
+  out.push('');
+  return out.join('\n');
+}
+
+function countOf(perCase, only) {
+  const t = { tp: 0, fn: 0, fp: 0, tn: 0 };
+  for (const id of Object.keys(only)) t[perCase[id]] += 1;
+  return t;
+}
