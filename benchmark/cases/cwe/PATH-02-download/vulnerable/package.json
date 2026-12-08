@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-path-02-download-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case PATH-02 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

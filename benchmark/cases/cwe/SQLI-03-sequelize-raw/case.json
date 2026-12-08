@@ -1,0 +1,16 @@
+{
+  "id": "SQLI-03",
+  "set": "cwe",
+  "title": "Raw Sequelize query with an interpolated value",
+  "class": "sql-injection",
+  "cwe": "CWE-89",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/89.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  }
+}

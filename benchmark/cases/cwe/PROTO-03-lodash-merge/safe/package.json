@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-proto-03-lodash-merge-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case PROTO-03 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "lodash": "4.18.1"
+  }
+}

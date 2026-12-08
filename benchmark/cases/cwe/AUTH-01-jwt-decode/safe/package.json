@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-auth-01-jwt-decode-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case AUTH-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "jsonwebtoken": "9.0.3"
+  }
+}

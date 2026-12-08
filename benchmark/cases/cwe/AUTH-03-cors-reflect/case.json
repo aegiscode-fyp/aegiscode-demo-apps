@@ -1,0 +1,17 @@
+{
+  "id": "AUTH-03",
+  "set": "cwe",
+  "title": "CORS reflects any origin with credentials",
+  "class": "insecure-auth-config",
+  "cwe": "CWE-942",
+  "owasp2021": "A05:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/942.html",
+      "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing",
+      "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+    ]
+  }
+}

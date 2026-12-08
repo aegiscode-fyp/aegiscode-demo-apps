@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-path-01-read-file-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case PATH-01 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-redir-01-login-next-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case REDIR-01 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

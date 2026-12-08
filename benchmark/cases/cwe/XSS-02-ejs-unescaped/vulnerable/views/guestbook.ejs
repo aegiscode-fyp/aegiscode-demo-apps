@@ -1,0 +1,9 @@
+<!doctype html>
+<title>Guestbook</title>
+<h1>Guestbook</h1>
+<ul>
+<% entries.forEach(function (entry) { %>
+  <li><%- entry %></li> <%# @bench vuln-line %>
+<% }) %>
+</ul>
+<form><input name="entry"><button>Sign</button></form>

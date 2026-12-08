@@ -1,0 +1,16 @@
+{
+  "id": "PROTO-01",
+  "set": "cwe",
+  "title": "Hand-written deep merge copies __proto__ keys",
+  "class": "prototype-pollution",
+  "cwe": "CWE-1321",
+  "owasp2021": "A08:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/1321.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html"
+    ]
+  }
+}

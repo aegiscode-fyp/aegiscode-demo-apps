@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-code-02-function-filter-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case CODE-02 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

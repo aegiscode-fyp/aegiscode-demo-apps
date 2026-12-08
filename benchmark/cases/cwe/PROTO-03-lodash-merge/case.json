@@ -1,0 +1,20 @@
+{
+  "id": "PROTO-03",
+  "set": "cwe",
+  "title": "Request body merged with lodash@4.17.4 (CVE-2018-3721)",
+  "class": "prototype-pollution",
+  "cwe": "CWE-1321",
+  "owasp2021": "A08:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/1321.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html",
+      "https://github.com/advisories/GHSA-fvqr-27wr-82fm"
+    ],
+    "advisories": [
+      "GHSA-fvqr-27wr-82fm"
+    ]
+  }
+}

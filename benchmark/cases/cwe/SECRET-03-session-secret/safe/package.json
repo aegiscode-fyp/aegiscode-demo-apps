@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-secret-03-session-secret-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case SECRET-03 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "express-session": "1.19.0"
+  }
+}

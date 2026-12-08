@@ -1,0 +1,18 @@
+{
+  "id": "NOSQL-01",
+  "set": "cwe",
+  "title": "Login filter accepts query operators such as $ne",
+  "class": "nosql-injection",
+  "cwe": "CWE-943",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/943.html",
+      "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
+    ]
+  },
+  "needs": "MongoDB (MONGO_URL)"
+}

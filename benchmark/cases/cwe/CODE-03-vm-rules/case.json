@@ -1,0 +1,17 @@
+{
+  "id": "CODE-03",
+  "set": "cwe",
+  "title": "Client rule run in node:vm, which is not a sandbox",
+  "class": "code-injection",
+  "cwe": "CWE-94",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/94.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html",
+      "https://nodejs.org/api/vm.html"
+    ]
+  }
+}

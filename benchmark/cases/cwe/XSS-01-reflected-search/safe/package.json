@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-xss-01-reflected-search-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case XSS-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "escape-html": "1.0.3"
+  }
+}

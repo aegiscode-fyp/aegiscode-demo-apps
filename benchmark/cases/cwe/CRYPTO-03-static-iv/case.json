@@ -1,0 +1,16 @@
+{
+  "id": "CRYPTO-03",
+  "set": "cwe",
+  "title": "AES-CBC with a fixed all-zero IV",
+  "class": "weak-crypto",
+  "cwe": "CWE-329",
+  "owasp2021": "A02:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/329.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+    ]
+  }
+}

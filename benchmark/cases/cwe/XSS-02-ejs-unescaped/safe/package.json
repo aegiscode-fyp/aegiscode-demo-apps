@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-xss-02-ejs-unescaped-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case XSS-02 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "ejs": "3.1.10"
+  }
+}

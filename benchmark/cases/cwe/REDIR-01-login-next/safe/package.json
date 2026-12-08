@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-redir-01-login-next-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case REDIR-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "CRYPTO-01",
+  "set": "cwe",
+  "title": "Passwords stored as unsalted MD5",
+  "class": "weak-crypto",
+  "cwe": "CWE-328",
+  "owasp2021": "A02:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/328.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "https://cwe.mitre.org/data/definitions/916.html"
+    ]
+  }
+}
