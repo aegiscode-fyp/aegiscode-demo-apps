@@ -8,16 +8,39 @@
   ],
   "apps": {
     "juice-shop": {
-      "exclude": ["^data/static/codefixes/", "^scripts/"],
+      "exclude": [
+        "^data/static/codefixes/",
+        "^scripts/"
+      ],
       "why": "data/static/codefixes/ holds the answer options of the coding challenges; the app reads them as text and never runs them. scripts/ is release tooling."
     },
     "nodegoat": {
-      "exclude": ["^Gruntfile\\.js$", "^artifacts/"],
+      "exclude": [
+        "^Gruntfile\\.js$",
+        "^artifacts/"
+      ],
       "why": "Gruntfile.js is the build tool; artifacts/db-reset.js seeds the database before the app starts."
     },
     "dvna": {
       "exclude": [],
       "why": "Nothing beyond the shared rules."
+    },
+    "vulnerable-node": {
+      "exclude": [
+        "^sast/",
+        "^mocks/",
+        "^scripts/",
+        "^postman/",
+        "^pipelines/",
+        "^db/"
+      ],
+      "why": "sast/ is the authors' seed benchmark, scored on its own; mocks/ are fake internal services for the SSRF lab; scripts/, postman/, pipelines/ and db/ are tooling and seed data."
+    },
+    "nodejs-goof": {
+      "exclude": [
+        "^exploits/"
+      ],
+      "why": "exploits/ holds the attack scripts, not the app."
     }
   }
 }

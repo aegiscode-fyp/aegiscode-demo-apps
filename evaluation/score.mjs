@@ -115,11 +115,11 @@ function scoreUnion(sast, dast) {
 const scope = readJson(path.join(HERE, 'scope.json'));
 const triageKey = (f) => `${f.ruleId}|${f.location.file}|${f.location.line}`;
 
-function scoreApp(app, run) {
-  const truth = readJson(path.join(HERE, 'ground-truth', `${app}.json`));
+function scoreApp(app, run, base = HERE) {
+  const truth = readJson(path.join(base, 'ground-truth', `${app}.json`));
   const rules = [...scope.excludeEverywhere, ...scope.apps[app].exclude].map((r) => new RegExp(r));
   const inScope = run.findings.filter((f) => !rules.some((r) => r.test(f.location.file)));
-  const triagePath = path.join(HERE, 'triage', `${app}.json`);
+  const triagePath = path.join(base, 'triage', `${app}.json`);
   const triage = fs.existsSync(triagePath) ? readJson(triagePath).findings : {};
 
   const matched = new Map(); // findingId -> vulnerability id
@@ -167,7 +167,7 @@ function scoreApp(app, run) {
 }
 
 // ---------- Run ----------
-const summary = { generatedAt: new Date().toISOString(), aegiscode: null, benchmark: {}, apps: {}, timings: {} };
+const summary = { generatedAt: new Date().toISOString(), aegiscode: null, benchmark: {}, apps: {}, holdout: null, timings: {} };
 const benchSast = raw('benchmark', 'sast');
 const benchDast = raw('benchmark', 'dast');
 if (benchSast) {
@@ -186,6 +186,42 @@ for (const app of ['juice-shop', 'nodegoat', 'dvna']) {
   summary.apps[app] = scoreApp(app, run);
   summary.timings[`${app} SAST`] = run.durationMs;
 }
+
+// ---------- Held-out apps (holdout/) ----------
+// Scored like the public apps, plus the vulnerable-node authors' own seed benchmark.
+const HOLDOUT = path.join(HERE, 'holdout');
+function scoreSeeds(run) {
+  const truth = readJson(path.join(HOLDOUT, 'ground-truth', 'vulnerable-node-seeds.json'));
+  const rel = (f) => 'sast/seeds/' + f; // the seeds folder itself was scanned
+  const inClasses = run.findings.filter((f) => f.vulnerabilityType !== 'other');
+  const seeds = truth.seeds.filter((s) => s.inScope).map((s) => ({
+    file: s.file,
+    class: s.class,
+    found: inClasses.some((f) => rel(f.location.file) === s.file && f.vulnerabilityType === s.class),
+  }));
+  const clean = truth.cleanSeeds.map((file) => ({ file, findings: inClasses.filter((f) => rel(f.location.file) === file).length }));
+  const tp = seeds.filter((s) => s.found).length;
+  const fp = clean.filter((c) => c.findings > 0).length;
+  return { inScope: seeds.length, found: tp, recall: tp / seeds.length, cleanSeedsWithFindings: fp, cleanSeeds: clean.length, seeds, clean };
+}
+function scoreHoldout(engine) {
+  const out = {};
+  for (const app of ['vulnerable-node', 'nodejs-goof']) {
+    const run = raw(`holdout-${app}`, engine);
+    if (run) out[app] = scoreApp(app, run, HOLDOUT);
+  }
+  const seedsRun = raw('holdout-vulnerable-node-seeds', engine);
+  if (seedsRun) out['vulnerable-node seeds'] = scoreSeeds(seedsRun);
+  return Object.keys(out).length ? out : null;
+}
+summary.holdout = scoreHoldout('sast');
+summary.holdoutTools = {};
+for (const [engine, label] of Object.entries({ 'semgrep-default': 'Semgrep p/default', njsscan: 'njsscan' })) {
+  const h = scoreHoldout(engine);
+  if (h) summary.holdoutTools[label] = h;
+}
+const holdoutRun = raw('holdout-vulnerable-node', 'sast');
+if (holdoutRun) summary.holdoutAegiscode = holdoutRun.aegiscode;
 
 // ---------- Comparison with other SAST tools (compare/run-tools.mjs) ----------
 // Every tool is scored with the same ground truth, scope and matching. On the public apps only
@@ -219,7 +255,10 @@ if (Object.keys(compare.benchmark).length > 1) summary.compare = compare;
 
 fs.writeFileSync(path.join(HERE, 'results', 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 fs.writeFileSync(path.join(HERE, 'results', 'RESULTS.md'), renderMarkdown(summary));
-const pending = Object.entries(summary.apps).filter(([, a]) => a.untriaged.length);
+const pending = [
+  ...Object.entries(summary.apps),
+  ...Object.entries(summary.holdout ?? {}).filter(([k]) => !k.includes('seeds')),
+].filter(([, a]) => a.untriaged?.length);
 for (const [app, a] of pending) console.log(`${app}: ${a.untriaged.length} findings still need triage (see summary.json)`);
 console.log('Wrote evaluation/results/summary.json and RESULTS.md');
 
@@ -316,6 +355,57 @@ function renderMarkdown(s) {
       out.push('');
     }
   }
+  if (s.holdout) {
+    const h = s.holdout;
+    const tools = { AegisCode: h, ...s.holdoutTools };
+    out.push('## Held-out apps (not used while changing the rules)', '');
+    if (s.holdoutAegiscode) out.push(`Scanned with AegisCode \`${s.holdoutAegiscode.commit.slice(0, 7)}\`${s.holdoutAegiscode.dirty ? ' (with uncommitted changes)' : ''}. Protocol: holdout/README.md.`, '');
+    out.push('| Set | ' + Object.keys(tools).join(' | ') + ' |', '|---|' + Object.keys(tools).map(() => '---').join('|') + '|');
+    for (const app of ['vulnerable-node', 'nodejs-goof']) {
+      if (!h[app]) continue;
+      out.push(`| ${app}: official items found | ${Object.values(tools).map((t) => (t[app] ? `${t[app].officialList.found} / ${t[app].officialList.inScope} (${pct(t[app].officialList.recall)})` : 'n/a')).join(' | ')} |`);
+    }
+    const sd = 'vulnerable-node seeds';
+    if (h[sd]) {
+      out.push(`| vulnerable-node seed benchmark: seeds found | ${Object.values(tools).map((t) => (t[sd] ? `${t[sd].found} / ${t[sd].inScope} (${pct(t[sd].recall)})` : 'n/a')).join(' | ')} |`);
+      out.push(`| clean seeds with a finding | ${Object.values(tools).map((t) => (t[sd] ? `${t[sd].cleanSeedsWithFindings} / ${t[sd].cleanSeeds}` : 'n/a')).join(' | ')} |`);
+    }
+    out.push('');
+    for (const app of ['vulnerable-node', 'nodejs-goof']) {
+      const a = h[app];
+      if (!a) continue;
+      const f = a.findings;
+      out.push(`**${app} (AegisCode):** ${f.inScope} in-scope findings, ${f.matchingOfficialList} on official items, ${f.realButUnlisted} real but unlisted, ${f.falsePositive} false positives${f.untriaged ? `, ${f.untriaged} not yet triaged` : ''}; precision ${pct(f.precision)}.`, '');
+      out.push('| Id | Class | Found |', '|---|---|---|');
+      for (const v of a.vulnerabilities) out.push(`| ${v.id} | ${v.class} | ${v.found ? 'yes' : '**no**'} |`);
+      out.push('');
+    }
+    if (h[sd]) {
+      out.push('| Seed | Class | Found |', '|---|---|---|');
+      for (const x of h[sd].seeds) out.push(`| ${x.file.replace('sast/seeds/', '')} | ${x.class} | ${x.found ? 'yes' : '**no**'} |`);
+      for (const c of h[sd].clean) out.push(`| ${c.file.replace('sast/seeds/', '')} | clean | ${c.findings ? `**${c.findings} finding(s)**` : 'no findings'} |`);
+      out.push('');
+    }
+  }
+  const base = baseline();
+  if (base && s.benchmark.sast && base.benchmark.sast) {
+    out.push(`## Before and after the rule changes (baseline \`${base.aegiscode.commit.slice(0, 7)}\`)`, '');
+    out.push('The rules were changed after the baseline results were seen; both are shown so the effect stays visible. See README.md.', '');
+    out.push(head);
+    out.push(row(`Benchmark, baseline`, base.benchmark.sast.overall), row('Benchmark, now', s.benchmark.sast.overall));
+    for (const set of ['osv', 'cwe']) {
+      out.push(row(`${set.toUpperCase()} set, baseline`, base.benchmark.sast.bySet[set]), row(`${set.toUpperCase()} set, now`, s.benchmark.sast.bySet[set]));
+    }
+    out.push('', '| App | Official found, baseline → now | In-scope findings | False positives | Real but unlisted | Precision |', '|---|---|---|---|---|---|');
+    for (const [app, a] of Object.entries(s.apps)) {
+      const b = base.apps[app];
+      if (!b) continue;
+      out.push(
+        `| ${app} | ${b.officialList.found} → ${a.officialList.found} of ${a.officialList.inScope} | ${b.findings.inScope} → ${a.findings.inScope} | ${b.findings.falsePositive} → ${a.findings.falsePositive} | ${b.findings.realButUnlisted} → ${a.findings.realButUnlisted} | ${pct(b.findings.precision)} → ${pct(a.findings.precision)} |`,
+      );
+    }
+    out.push('');
+  }
   out.push('## Scan time', '', '| Scan | Seconds |', '|---|---|');
   for (const [k, ms] of Object.entries(s.timings)) out.push(`| ${k} | ${(ms / 1000).toFixed(1)} |`);
   if (s.compare) {
@@ -326,6 +416,12 @@ function renderMarkdown(s) {
   }
   out.push('');
   return out.join('\n');
+}
+
+// The scores from before the rule changes, kept in results/baseline-490aa9a/.
+function baseline() {
+  const p = path.join(HERE, 'results', 'baseline-490aa9a', 'summary.json');
+  return fs.existsSync(p) ? readJson(p) : null;
 }
 
 function countOf(perCase, only) {

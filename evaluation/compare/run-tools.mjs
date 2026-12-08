@@ -34,9 +34,19 @@ const TARGETS = {
   dvna: path.join(EVAL, 'apps', 'dvna'),
 };
 
-const { values } = parseArgs({ options: { tool: { type: 'string' }, target: { type: 'string' } } });
+const HOLDOUT_TARGETS = {
+  'holdout-vulnerable-node': path.join(EVAL, 'holdout', 'apps', 'vulnerable-node'),
+  'holdout-vulnerable-node-seeds': path.join(EVAL, 'holdout', 'apps', 'vulnerable-node', 'sast', 'seeds'),
+  'holdout-nodejs-goof': path.join(EVAL, 'holdout', 'apps', 'nodejs-goof'),
+};
+Object.assign(TARGETS, HOLDOUT_TARGETS);
+const { values } = parseArgs({
+  options: { tool: { type: 'string' }, target: { type: 'string' }, holdout: { type: 'boolean', default: false } },
+});
 const tools = values.tool ? [values.tool] : ['semgrep-default', 'njsscan'];
-const targets = values.target ? [values.target] : Object.keys(TARGETS);
+const targets = values.target
+  ? [values.target]
+  : Object.keys(TARGETS).filter((t) => t.startsWith('holdout-') === values.holdout);
 
 // ---------- CWE -> AegisCode class ----------
 const mapping = JSON.parse(fs.readFileSync(path.join(HERE, 'cwe-classes.json'), 'utf8'));

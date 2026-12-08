@@ -22,6 +22,7 @@ const { values } = parseArgs({
     aegiscode: { type: 'string' },
     dast: { type: 'string' },
     'skip-sast': { type: 'boolean', default: false },
+    holdout: { type: 'boolean', default: false },
   },
 });
 if (!values.aegiscode) {
@@ -67,14 +68,22 @@ if (!values['skip-sast']) {
   const { SastEngine } = await load('engine-sast');
   const sast = new SastEngine({ rulesDir: meta.rulesDir });
   await sast.checkPrerequisites();
-  const targets = [
-    ['benchmark', path.join(ROOT, 'benchmark')],
-    ['juice-shop', path.join(HERE, 'apps', 'juice-shop')],
-    ['nodegoat', path.join(HERE, 'apps', 'NodeGoat')],
-    ['dvna', path.join(HERE, 'apps', 'dvna')],
-  ];
+  // --holdout scans only the held-out apps (holdout/README.md), which were not used while the
+  // rules were changed.
+  const targets = values.holdout
+    ? [
+        ['holdout-vulnerable-node', path.join(HERE, 'holdout', 'apps', 'vulnerable-node')],
+        ['holdout-vulnerable-node-seeds', path.join(HERE, 'holdout', 'apps', 'vulnerable-node', 'sast', 'seeds')],
+        ['holdout-nodejs-goof', path.join(HERE, 'holdout', 'apps', 'nodejs-goof')],
+      ]
+    : [
+        ['benchmark', path.join(ROOT, 'benchmark')],
+        ['juice-shop', path.join(HERE, 'apps', 'juice-shop')],
+        ['nodegoat', path.join(HERE, 'apps', 'NodeGoat')],
+        ['dvna', path.join(HERE, 'apps', 'dvna')],
+      ];
   for (const [name, dir] of targets) {
-    if (!fs.existsSync(dir)) throw new Error(`${dir} is missing. Run evaluation/fetch-apps.sh first.`);
+    if (!fs.existsSync(dir)) throw new Error(`${dir} is missing. Run evaluation/fetch-apps.sh (or evaluation/holdout/fetch-apps.sh) first.`);
     const startedAt = Date.now();
     save(name, 'SAST', path.relative(ROOT, dir), meta, startedAt, await sast.scan(dir));
   }
