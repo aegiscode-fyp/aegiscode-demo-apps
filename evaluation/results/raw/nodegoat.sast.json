@@ -2,12 +2,12 @@
   "engine": "SAST",
   "target": "evaluation/apps/NodeGoat",
   "aegiscode": {
-    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
     "dirty": false,
-    "sastRules": 56
+    "sastRules": 63
   },
-  "startedAt": "2026-12-08T15:01:55.350Z",
-  "durationMs": 3109,
+  "startedAt": "2026-12-08T20:33:04.873Z",
+  "durationMs": 3526,
   "warnings": [],
   "findings": [
     {
@@ -255,6 +255,25 @@
       "owasp": [
         "A07:2021",
         "A07:2025"
+      ]
+    },
+    {
+      "findingId": "534c2302c39ab2cc",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "express-session is set up without cookie.secure, and its default is false, so the session cookie is also sent over plain HTTP, where it can be sniffed and reused. Set cookie: { secure: true, httpOnly: true, sameSite: \"lax\" } (behind a proxy, also app.set(\"trust proxy\", 1)).",
+      "location": {
+        "file": "server.js",
+        "line": 78,
+        "column": 13
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.session-cookie-not-secure",
+      "cwe": "CWE-614",
+      "confidence": "medium",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
       ]
     },
     {

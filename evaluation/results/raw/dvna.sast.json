@@ -2,12 +2,12 @@
   "engine": "SAST",
   "target": "evaluation/apps/dvna",
   "aegiscode": {
-    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
     "dirty": false,
-    "sastRules": 56
+    "sastRules": 63
   },
-  "startedAt": "2026-12-08T15:01:58.460Z",
-  "durationMs": 3049,
+  "startedAt": "2026-12-08T20:33:08.399Z",
+  "durationMs": 3320,
   "warnings": [],
   "findings": [
     {
@@ -43,63 +43,6 @@
       "ruleId": "aegiscode.javascript.command-injection.exec-non-literal",
       "cwe": "CWE-78",
       "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "872970551de2850a",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/appHandler.js",
-        "line": 85,
-        "column": 19
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "49af8863e5caa021",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/appHandler.js",
-        "line": 107,
-        "column": 18
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "53933f5997613d6f",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/appHandler.js",
-        "line": 145,
-        "column": 15
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
       "owasp": [
         "A03:2021",
         "A05:2025"
@@ -144,44 +87,6 @@
       ]
     },
     {
-      "findingId": "7c1caae2cae25099",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/authHandler.js",
-        "line": 21,
-        "column": 16
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "ec5862aaadcaec94",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/authHandler.js",
-        "line": 43,
-        "column": 16
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
       "findingId": "468271623547009c",
       "engine": "SAST",
       "vulnerabilityType": "weak-crypto",
@@ -198,25 +103,6 @@
       "owasp": [
         "A02:2021",
         "A04:2025"
-      ]
-    },
-    {
-      "findingId": "35fd184b844b9078",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "core/authHandler.js",
-        "line": 72,
-        "column": 17
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
       ]
     },
     {

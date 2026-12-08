@@ -79,9 +79,17 @@
       "verdict": "real",
       "reason": "req.body.id goes straight into a MarsDB (MongoDB-style) filter, so an object such as {\"$ne\": -1} selects another review. Same pattern as the listed NoSQL Manipulation challenge."
     },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/likeProductReviews.ts|36": {
+      "verdict": "real",
+      "reason": "req.body.id goes straight into a MarsDB update filter, so an operator object such as {\"$ne\": -1} picks other reviews."
+    },
     "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/likeProductReviews.ts|43": {
       "verdict": "real",
       "reason": "req.body.id goes straight into a MarsDB (MongoDB-style) filter, so an object such as {\"$ne\": -1} selects another review. Same pattern as the listed NoSQL Manipulation challenge."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/likeProductReviews.ts|51": {
+      "verdict": "real",
+      "reason": "Same filter built from req.body.id as line 36."
     },
     "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/order.ts|125": {
       "verdict": "false-positive",
@@ -98,6 +106,10 @@
     "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/orderHistory.ts|17": {
       "verdict": "false-positive",
       "reason": "The value comes from the signed login token, not from the request."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/orderHistory.ts|36": {
+      "verdict": "false-positive",
+      "reason": "req.params.id is always a string, so no operator object can reach the filter."
     },
     "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/passkey.ts|140": {
       "verdict": "false-positive",
@@ -147,9 +159,21 @@
       "verdict": "false-positive",
       "reason": "The key must match an existing coding challenge (retrieveCodeSnippet checks it and the route answers 404 before this line)."
     },
+    "aegiscode.javascript.sql-injection.sequelize-where-from-json|routes/recycles.ts|12": {
+      "verdict": "real",
+      "reason": "JSON.parse(req.params.id) lets the client send an array or object as the id, e.g. [1,2,3] turns into an IN list and returns other users' recycle items."
+    },
     "aegiscode.javascript.weak-crypto.insecure-random|lib/insecurity.ts|53": {
       "verdict": "real",
       "reason": "Math.random() is used as a JWT secret; it is not a cryptographic random source."
+    },
+    "aegiscode.javascript.xss.angular-bypass-security-trust|frontend/src/app/data-export/data-export.component.ts|58": {
+      "verdict": "false-positive",
+      "reason": "The captcha image is an SVG the server generates; no user text reaches it."
+    },
+    "aegiscode.javascript.xss.angular-bypass-security-trust|frontend/src/app/score-board/score-board.component.ts|103": {
+      "verdict": "false-positive",
+      "reason": "Challenge descriptions come from the app's own challenges.yml."
     },
     "aegiscode.javascript.xss.inner-html|frontend/src/hacking-instructor/index.ts|126": {
       "verdict": "false-positive",

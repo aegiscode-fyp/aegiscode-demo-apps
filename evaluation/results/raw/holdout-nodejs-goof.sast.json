@@ -1,0 +1,223 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/holdout/apps/nodejs-goof",
+  "aegiscode": {
+    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
+    "dirty": false,
+    "sastRules": 63
+  },
+  "startedAt": "2026-12-08T20:33:24.795Z",
+  "durationMs": 3378,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "d0d2c5c4dc0bccec",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "app.js",
+        "line": 42,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "02ca619381990f2e",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "express-session is set up without cookie.secure, and its default is false, so the session cookie is also sent over plain HTTP, where it can be sniffed and reused. Set cookie: { secure: true, httpOnly: true, sameSite: \"lax\" } (behind a proxy, also app.set(\"trust proxy\", 1)).",
+      "location": {
+        "file": "app.js",
+        "line": 42,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.session-cookie-not-secure",
+      "cwe": "CWE-614",
+      "confidence": "medium",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "d0a6e5d3aff69ca6",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "mongoose-db.js",
+        "line": 52,
+        "column": 54
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "9384e2a7076fe32e",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/index.js",
+        "line": 52,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ed834451752ee17c",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "high",
+      "message": "A shell command is built from variables and run with exec()/execSync(). If any part comes from a user, file name or other untrusted source, an attacker can inject extra commands. Use execFile()/spawn() with an argument array instead.",
+      "location": {
+        "file": "routes/index.js",
+        "line": 174,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.command-injection.exec-non-literal",
+      "cwe": "CWE-78",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "467489330f637f66",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "Math.random() is used to make a security value (token, password, OTP, salt, session id...). Its output can be predicted. Use crypto.randomBytes(), crypto.randomInt() or crypto.randomUUID() instead.",
+      "location": {
+        "file": "routes/index.js",
+        "line": 330,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.insecure-random",
+      "cwe": "CWE-338",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "8c1c6bb9d4c457e4",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "routes/index.js",
+        "line": 360,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "5bf094b2418baf70",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/admin.ejs",
+        "line": 17,
+        "column": 55
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "4bcc6e960e7d52d4",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/index.ejs",
+        "line": 20,
+        "column": 87
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1baf1d1037c73c5f",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/layout.ejs",
+        "line": 12,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ada108f5e8111e8a",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/layout.hbs",
+        "line": 12,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,719 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout/apps/vulnerable-node",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T20:34:06.766Z",
+  "durationMs": 8587,
+  "findings": [
+    {
+      "findingId": "28f26aea595c54b4",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 55
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "63c4683e43ee48f6",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 55
+      },
+      "ruleId": "cookie_session_no_path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "cfba98e48aa7f9ce",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 55
+      },
+      "ruleId": "cookie_session_no_samesite",
+      "cwe": "CWE-1275",
+      "message": "Default session middleware settings: `sameSite` attribute is not configured to strict or lax. These configurations provides protection against Cross Site Request Forgery attacks."
+    },
+    {
+      "findingId": "64f9a399640794df",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 55
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "dcbfcd50baa6d6ca",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "sast/seeds/eval-code.js",
+        "line": 16
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "7266b2b8e9da91a2",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/account.js",
+        "line": 15
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "7d987234ccad5d2a",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/auth.js",
+        "line": 8
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "5f064b6ad52fcd04",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/auth.js",
+        "line": 63
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "c270123f0c9a933d",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/extras.js",
+        "line": 32
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "71e2c823199ba0e0",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/extras.js",
+        "line": 34
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "dde88e81a0b1650b",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/orders.js",
+        "line": 29
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "828ffb2e6f3082b7",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/orders.js",
+        "line": 43
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "5461ef30d0a56dac",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/orders.js",
+        "line": 51
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "5e1bc3b1ffa97c05",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/pages.js",
+        "line": 11
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "6cea89bb5613e946",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/pages.js",
+        "line": 44
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "f4f385ecee2ee1fa",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/progress.js",
+        "line": 52
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "1129278e08aee599",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/progress.js",
+        "line": 57
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "485fbe1414cdfcee",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 15
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "4438b337ce4a3a23",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 20
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "4d18c9f6d4d072e3",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 26
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "adce47c94857d864",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 71
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "07a3c0b533b3d9c9",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 72
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "4cd6bdfa868c1fec",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 21
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "f15fa316409b9955",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 25
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "3381b033f45513f6",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 26
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "7838acb22c6126ff",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 31
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "975626233b42494c",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 41
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "a892ca4d7befb7e5",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 42
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "2832aa4606a10844",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 45
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "2d16753a442f760a",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 48
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "60326b16508d9752",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "server.js",
+        "line": 92
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "6cb7d46a5e913723",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "middleware/auth.js",
+        "line": 8
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "510c81627566c89a",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "routes/auth.js",
+        "line": 34
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "bea420ed71925fcc",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "routes/auth.js",
+        "line": 38
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "3203ee4a8525ae15",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "routes/shop.js",
+        "line": 84
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "908ff74a902de261",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "sast/seeds/clean-escaped.js",
+        "line": 18
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "8db887bdd563b0b1",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "sast/seeds/open-redirect.js",
+        "line": 6
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "0033f78d5dc0b0d0",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "sast/seeds/clean-escaped.js",
+        "line": 14
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "6c9327d530adc8be",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "sast/seeds/eval-code.js",
+        "line": 16
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "b0f0cf4951e1d7a4",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "sast/seeds/xss-raw-echo.js",
+        "line": 6
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "7407b4c6d313c1fb",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "routes/extras.js",
+        "line": 32
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "485486e3cc6f41c6",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "sast/seeds/deserialization.js",
+        "line": 21
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "e950af5334801597",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/progress.js",
+        "line": 62
+      },
+      "ruleId": "generic_path_traversal",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in createReadStream()/readFile()/readFileSync()/readFileAsync() can end up in Directory Traversal Attack. A Directory Traversal Attack (also known as Path Traversal Attack) is a type of security vulnerability that occurs when an attacker is able to access files or directories on a server that are outside the intended directory structure. This attack leverages insufficient validation or sanitization of user inputs in applications that interact with the file system. Strictly validate user inputs. Ensure that user-supplied paths do not include sequences like ../ or ..\\\\ that could traverse directories. In Node.js, use the path module to safely handle and resolve file paths. The path.normalize() function can be used to ensure that paths do not go outside the intended directory."
+    },
+    {
+      "findingId": "7217e93c4b16acf0",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "sast/seeds/hardcoded-secret.js",
+        "line": 2
+      },
+      "ruleId": "hardcoded_jwt_secret",
+      "cwe": "CWE-798",
+      "message": "Hardcoded JWT secret was found. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "5ac47edbf3490706",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/extras.js",
+        "line": 15
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "6a7a1e5e03006f3b",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/progress.js",
+        "line": 62
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "5f9cdbe146c2aa63",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "sast/seeds/deserialization.js",
+        "line": 11
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "4356aaa1952d5c20",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "sast/seeds/crypto-weak.js",
+        "line": 10
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "ef83d7ddc71ecfc1",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "sast/seeds/crypto-weak.js",
+        "line": 5
+      },
+      "ruleId": "node_md5",
+      "cwe": "CWE-327",
+      "message": "MD5 is a a weak hash which is known to have collision. Use a strong hashing function."
+    },
+    {
+      "findingId": "cbe0bc5dada90595",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "sast/seeds/hardcoded-secret.js",
+        "line": 5
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "a073973dbb34be83",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "sast/seeds/hardcoded-secret.js",
+        "line": 4
+      },
+      "ruleId": "node_secret",
+      "cwe": "CWE-798",
+      "message": "A hardcoded secret is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "03067452a9c514e1",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "tests/exploits.js",
+        "line": 17
+      },
+      "ruleId": "node_secret",
+      "cwe": "CWE-798",
+      "message": "A hardcoded secret is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "333c8c3b47b009db",
+      "engine": "njsscan",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "db/init.js",
+        "line": 12
+      },
+      "ruleId": "node_sqli_injection",
+      "cwe": "CWE-89",
+      "message": "Untrusted input concatinated with raw SQL query can result in SQL Injection."
+    },
+    {
+      "findingId": "c1296cef03b41175",
+      "engine": "njsscan",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "model/db.js",
+        "line": 114
+      },
+      "ruleId": "node_sqli_injection",
+      "cwe": "CWE-89",
+      "message": "Untrusted input concatinated with raw SQL query can result in SQL Injection."
+    },
+    {
+      "findingId": "f94b2ef6d0ac8852",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 42
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    },
+    {
+      "findingId": "573d1c2a66c3774b",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "routes/tools.js",
+        "line": 41
+      },
+      "ruleId": "regex_injection_dos",
+      "cwe": "CWE-400",
+      "message": "User controlled data in RegExp() can make the application vulnerable to layer 7 DoS. If user input is used to create a regular expression without validation, it can be exploited to create a complex regular expression that takes an excessive amount of time to evaluate. This can lead to a Denial of Service (DoS) attack where the application becomes unresponsive. Even if a ReDoS attack is not intended, poorly crafted or complex regular expressions from user input can cause performance issues that impact the responsiveness of an application. Always sanitize and validate user input to ensure that only safe, expected characters are used in the pattern. This can be done by whitelisting known safe characters and escaping potentially harmful ones."
+    },
+    {
+      "findingId": "13650a17cb787cc5",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/layout.ejs",
+        "line": 35
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "a40958b93ca69a5e",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/product_detail.ejs",
+        "line": 71
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "3b9c9c8377f284ab",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/products.ejs",
+        "line": 14
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    }
+  ]
+}

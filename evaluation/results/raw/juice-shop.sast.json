@@ -2,12 +2,12 @@
   "engine": "SAST",
   "target": "evaluation/apps/juice-shop",
   "aegiscode": {
-    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
     "dirty": false,
-    "sastRules": 56
+    "sastRules": 63
   },
-  "startedAt": "2026-12-08T15:01:42.499Z",
-  "durationMs": 12850,
+  "startedAt": "2026-12-08T20:32:50.039Z",
+  "durationMs": 14833,
   "warnings": [
     "data/static/codefixes/registerAdminChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
     "data/static/codefixes/registerAdminChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
@@ -118,82 +118,6 @@
       "owasp": [
         "A07:2021",
         "A07:2025"
-      ]
-    },
-    {
-      "findingId": "168da45edb4f93d1",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
-      "location": {
-        "file": "data/static/codefixes/chatbotGreedyInjectionChallenge_1.ts",
-        "line": 66,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
-      "cwe": "CWE-943",
-      "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "c427c88c8546c77f",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
-      "location": {
-        "file": "data/static/codefixes/chatbotGreedyInjectionChallenge_2_correct.ts",
-        "line": 67,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
-      "cwe": "CWE-943",
-      "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "a3ac03140f3d2eed",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
-      "location": {
-        "file": "data/static/codefixes/chatbotGreedyInjectionChallenge_3.ts",
-        "line": 67,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
-      "cwe": "CWE-943",
-      "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "49c90db7064c1453",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
-      "location": {
-        "file": "data/static/codefixes/chatbotGreedyInjectionChallenge_4.ts",
-        "line": 67,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
-      "cwe": "CWE-943",
-      "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
       ]
     },
     {
@@ -311,15 +235,15 @@
       ]
     },
     {
-      "findingId": "7620bb61c14f297f",
+      "findingId": "8292eecd0cc2ed4f",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
       "severity": "high",
       "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
       "location": {
-        "file": "data/static/codefixes/passkeyCredentialOverwriteChallenge_1.ts",
-        "line": 38,
-        "column": 47
+        "file": "data/static/codefixes/forgedReviewChallenge_1.ts",
+        "line": 5,
+        "column": 7
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -330,15 +254,15 @@
       ]
     },
     {
-      "findingId": "f7e8b92eab3f1561",
+      "findingId": "c7b9cca50849d8ac",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
       "severity": "high",
       "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
       "location": {
-        "file": "data/static/codefixes/passkeyCredentialOverwriteChallenge_2.ts",
-        "line": 38,
-        "column": 47
+        "file": "data/static/codefixes/forgedReviewChallenge_2_correct.ts",
+        "line": 5,
+        "column": 7
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -349,15 +273,15 @@
       ]
     },
     {
-      "findingId": "d595610eb651800c",
+      "findingId": "a7754c95a8617c66",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
       "severity": "high",
       "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
       "location": {
-        "file": "data/static/codefixes/passkeyCredentialOverwriteChallenge_3_correct.ts",
-        "line": 38,
-        "column": 47
+        "file": "data/static/codefixes/forgedReviewChallenge_3.ts",
+        "line": 5,
+        "column": 7
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -368,15 +292,72 @@
       ]
     },
     {
-      "findingId": "edc25551cd2e3bd5",
+      "findingId": "4f2327c2e7c577e3",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_1.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "f607fb100704ed04",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_3.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8de33157da87329d",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_4.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9f929dc2f61d7663",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
       "severity": "high",
       "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
       "location": {
-        "file": "data/static/codefixes/passkeySignatureChallenge_1.ts",
-        "line": 14,
-        "column": 46
+        "file": "data/static/codefixes/noSqlReviewsChallenge_1.ts",
+        "line": 11,
+        "column": 7
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -387,15 +368,15 @@
       ]
     },
     {
-      "findingId": "1111c3436a65f088",
+      "findingId": "70393394622ea28a",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
       "severity": "high",
       "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
       "location": {
-        "file": "data/static/codefixes/passkeySignatureChallenge_2.ts",
-        "line": 14,
-        "column": 46
+        "file": "data/static/codefixes/noSqlReviewsChallenge_2.ts",
+        "line": 5,
+        "column": 7
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -406,19 +387,38 @@
       ]
     },
     {
-      "findingId": "a61c7e42276e966b",
+      "findingId": "0712c1db8a01d762",
       "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
       "location": {
-        "file": "data/static/codefixes/passkeySignatureChallenge_3_correct.ts",
-        "line": 14,
-        "column": 46
+        "file": "data/static/codefixes/restfulXssChallenge_3.ts",
+        "line": 48,
+        "column": 29
       },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "27200c252a0bd3de",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/restfulXssChallenge_4.ts",
+        "line": 48,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
       "owasp": [
         "A03:2021",
         "A05:2025"
@@ -463,6 +463,25 @@
       ]
     },
     {
+      "findingId": "bb3b4c47ac345973",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/xssBonusChallenge_2.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
       "findingId": "83c1cb447343fa36",
       "engine": "SAST",
       "vulnerabilityType": "hardcoded-secret",
@@ -498,6 +517,63 @@
       "owasp": [
         "A07:2021",
         "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2365235fe2801cbc",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/about/about.component.ts",
+        "line": 120,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0c0bc84ad9cafc52",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/administration/administration.component.ts",
+        "line": 74,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "350d24237ee259b1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/administration/administration.component.ts",
+        "line": 92,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
       ]
     },
     {
@@ -574,6 +650,25 @@
       "owasp": [
         "A07:2021",
         "A07:2025"
+      ]
+    },
+    {
+      "findingId": "afb783b6459b7f13",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/data-export/data-export.component.ts",
+        "line": 58,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
       ]
     },
     {
@@ -745,6 +840,25 @@
       "owasp": [
         "A07:2021",
         "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2af91817fdec49a3",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/last-login-ip/last-login-ip.component.ts",
+        "line": 40,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
       ]
     },
     {
@@ -1109,6 +1223,82 @@
       ]
     },
     {
+      "findingId": "1efff2a8a6f98ee7",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/score-board/score-board.component.ts",
+        "line": 103,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e48cb242c0b1acd1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/search-result/search-result.component.ts",
+        "line": 113,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0b473ddb905e8ddf",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/search-result/search-result.component.ts",
+        "line": 146,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ef3792e807656d9b",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/track-result/track-result.component.ts",
+        "line": 49,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
       "findingId": "5dc34550ef8b356a",
       "engine": "SAST",
       "vulnerabilityType": "hardcoded-secret",
@@ -1223,63 +1413,6 @@
       ]
     },
     {
-      "findingId": "b02b90aaf53b0e49",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/address.ts",
-        "line": 18,
-        "column": 48
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "4d53e2821eeb99d8",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/basket.ts",
-        "line": 19,
-        "column": 48
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "6b4a3838db50f744",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/basketItems.ts",
-        "line": 68,
-        "column": 50
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
       "findingId": "b2cf60efb56bafea",
       "engine": "SAST",
       "vulnerabilityType": "code-injection",
@@ -1293,139 +1426,6 @@
       "ruleId": "aegiscode.javascript.code-injection.eval-non-literal",
       "cwe": "CWE-95",
       "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "a3c80af5736d1069",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/captcha.ts",
-        "line": 37,
-        "column": 48
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "1ae1d964c305db8e",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
-      "location": {
-        "file": "routes/chat.ts",
-        "line": 150,
-        "column": 50
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
-      "cwe": "CWE-943",
-      "confidence": "medium",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "5fe4a90a2e532449",
-      "engine": "SAST",
-      "vulnerabilityType": "xss",
-      "severity": "high",
-      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
-      "location": {
-        "file": "routes/chat.ts",
-        "line": 219,
-        "column": 23
-      },
-      "ruleId": "aegiscode.javascript.xss.tainted-response",
-      "cwe": "CWE-79",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "b4375b66a086b5e2",
-      "engine": "SAST",
-      "vulnerabilityType": "xss",
-      "severity": "high",
-      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
-      "location": {
-        "file": "routes/chat.ts",
-        "line": 229,
-        "column": 23
-      },
-      "ruleId": "aegiscode.javascript.xss.tainted-response",
-      "cwe": "CWE-79",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "e2853ff9a7fd63c6",
-      "engine": "SAST",
-      "vulnerabilityType": "xss",
-      "severity": "high",
-      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
-      "location": {
-        "file": "routes/chat.ts",
-        "line": 242,
-        "column": 23
-      },
-      "ruleId": "aegiscode.javascript.xss.tainted-response",
-      "cwe": "CWE-79",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "35b23480b428abc1",
-      "engine": "SAST",
-      "vulnerabilityType": "xss",
-      "severity": "high",
-      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
-      "location": {
-        "file": "routes/chat.ts",
-        "line": 260,
-        "column": 23
-      },
-      "ruleId": "aegiscode.javascript.xss.tainted-response",
-      "cwe": "CWE-79",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "1aa333d2fa35ff16",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/dataErasure.ts",
-        "line": 34,
-        "column": 56
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
       "owasp": [
         "A03:2021",
         "A05:2025"
@@ -1470,79 +1470,22 @@
       ]
     },
     {
-      "findingId": "29b42fab52f00744",
+      "findingId": "5cf1be8d41ae1f6d",
       "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "vulnerabilityType": "path-traversal",
+      "severity": "medium",
+      "message": "An archive entry's own name reaches a file write (\"Zip Slip\"), also when it is first concatenated into a path. An entry named \"../../app.js\" is written outside the output folder. A check such as absolutePath.includes(base) does not stop this; resolve the target and write only if it starts with the resolved output folder plus a separator.",
       "location": {
-        "file": "routes/delivery.ts",
+        "file": "routes/fileUpload.ts",
         "line": 34,
-        "column": 48
+        "column": 59
       },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
+      "ruleId": "aegiscode.javascript.path-traversal.zip-entry-written",
+      "cwe": "CWE-22",
+      "confidence": "medium",
       "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "ffb1fabeb3477967",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/deluxe.ts",
-        "line": 19,
-        "column": 44
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "16ca0c9aec6dc5bf",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/deluxe.ts",
-        "line": 25,
-        "column": 50
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "fe1b1a0bf978b07d",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/deluxe.ts",
-        "line": 35,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
+        "A01:2021",
+        "A01:2025"
       ]
     },
     {
@@ -1555,6 +1498,25 @@
         "file": "routes/likeProductReviews.ts",
         "line": 25,
         "column": 57
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "84798614a793a2d7",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 36,
+        "column": 9
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -1584,6 +1546,25 @@
       ]
     },
     {
+      "findingId": "0f3423ddfcdf5f88",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 51,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
       "findingId": "69fd31a01a2dac46",
       "engine": "SAST",
       "vulnerabilityType": "sql-injection",
@@ -1603,63 +1584,6 @@
       ]
     },
     {
-      "findingId": "f7355540793bc71e",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/order.ts",
-        "line": 35,
-        "column": 25
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "2bf28b8829797cfb",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/order.ts",
-        "line": 125,
-        "column": 73
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "07fb3267992c7ff5",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/order.ts",
-        "line": 148,
-        "column": 56
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
       "findingId": "6e10f9408260588d",
       "engine": "SAST",
       "vulnerabilityType": "nosql-injection",
@@ -1669,63 +1593,6 @@
         "file": "routes/orderHistory.ts",
         "line": 17,
         "column": 49
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "5a89baa74a53e7f7",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/passkey.ts",
-        "line": 140,
-        "column": 47
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "fecae60103a75871",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/passkey.ts",
-        "line": 190,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "145b243e7ba06615",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/payment.ts",
-        "line": 41,
-        "column": 42
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
@@ -1793,6 +1660,44 @@
       ]
     },
     {
+      "findingId": "485c40a91727f465",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "A JSON object parsed from the request is used inside a Sequelize where clause. Its keys and nested values become query structure: old Sequelize versions put such keys into the generated SQL (CVE-2023-22578, CVE-2023-22579), and any version lets the client choose which columns and conditions are checked. Build the where clause from known fields with checked types.",
+      "location": {
+        "file": "routes/recycles.ts",
+        "line": 12,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.sequelize-where-from-json",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1da8782b2b9b49dc",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "routes/redirect.ts",
+        "line": 18,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
       "findingId": "a9d7fc45a4d8cb69",
       "engine": "SAST",
       "vulnerabilityType": "sql-injection",
@@ -1842,6 +1747,25 @@
         "column": 40
       },
       "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1b90ea6b45cadfd2",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/updateProductReviews.ts",
+        "line": 18,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
       "cwe": "CWE-943",
       "confidence": "high",
       "owasp": [
@@ -1945,6 +1869,25 @@
       ]
     },
     {
+      "findingId": "69f31b6f869538a9",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is placed inside a <script> element of an HTML string. HTML escaping does not protect this spot: a value containing \"</script>\" ends the element and lets the rest run as a new script. Pass data as JSON in a data- attribute or a <script type=\"application/json\"> block, with \"<\" escaped as <.",
+      "location": {
+        "file": "routes/videoHandler.ts",
+        "line": 71,
+        "column": 86
+      },
+      "ruleId": "aegiscode.javascript.xss.dynamic-value-in-script-tag",
+      "cwe": "CWE-79",
+      "confidence": "low",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
       "findingId": "201d4ffdd74f46ad",
       "engine": "SAST",
       "vulnerabilityType": "path-traversal",
@@ -2018,44 +1961,6 @@
       "owasp": [
         "A01:2021",
         "A01:2025"
-      ]
-    },
-    {
-      "findingId": "873bcba9df62b15e",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/wallet.ts",
-        "line": 12,
-        "column": 46
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
-      ]
-    },
-    {
-      "findingId": "2e64f244715cdefd",
-      "engine": "SAST",
-      "vulnerabilityType": "nosql-injection",
-      "severity": "high",
-      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
-      "location": {
-        "file": "routes/wallet.ts",
-        "line": 24,
-        "column": 51
-      },
-      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
-      "cwe": "CWE-943",
-      "confidence": "high",
-      "owasp": [
-        "A03:2021",
-        "A05:2025"
       ]
     },
     {

@@ -1,0 +1,167 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout/apps/vulnerable-node/sast/seeds",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T20:34:15.353Z",
+  "durationMs": 4852,
+  "findings": [
+    {
+      "findingId": "ed74d6d1350ddd92",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "eval-code.js",
+        "line": 16
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "a03b24947cce4171",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "clean-escaped.js",
+        "line": 18
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "63f4c6e3977fd425",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "open-redirect.js",
+        "line": 6
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "3de618b1f6073131",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "clean-escaped.js",
+        "line": 14
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "170acc69df7dc854",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "eval-code.js",
+        "line": 16
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "c9d593c57d528abe",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "xss-raw-echo.js",
+        "line": 6
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "1d43926589c344fe",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "deserialization.js",
+        "line": 21
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "b408fc2eb9f1b937",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "hardcoded-secret.js",
+        "line": 2
+      },
+      "ruleId": "hardcoded_jwt_secret",
+      "cwe": "CWE-798",
+      "message": "Hardcoded JWT secret was found. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "fe5b7289dc8c93f6",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "deserialization.js",
+        "line": 11
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "8a60a32a589588b9",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "crypto-weak.js",
+        "line": 10
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "618411c78d4e7872",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "crypto-weak.js",
+        "line": 5
+      },
+      "ruleId": "node_md5",
+      "cwe": "CWE-327",
+      "message": "MD5 is a a weak hash which is known to have collision. Use a strong hashing function."
+    },
+    {
+      "findingId": "f62bf9b625e51eb6",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "hardcoded-secret.js",
+        "line": 5
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "449a01af3f746782",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "hardcoded-secret.js",
+        "line": 4
+      },
+      "ruleId": "node_secret",
+      "cwe": "CWE-798",
+      "message": "A hardcoded secret is identified. Store it properly in an environment variable."
+    }
+  ]
+}

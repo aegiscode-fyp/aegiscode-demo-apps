@@ -125,6 +125,53 @@ Known limits of the comparison:
 - AegisCode's CWE set was written by the same people who wrote AegisCode's rules. The OSV set and
   the public apps are the fairer comparison.
 
+## Rule changes after the baseline
+
+The first scores (AegisCode `490aa9a`) are kept in `results/baseline-490aa9a/`, with their raw
+findings. After seeing them, the engines were changed in two rounds. Each change targets a cause
+the triage found, not a single case.
+
+**SAST, round 1:**
+
+- Validation is recognised: allow-list lookups (`SORT_COLUMNS[key]`), host and origin checks on
+  parsed URLs, base-folder checks on paths, `"//"` checks on redirect paths, `typeof` and
+  `{ $eq: ... }` before NoSQL queries, and `_.pick`.
+- The NoSQL filter rule skips Sequelize calls (`where:` / `include:`).
+- Handlers that destructure the request (`({ query }, res) => ...`) are taint sources.
+- New rules: a dynamic value inside a `<script>` element; `express-session` without
+  `cookie.secure`.
+
+**SAST, round 2:**
+
+- New rules: Angular `bypassSecurityTrust*()` with a non-constant value; archive entry names
+  written to disk ("Zip Slip" through string concatenation); request data parsed with
+  `minimist`-style argument parsers; PBKDF2 or bcrypt with a low work factor; a Sequelize `where`
+  clause built from `JSON.parse` of request data.
+- The NoSQL rule covers legacy `update(filter, { $set })`, and treats `req.params` as strings.
+- Responses declared as JSON, plain text, CSV or an event stream are not XSS sinks.
+- A `$where` value converted with `Number()` is not code injection.
+
+**DAST:**
+
+- URL path segments are attacked too (ZAP `activeScan-config` input vectors), so route
+  parameters are tested.
+- The DOM XSS rule (40026) runs in ZAP's headless Firefox.
+- The scan uses two threads, which keeps the browsers within a laptop's memory. With the default
+  thread count, an 8 GB machine ran out of memory.
+
+`RESULTS.md` shows the baseline and the new scores side by side. The SAST changes were also run
+on two real codebases (the AegisCode platform front end and the AegisCode packages): nothing new
+was reported, and two false positives on JSON and plain-text responses went away.
+
+Costs, reported as they are:
+
+- Skipping Sequelize drops two real DVNA findings. That app runs Sequelize v4, which still
+  accepts string operators.
+- The DAST scan now takes about 5 minutes (its cap) instead of under 30 seconds, mostly because
+  of the browser-based DOM XSS rule.
+- Because the changes were made after seeing these sets, their new scores are not blind. The
+  held-out apps in `holdout/` are the blind test.
+
 ## Results
 
 The latest scores are in [results/RESULTS.md](results/RESULTS.md); the full numbers, with every
