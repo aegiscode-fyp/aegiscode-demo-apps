@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "app": "vulnerable-node",
+  "repo": "https://github.com/cr0hn/vulnerable-node",
+  "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+  "license": "See LICENSE in the repository",
+  "officialList": "README \"Vulnerability map\", docs/labs/*.md and the VULN: comments in the code",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once.",
+  "vulnerabilities": [
+    {
+      "id": "VN-01",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "JSON body \"tags\" used as a Mongo filter value",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/shop.js#L32"
+      },
+      "locations": [
+        {
+          "file": "routes/shop.js",
+          "lines": [
+            40,
+            41
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-02",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Query parameter \"origin\" used as a Mongo filter value",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/shop.js#L50"
+      },
+      "locations": [
+        {
+          "file": "routes/shop.js",
+          "lines": [
+            57,
+            58
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-03",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Review bodies rendered with <%- %> (stored XSS)",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/views/product_detail.ejs#L70"
+      },
+      "locations": [
+        {
+          "file": "views/product_detail.ejs",
+          "lines": [
+            71
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-04",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "Login query built by concatenation",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/model/db.js#L9"
+      },
+      "locations": [
+        {
+          "file": "model/db.js",
+          "lines": [
+            13,
+            14
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-05",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "Search terms concatenated into ILIKE patterns",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/model/db.js#L21"
+      },
+      "locations": [
+        {
+          "file": "model/db.js",
+          "lines": [
+            25,
+            26
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-06",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "Sort column interpolated into ORDER BY",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/model/db.js#L97"
+      },
+      "locations": [
+        {
+          "file": "model/db.js",
+          "lines": [
+            101
+          ],
+          "role": "sink"
+        },
+        {
+          "file": "routes/orders.js",
+          "lines": [
+            51,
+            52
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-07",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "Login redirects to returnurl from the request",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/auth.js#L32"
+      },
+      "locations": [
+        {
+          "file": "routes/auth.js",
+          "lines": [
+            34,
+            35
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-08",
+      "class": "prototype-pollution",
+      "cwe": "CWE-1321",
+      "title": "Hand-written deep merge without a __proto__ guard",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/model/merge.js#L3"
+      },
+      "locations": [
+        {
+          "file": "model/merge.js",
+          "lines": [
+            12,
+            14
+          ],
+          "role": "sink"
+        },
+        {
+          "file": "routes/account.js",
+          "lines": [
+            45
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-09",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "Session secret hard-coded as the default",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/config.js#L7"
+      },
+      "locations": [
+        {
+          "file": "config.js",
+          "lines": [
+            9
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-10",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "JWT secret hard-coded as the default",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/config.js#L14"
+      },
+      "locations": [
+        {
+          "file": "config.js",
+          "lines": [
+            16
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-11",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-347",
+      "title": "JWTs verified without pinning the algorithms",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/middleware/auth.js#L20"
+      },
+      "locations": [
+        {
+          "file": "middleware/auth.js",
+          "lines": [
+            30
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-12",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-614",
+      "title": "Session cookie with secure: false",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/server.js#L52"
+      },
+      "locations": [
+        {
+          "file": "server.js",
+          "lines": [
+            55,
+            60
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-13",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "?file= joined to the images folder and read",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/extras.js#L11"
+      },
+      "locations": [
+        {
+          "file": "routes/extras.js",
+          "lines": [
+            16,
+            17
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-14",
+      "class": "command-injection",
+      "cwe": "CWE-78",
+      "title": "Ping host concatenated into exec()",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/extras.js#L25"
+      },
+      "locations": [
+        {
+          "file": "routes/extras.js",
+          "lines": [
+            33
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "VN-15",
+      "class": "ssrf",
+      "cwe": "CWE-918",
+      "title": "URL from the request fetched server-side",
+      "inScope": true,
+      "official": {
+        "source": "VULN comment / lab",
+        "url": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/tools.js#L12"
+      },
+      "locations": [
+        {
+          "file": "routes/tools.js",
+          "lines": [
+            21
+          ],
+          "role": "sink"
+        }
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "ref": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/pages.js#L20",
+      "why": "Stored XSS on the contact page: at this commit the page renders an empty list (recent: []), so no unescaped output exists in the code."
+    },
+    {
+      "ref": "https://github.com/cr0hn/vulnerable-node/blob/d68f2a3c9277ece2c2feb9976052033bdecd7fbe/routes/tools.js#L55",
+      "why": "\"Token requested from a user-influenced host\": both URLs come from config, not from the request; not a code-level SSRF."
+    }
+  ]
+}

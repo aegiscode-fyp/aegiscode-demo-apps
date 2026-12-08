@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "app": "nodejs-goof",
+  "repo": "https://github.com/snyk-labs/nodejs-goof",
+  "commit": "add14ba59e98240d9e00a235dd7d42cd61ae9912",
+  "license": "Apache-2.0",
+  "officialList": "README \"Vulnerabilities in code\" section",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once.",
+  "vulnerabilities": [
+    {
+      "id": "GF-01",
+      "class": "code-injection",
+      "cwe": "CWE-94",
+      "title": "Request body passed as-is as Handlebars render options (\"layout\" injection)",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/routes/index.js#L120"
+      },
+      "locations": [
+        {
+          "file": "routes/index.js",
+          "lines": [
+            120
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "GF-02",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Login filter takes username and password objects from the body",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/routes/index.js#L52"
+      },
+      "locations": [
+        {
+          "file": "routes/index.js",
+          "lines": [
+            52
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "GF-03",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "Redirect to redirectPage from the login body (README: index.js:72)",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/routes/index.js#L74"
+      },
+      "locations": [
+        {
+          "file": "routes/index.js",
+          "lines": [
+            74
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "GF-04",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "redirectPage printed with <%- %> in the admin view",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/views/admin.ejs#L17"
+      },
+      "locations": [
+        {
+          "file": "views/admin.ejs",
+          "lines": [
+            17
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "GF-05",
+      "class": "command-injection",
+      "cwe": "CWE-78",
+      "title": "Image URL from a todo item appended to an exec() command",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/routes/index.js#L174"
+      },
+      "locations": [
+        {
+          "file": "routes/index.js",
+          "lines": [
+            174
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "GF-06",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "Session secret hard-coded as \"keyboard cat\"",
+      "inScope": true,
+      "official": {
+        "source": "README",
+        "url": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/app.js#L43"
+      },
+      "locations": [
+        {
+          "file": "app.js",
+          "lines": [
+            43
+          ],
+          "role": "sink"
+        }
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "ref": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/README.md",
+      "why": "Missing HttpOnly on the session cookie: express-session sets HttpOnly by default, and the README itself calls this a quality note."
+    },
+    {
+      "ref": "https://github.com/snyk-labs/nodejs-goof/blob/add14ba59e98240d9e00a235dd7d42cd61ae9912/README.md",
+      "why": "marked (XSS) and st (directory traversal): known-vulnerable dependencies, reported by a dependency scanner."
+    }
+  ]
+}
