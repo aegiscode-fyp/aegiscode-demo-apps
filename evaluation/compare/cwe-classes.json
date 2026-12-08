@@ -1,0 +1,81 @@
+{
+  "description": "Maps other tools' findings to AegisCode's 12 classes, so every tool is scored with the same ground truth. A rule override (matched on the rule id) wins first; otherwise a finding gets the class of its first CWE listed here. Findings with neither are counted as 'other' and not scored.",
+  "classes": {
+    "sql-injection": [
+      89,
+      564
+    ],
+    "nosql-injection": [
+      943
+    ],
+    "command-injection": [
+      77,
+      78,
+      88
+    ],
+    "code-injection": [
+      94,
+      95,
+      96,
+      502,
+      1336
+    ],
+    "path-traversal": [
+      22,
+      23,
+      35,
+      36,
+      73
+    ],
+    "xss": [
+      79,
+      80,
+      83
+    ],
+    "ssrf": [
+      918
+    ],
+    "open-redirect": [
+      601
+    ],
+    "prototype-pollution": [
+      915,
+      1321
+    ],
+    "hardcoded-secret": [
+      259,
+      321,
+      798
+    ],
+    "weak-crypto": [
+      326,
+      327,
+      328,
+      329,
+      330,
+      338,
+      759,
+      760,
+      916
+    ],
+    "insecure-auth-config": [
+      346,
+      347,
+      614,
+      942,
+      1004,
+      1275
+    ]
+  },
+  "ruleOverrides": {
+    "description": "Rules whose CWE is too broad to map as a whole: Semgrep and njsscan file cookie-flag rules under CWE-522 (credentials) and the JWT decode rule under CWE-345, but these rules check exactly what AegisCode's insecure-auth-config class checks. Other CWE-522 rules (cookie name, domain, path, expiry) stay 'other'.",
+    "insecure-auth-config": [
+      "no-httponly",
+      "no_httponly",
+      "no-secure",
+      "no_secure",
+      "samesite",
+      "jwt-decode-without-verify"
+    ]
+  }
+}
