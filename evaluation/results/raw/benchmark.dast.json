@@ -3,11 +3,11 @@
   "target": "http://127.0.0.1:4000",
   "aegiscode": {
     "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": false,
-    "sastRules": 63
+    "dirty": true,
+    "sastRules": 65
   },
-  "startedAt": "2026-12-08T20:35:35.291Z",
-  "durationMs": 242176,
+  "startedAt": "2026-12-08T21:31:15.927Z",
+  "durationMs": 314795,
   "warnings": [],
   "findings": [
     {
@@ -25,13 +25,14 @@
       "confidence": "high"
     },
     {
-      "findingId": "3c08eeb99edc9f7f",
+      "findingId": "7dd9ae39b55a8c0d",
       "engine": "DAST",
       "vulnerabilityType": "xss",
       "severity": "high",
-      "message": "GET http://127.0.0.1:4000/cwe/XSS-02/vulnerable is vulnerable (Cross Site Scripting (DOM Based)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: ?name=abc#<img src=\"random.gif\" onerror=alert(5397)>",
+      "message": "Parameter \"entry\" of GET http://127.0.0.1:4000/cwe/XSS-02/vulnerable is vulnerable (Cross Site Scripting (DOM Based)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: javascript:alert(5397)",
       "location": {
-        "url": "http://127.0.0.1:4000/cwe/XSS-02/vulnerable"
+        "url": "http://127.0.0.1:4000/cwe/XSS-02/vulnerable",
+        "param": "entry"
       },
       "ruleId": "zap-40026",
       "cwe": "CWE-79",
@@ -149,6 +150,48 @@
       "confidence": "medium"
     },
     {
+      "findingId": "402224d47c883361",
+      "engine": "DAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "Parameter \"next\" of GET http://127.0.0.1:4000/cwe/REDIR-01/vulnerable is vulnerable (External Redirect). Redirect only to relative paths you check (a single leading \"/\") or to entries of an allow-list. ZAP's attack: https://2864908359117418563.owasp.org",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-01/vulnerable",
+        "param": "next"
+      },
+      "ruleId": "zap-20019",
+      "cwe": "CWE-601",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "e01b67ca0a2535cb",
+      "engine": "DAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "Parameter \"returnTo\" of GET http://127.0.0.1:4000/cwe/REDIR-02/vulnerable is vulnerable (External Redirect). Redirect only to relative paths you check (a single leading \"/\") or to entries of an allow-list. ZAP's attack: https://2864908359117418563.owasp.org",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-02/vulnerable",
+        "param": "returnTo"
+      },
+      "ruleId": "zap-20019",
+      "cwe": "CWE-601",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "47209e097f81227c",
+      "engine": "DAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "Parameter \"url\" of GET http://127.0.0.1:4000/cwe/REDIR-03/vulnerable is vulnerable (External Redirect). Redirect only to relative paths you check (a single leading \"/\") or to entries of an allow-list. ZAP's attack: https://2864908359117418563.owasp.org",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-03/vulnerable",
+        "param": "url"
+      },
+      "ruleId": "zap-20019",
+      "cwe": "CWE-601",
+      "confidence": "medium"
+    },
+    {
       "findingId": "8e0ab78537a3a584",
       "engine": "DAST",
       "vulnerabilityType": "path-traversal",
@@ -219,6 +262,34 @@
       "confidence": "low"
     },
     {
+      "findingId": "6b580691f0fc37de",
+      "engine": "DAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "Parameter \"host\" of GET http://127.0.0.1:4000/cwe/CMDI-01/vulnerable is vulnerable (Remote OS Command Injection). Do not build shell commands from request input; run the program with execFile() and an argument array, and validate each argument. ZAP's attack: 127.0.0.1&cat /etc/passwd&",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/CMDI-01/vulnerable",
+        "param": "host"
+      },
+      "ruleId": "zap-90020",
+      "cwe": "CWE-78",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "736a9494a4f72c3d",
+      "engine": "DAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "Parameter \"count\" of GET http://127.0.0.1:4000/cwe/CMDI-02/vulnerable is vulnerable (Remote OS Command Injection). Do not build shell commands from request input; run the program with execFile() and an argument array, and validate each argument. ZAP's attack: 5&cat /etc/passwd&",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/CMDI-02/vulnerable",
+        "param": "count"
+      },
+      "ruleId": "zap-90020",
+      "cwe": "CWE-78",
+      "confidence": "medium"
+    },
+    {
       "findingId": "6f35887526dfa03e",
       "engine": "DAST",
       "vulnerabilityType": "sql-injection",
@@ -264,9 +335,9 @@
       "engine": "DAST",
       "vulnerabilityType": "content-security-policy-csp-header-not-set",
       "severity": "medium",
-      "message": "Content Security Policy (CSP) Header Not Set at http://127.0.0.1:4000/cwe/XSS-01/vulnerable (and 4 more URL(s)). Ensure that your web server, application server, load balancer, etc.",
+      "message": "Content Security Policy (CSP) Header Not Set at http://127.0.0.1:4000/cwe/XSS-01/safe (and 4 more URL(s)). Ensure that your web server, application server, load balancer, etc.",
       "location": {
-        "url": "http://127.0.0.1:4000/cwe/XSS-01/vulnerable"
+        "url": "http://127.0.0.1:4000/cwe/XSS-01/safe"
       },
       "ruleId": "zap-10038",
       "cwe": "CWE-693",

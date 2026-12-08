@@ -3,11 +3,11 @@
   "target": "evaluation/apps/juice-shop",
   "aegiscode": {
     "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": false,
-    "sastRules": 63
+    "dirty": true,
+    "sastRules": 65
   },
-  "startedAt": "2026-12-08T20:32:50.039Z",
-  "durationMs": 14833,
+  "startedAt": "2026-12-08T21:12:05.708Z",
+  "durationMs": 30798,
   "warnings": [
     "data/static/codefixes/registerAdminChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
     "data/static/codefixes/registerAdminChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
@@ -1413,6 +1413,25 @@
       ]
     },
     {
+      "findingId": "4b96a98455ca3927",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 189,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
       "findingId": "b2cf60efb56bafea",
       "engine": "SAST",
       "vulnerabilityType": "code-injection",
@@ -1600,6 +1619,25 @@
       "owasp": [
         "A03:2021",
         "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c7832ce5d8699f47",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "routes/passkey.ts",
+        "line": 53,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
       ]
     },
     {
@@ -1842,6 +1880,25 @@
         "column": 41
       },
       "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-decode-without-verify",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "0482aa35b157536b",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "routes/verify.ts",
+        "line": 125,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
       "cwe": "CWE-347",
       "confidence": "medium",
       "owasp": [

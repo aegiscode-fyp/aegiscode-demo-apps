@@ -3,11 +3,11 @@
   "target": "evaluation/apps/dvna",
   "aegiscode": {
     "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": false,
-    "sastRules": 63
+    "dirty": true,
+    "sastRules": 65
   },
-  "startedAt": "2026-12-08T20:33:08.399Z",
-  "durationMs": 3320,
+  "startedAt": "2026-12-08T21:12:41.469Z",
+  "durationMs": 4331,
   "warnings": [],
   "findings": [
     {

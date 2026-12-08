@@ -31,6 +31,14 @@
       "verdict": "false-positive",
       "reason": "Decodes the token only to check whether a JWT challenge was solved; no access decision depends on it."
     },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|routes/passkey.ts|53": {
+      "verdict": "false-positive",
+      "reason": "The line before checks the token header and refuses anything but HS256, so the algorithm is pinned by hand."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|routes/verify.ts|125": {
+      "verdict": "false-positive",
+      "reason": "Used only to check whether a JWT challenge was solved; no access decision depends on it."
+    },
     "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/address.ts|18": {
       "verdict": "false-positive",
       "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."

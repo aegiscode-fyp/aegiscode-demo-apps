@@ -19,7 +19,7 @@ const ROOT = path.resolve(HERE, '..');
 const RAW = path.join(HERE, 'results', 'raw');
 const TOLERANCE = 2;
 // The classes AegisCode's DAST engine attacks (TARGETED_RULES in engine-dast).
-const DAST_CLASSES = new Set(['sql-injection', 'xss', 'path-traversal']);
+const DAST_CLASSES = new Set(['sql-injection', 'xss', 'path-traversal', 'command-injection', 'code-injection', 'open-redirect']);
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const raw = (name, engine) => {

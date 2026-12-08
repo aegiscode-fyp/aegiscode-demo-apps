@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T20:39:44.714Z",
+  "generatedAt": "2026-12-08T21:36:36.003Z",
   "aegiscode": {
     "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": false,
-    "sastRules": 63
+    "dirty": true,
+    "sastRules": 65
   },
   "benchmark": {
     "sast": {
@@ -271,48 +271,81 @@
       }
     },
     "dast": {
-      "cases": 18,
+      "cases": 34,
       "overall": {
-        "tp": 8,
-        "fn": 1,
+        "tp": 13,
+        "fn": 4,
         "fp": 0,
-        "tn": 9,
-        "recall": 0.8888888888888888,
+        "tn": 17,
+        "recall": 0.7647058823529411,
         "precision": 1,
-        "f1": 0.9411764705882353,
+        "f1": 0.8666666666666666,
         "fpr": 0,
-        "youden": 0.8888888888888888
+        "youden": 0.7647058823529411
       },
       "bySet": {
         "cwe": {
-          "tp": 7,
+          "tp": 12,
+          "fn": 2,
+          "fp": 0,
+          "tn": 14,
+          "recall": 0.8571428571428571,
+          "precision": 1,
+          "f1": 0.923076923076923,
+          "fpr": 0,
+          "youden": 0.8571428571428571
+        },
+        "osv": {
+          "tp": 1,
+          "fn": 2,
+          "fp": 0,
+          "tn": 3,
+          "recall": 0.3333333333333333,
+          "precision": 1,
+          "f1": 0.5,
+          "fpr": 0,
+          "youden": 0.3333333333333333
+        }
+      },
+      "byClass": {
+        "command-injection": {
+          "tp": 2,
           "fn": 0,
           "fp": 0,
-          "tn": 7,
+          "tn": 2,
           "recall": 1,
           "precision": 1,
           "f1": 1,
           "fpr": 0,
           "youden": 1
         },
-        "osv": {
-          "tp": 1,
-          "fn": 1,
+        "code-injection": {
+          "tp": 0,
+          "fn": 3,
           "fp": 0,
-          "tn": 2,
-          "recall": 0.5,
-          "precision": 1,
-          "f1": 0.6666666666666666,
+          "tn": 3,
+          "recall": 0,
+          "precision": null,
+          "f1": null,
           "fpr": 0,
-          "youden": 0.5
-        }
-      },
-      "byClass": {
+          "youden": 0
+        },
         "path-traversal": {
           "tp": 2,
           "fn": 0,
           "fp": 0,
           "tn": 2,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "open-redirect": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
           "recall": 1,
           "precision": 1,
           "f1": 1,
@@ -343,10 +376,24 @@
         }
       },
       "perCase": {
+        "CMDI-01-vulnerable": "tp",
+        "CMDI-01-safe": "tn",
+        "CMDI-02-vulnerable": "tp",
+        "CMDI-02-safe": "tn",
+        "CODE-01-vulnerable": "fn",
+        "CODE-01-safe": "tn",
+        "CODE-02-vulnerable": "fn",
+        "CODE-02-safe": "tn",
         "PATH-01-vulnerable": "tp",
         "PATH-01-safe": "tn",
         "PATH-02-vulnerable": "tp",
         "PATH-02-safe": "tn",
+        "REDIR-01-vulnerable": "tp",
+        "REDIR-01-safe": "tn",
+        "REDIR-02-vulnerable": "tp",
+        "REDIR-02-safe": "tn",
+        "REDIR-03-vulnerable": "tp",
+        "REDIR-03-safe": "tn",
         "SQLI-01-vulnerable": "tp",
         "SQLI-01-safe": "tn",
         "SQLI-02-vulnerable": "tp",
@@ -357,6 +404,8 @@
         "XSS-02-safe": "tn",
         "XSS-03-vulnerable": "tp",
         "XSS-03-safe": "tn",
+        "V009-vulnerable": "fn",
+        "V009-safe": "tn",
         "V023-vulnerable": "tp",
         "V023-safe": "tn",
         "V043-vulnerable": "fn",
@@ -396,12 +445,12 @@
       ]
     },
     "either": {
-      "cases": 18,
+      "cases": 34,
       "overall": {
-        "tp": 9,
+        "tp": 17,
         "fn": 0,
         "fp": 0,
-        "tn": 9,
+        "tn": 17,
         "recall": 1,
         "precision": 1,
         "f1": 1,
@@ -420,14 +469,14 @@
         "recall": 0.9
       },
       "findings": {
-        "total": 103,
+        "total": 106,
         "outsideScope": 58,
-        "inScope": 45,
-        "matchingOfficialList": 19,
+        "inScope": 48,
+        "matchingOfficialList": 20,
         "realButUnlisted": 11,
-        "falsePositive": 15,
+        "falsePositive": 17,
         "untriaged": 0,
-        "precision": 0.6666666666666666
+        "precision": 0.6458333333333334
       },
       "byClass": {
         "sql-injection": {
@@ -612,8 +661,8 @@
           "id": "JS-21",
           "class": "insecure-auth-config",
           "inScope": false,
-          "found": false,
-          "findings": 0
+          "found": true,
+          "findings": 1
         }
       ],
       "untriaged": []
@@ -1160,11 +1209,11 @@
     }
   },
   "timings": {
-    "benchmark SAST": 3766,
-    "benchmark DAST": 242176,
-    "juice-shop SAST": 14833,
-    "nodegoat SAST": 3526,
-    "dvna SAST": 3320
+    "benchmark SAST": 4122,
+    "benchmark DAST": 314795,
+    "juice-shop SAST": 30798,
+    "nodegoat SAST": 4962,
+    "dvna SAST": 4331
   },
   "holdoutTools": {
     "Semgrep p/default": {
@@ -2734,8 +2783,8 @@
           "found": 18,
           "inScope": 20,
           "recall": 0.9,
-          "findingsInScope": 45,
-          "findingsInClasses": 103,
+          "findingsInScope": 48,
+          "findingsInClasses": 106,
           "vulnerabilities": {
             "JS-01": true,
             "JS-02": true,
@@ -2927,10 +2976,10 @@
     },
     "timings": {
       "AegisCode": {
-        "benchmark": 3766,
-        "juice-shop": 14833,
-        "nodegoat": 3526,
-        "dvna": 3320
+        "benchmark": 4122,
+        "juice-shop": 30798,
+        "nodegoat": 4962,
+        "dvna": 4331
       },
       "Semgrep p/default": {
         "benchmark": 14412,

@@ -3,11 +3,11 @@
   "target": "benchmark",
   "aegiscode": {
     "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": false,
-    "sastRules": 63
+    "dirty": true,
+    "sastRules": 65
   },
-  "startedAt": "2026-12-08T20:32:46.272Z",
-  "durationMs": 3766,
+  "startedAt": "2026-12-08T21:12:01.586Z",
+  "durationMs": 4122,
   "warnings": [],
   "findings": [
     {
