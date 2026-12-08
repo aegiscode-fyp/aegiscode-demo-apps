@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "app": "DVSA",
+  "repo": "https://github.com/OWASP/DVSA",
+  "commit": "c04e0a536ac54db8f732144be92b5f208169f8c4",
+  "license": "GPL-3.0",
+  "officialList": "CONTENT/AWS/LESSONS/*.md (the official lessons)",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once.",
+  "vulnerabilities": [
+    {
+      "id": "DS-01",
+      "class": "code-injection",
+      "cwe": "CWE-502",
+      "title": "Lesson 1.1 Code Injection via API Gateway (node-serialize)",
+      "inScope": true,
+      "official": {
+        "source": "CONTENT/AWS/LESSONS/*.md",
+        "item": "Lesson 1.1 Code Injection via API Gateway (node-serialize)",
+        "url": "https://github.com/OWASP/DVSA/blob/c04e0a536ac54db8f732144be92b5f208169f8c4/CONTENT/AWS/LESSONS/*.md"
+      },
+      "locations": [
+        {
+          "file": "backend/functions/order-manager/order-manager.js",
+          "lines": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-02",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-347",
+      "title": "Lesson 2.2 Broken Authentication Scheme (JWT signature never verified)",
+      "inScope": true,
+      "official": {
+        "source": "CONTENT/AWS/LESSONS/*.md",
+        "item": "Lesson 2.2 Broken Authentication Scheme (JWT signature never verified)",
+        "url": "https://github.com/OWASP/DVSA/blob/c04e0a536ac54db8f732144be92b5f208169f8c4/CONTENT/AWS/LESSONS/*.md"
+      },
+      "locations": [
+        {
+          "file": "backend/functions/order-manager/order-manager.js",
+          "lines": [
+            13,
+            14
+          ]
+        }
+      ]
+    }
+  ],
+  "leftOut": [
+    "Lesson 1.2 Command Injection via S3 file name: the vulnerable function is Python; AegisCode scans JavaScript and TypeScript.",
+    "Lessons 3-10 (data exposure, cloud configuration, access control, DoS, over-privileged functions, logic, dependencies, unhandled exceptions): cloud configuration or outside the 12 classes."
+  ]
+}
