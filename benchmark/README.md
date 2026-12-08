@@ -51,7 +51,7 @@ names, exactly as a real app would.
 npm install
 npm install-scripts approve sqlite3   # npm 11 only: allows the sqlite3 native build
 docker run -d --rm --name aegiscode-bench-mongo -p 127.0.0.1:27019:27017 mongo:8   # NoSQL cases
-npm start                             # http://127.0.0.1:4000, localhost only
+npm start                             # http://127.0.0.1:4000, localhost only; restarts the server if an exploit crashes it
 ```
 
 The NoSQL cases read `MONGO_URL` (default `mongodb://127.0.0.1:27019`). Without MongoDB they

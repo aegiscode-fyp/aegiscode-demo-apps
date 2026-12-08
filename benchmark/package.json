@@ -10,8 +10,9 @@
     "cases/*/*/safe"
   ],
   "scripts": {
-    "start": "node server.js",
-    "ground-truth": "node scripts/build-ground-truth.mjs"
+    "start": "node start.js",
+    "ground-truth": "node scripts/build-ground-truth.mjs",
+    "start:once": "node server.js"
   },
   "dependencies": {
     "express": "5.3.0",
