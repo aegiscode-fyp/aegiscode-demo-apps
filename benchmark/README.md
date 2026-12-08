@@ -34,7 +34,8 @@ published vulnerability lists. See `../evaluation/`.
 ```
 cases/<set>/<case>/
   case.json            id, class, CWE, OWASP, advisories, in scope or not
-  vulnerable/route.js  the vulnerable route; the sink line ends with "// @bench vuln-line"
+  vulnerable/route.js  the vulnerable route; the sink line ends with "@bench vuln-line"
+                       (in route.js, or in a view or browser script it serves)
   vulnerable/package.json   the vulnerable library version
   safe/route.js        the safe twin; the matching line ends with "// @bench safe-line"
   safe/package.json    the fixed library version, if the twin still uses the library
@@ -48,9 +49,13 @@ names, exactly as a real app would.
 
 ```bash
 npm install
-npm install-scripts approve sqlite3   # npm 11 only: allows the sqlite3 native build for V043
+npm install-scripts approve sqlite3   # npm 11 only: allows the sqlite3 native build
+docker run -d --rm --name aegiscode-bench-mongo -p 127.0.0.1:27019:27017 mongo:8   # NoSQL cases
 npm start                             # http://127.0.0.1:4000, localhost only
 ```
+
+The NoSQL cases read `MONGO_URL` (default `mongodb://127.0.0.1:27019`). Without MongoDB they
+answer 503; every other case runs on its own.
 
 The index page links every route, so a DAST spider can find them. Routes are mounted at
 `/<set>/<case>/<variant>`, for example `/osv/V043/vulnerable`.
@@ -95,6 +100,73 @@ folder, V023 passes `<img onerror>` through, V002 sets `Object.prototype.isAdmin
 V041 fetch an internal URL. The safe twins block each of these. V018 (one PBKDF2 iteration) is
 visible in the code itself. V043 is labelled from the advisories (a visitor-built where clause on
 a JSON column); no working exploit was built for it.
+
+
+## CWE set
+
+Three cases for each of AegisCode's 12 classes, 36 in all. Each case follows the CWE entry for
+its weakness and the matching OWASP Cheat Sheet; `case.json` lists the links. The cases use
+the common ways each bug appears in Express code (different sinks, libraries and input
+shapes), and each safe twin uses the fix that guidance recommends.
+
+| Case | What is wrong | Class | CWE |
+|---|---|---|---|
+| AUTH-01 | JWT decoded without verifying the signature | insecure-auth-config | CWE-347 |
+| AUTH-02 | Session cookie without HttpOnly and Secure | insecure-auth-config | CWE-1004 |
+| AUTH-03 | CORS reflects any origin with credentials | insecure-auth-config | CWE-942 |
+| CMDI-01 | Host appended to a shell command run with exec() | command-injection | CWE-78 |
+| CMDI-02 | Value interpolated into a command run with execSync() | command-injection | CWE-78 |
+| CMDI-03 | spawn() with shell: true and a request value as an argument | command-injection | CWE-78 |
+| CODE-01 | Calculator evaluates the expression with eval() | code-injection | CWE-95 |
+| CODE-02 | Filter text compiled with new Function() | code-injection | CWE-94 |
+| CODE-03 | Client rule run in node:vm, which is not a sandbox | code-injection | CWE-94 |
+| CRYPTO-01 | Passwords stored as unsalted MD5 | weak-crypto | CWE-328 |
+| CRYPTO-02 | Reset token from Math.random() | weak-crypto | CWE-338 |
+| CRYPTO-03 | AES-CBC with a fixed all-zero IV | weak-crypto | CWE-329 |
+| NOSQL-01 | Login filter accepts query operators such as $ne | nosql-injection | CWE-943 |
+| NOSQL-02 | Search term pasted into a $where expression | nosql-injection | CWE-943 |
+| NOSQL-03 | Whole filter object taken from the client | nosql-injection | CWE-943 |
+| PATH-01 | File name from the query string read with fs.readFile() | path-traversal | CWE-22 |
+| PATH-02 | Route parameter joined into a res.download() path | path-traversal | CWE-22 |
+| PATH-03 | Note title used as the file name for fs.writeFile() | path-traversal | CWE-22 |
+| PROTO-01 | Hand-written deep merge copies __proto__ keys | prototype-pollution | CWE-1321 |
+| PROTO-02 | Two request-chosen keys used to write an object | prototype-pollution | CWE-1321 |
+| PROTO-03 | Request body merged with lodash@4.17.4 (CVE-2018-3721) | prototype-pollution | CWE-1321 |
+| REDIR-01 | Login redirects to the "next" parameter | open-redirect | CWE-601 |
+| REDIR-02 | Location header set from "returnTo" | open-redirect | CWE-601 |
+| REDIR-03 | Click tracker redirects with writeHead() | open-redirect | CWE-601 |
+| SECRET-01 | JWT signing key written in the source | hardcoded-secret | CWE-798 |
+| SECRET-02 | Database URL with password written in the source | hardcoded-secret | CWE-798 |
+| SECRET-03 | express-session secret is the tutorial value "keyboard cat" | hardcoded-secret | CWE-798 |
+| SQLI-01 | User lookup built by string concatenation | sql-injection | CWE-89 |
+| SQLI-02 | Sort column from the query string in ORDER BY | sql-injection | CWE-89 |
+| SQLI-03 | Raw Sequelize query with an interpolated value | sql-injection | CWE-89 |
+| SSRF-01 | Link preview fetches any URL with node:http | ssrf | CWE-918 |
+| SSRF-02 | Host from the query string used in a fetch() URL | ssrf | CWE-918 |
+| SSRF-03 | Webhook test posts to any callback URL with axios | ssrf | CWE-918 |
+| XSS-01 | Search term echoed into HTML (reflected XSS) | xss | CWE-79 |
+| XSS-02 | Guestbook entry printed with unescaped <%- %> (stored XSS) | xss | CWE-79 |
+| XSS-03 | URL fragment written with innerHTML (DOM-based XSS) | xss | CWE-79 |
+
+Each vulnerable route was attacked on the running server. All of them behaved as labelled except
+CRYPTO-01, CRYPTO-02, SECRET-01 and SECRET-02, whose weakness is visible in the code itself. In
+particular:
+
+- the SQL and NoSQL injections returned every row, or logged in without a password;
+- the command injections ran `echo INJECTED`;
+- the code injections ran `process.version`;
+- the traversals read `route.js` from outside the docs folder;
+- the redirects went to `https://evil.example/`;
+- AUTH-01 accepted an unsigned `alg: none` token;
+- AUTH-03 echoed `https://evil.example` with credentials allowed.
+
+Each prototype pollution was checked in a fresh process, and each set `Object.prototype.isAdmin`.
+The safe twins blocked every one of these.
+
+The CWE set was written by the AegisCode authors, who also wrote the rules. Its results show
+class coverage and false positives on safe code; they are not independent evidence of
+accuracy. The OSV set (real advisories) and the public apps scored in `../evaluation/` are the
+independent part.
 
 ## References
 
