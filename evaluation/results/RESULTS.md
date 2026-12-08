@@ -296,6 +296,67 @@ Scanned with AegisCode `c11beb1`. Protocol: holdout/README.md.
 | clean-parameterized.js | clean | **1 finding(s)** |
 | clean-escaped.js | clean | no findings |
 
+## Held-out apps, set 2 (not used while generalising the engines)
+
+Scanned with AegisCode `57edb35`. Protocol: holdout2/README.md.
+
+| App: official items found | AegisCode | Semgrep p/default | njsscan |
+|---|---|---|---|
+| dvws-node | 12 / 17 (70.6%) | 8 / 17 (47.1%) | 7 / 17 (41.2%) |
+| DVSA | 1 / 2 (50.0%) | 1 / 2 (50.0%) | 1 / 2 (50.0%) |
+| vuln-nodejs-app | 11 / 16 (68.8%) | 3 / 16 (18.8%) | 3 / 16 (18.8%) |
+| **All** | **24 / 35 (68.6%)** | **12 / 35 (34.3%)** | **11 / 35 (31.4%)** |
+
+**dvws-node (AegisCode):** 64 in-scope findings, 17 on official items, 35 real but unlisted, 12 false positives; precision 81.3%.
+
+| Id | Class | Found |
+|---|---|---|
+| DW-01 | sql-injection | yes |
+| DW-02 | nosql-injection | yes |
+| DW-03 | command-injection | yes |
+| DW-04 | ssrf | **no** |
+| DW-05 | code-injection | yes |
+| DW-06 | path-traversal | yes |
+| DW-07 | insecure-auth-config | yes |
+| DW-08 | hardcoded-secret | **no** |
+| DW-09 | open-redirect | yes |
+| DW-10 | insecure-auth-config | yes |
+| DW-11 | prototype-pollution | yes |
+| DW-12 | path-traversal | **no** |
+| DW-13 | code-injection | yes |
+| DW-14 | code-injection | **no** |
+| DW-15 | path-traversal | yes |
+| DW-16 | insecure-auth-config | yes |
+| DW-17 | path-traversal | **no** |
+
+**DVSA (AegisCode):** 6 in-scope findings, 2 on official items, 3 real but unlisted, 1 false positives; precision 83.3%.
+
+| Id | Class | Found |
+|---|---|---|
+| DS-01 | code-injection | yes |
+| DS-02 | insecure-auth-config | **no** |
+
+**vuln-nodejs-app (AegisCode):** 38 in-scope findings, 15 on official items, 20 real but unlisted, 3 false positives; precision 92.1%.
+
+| Id | Class | Found |
+|---|---|---|
+| PY-01 | command-injection | yes |
+| PY-02 | code-injection | yes |
+| PY-03 | hardcoded-secret | **no** |
+| PY-04 | xss | yes |
+| PY-05 | code-injection | yes |
+| PY-06 | sql-injection | yes |
+| PY-07 | ssrf | **no** |
+| PY-08 | xss | **no** |
+| PY-09 | insecure-auth-config | yes |
+| PY-10 | insecure-auth-config | yes |
+| PY-11 | xss | **no** |
+| PY-12 | xss | **no** |
+| PY-13 | xss | yes |
+| PY-14 | nosql-injection | yes |
+| PY-15 | sql-injection | yes |
+| PY-16 | nosql-injection | yes |
+
 ## Before and after the rule changes (baseline `490aa9a`)
 
 The rules were changed after the baseline results were seen; both are shown so the effect stays visible. See README.md.

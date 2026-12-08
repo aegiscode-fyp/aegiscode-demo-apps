@@ -1,0 +1,128 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/holdout2/apps/DVSA",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "startedAt": "2026-12-08T21:47:57.630Z",
+  "durationMs": 7487,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "967862b956beb40c",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 36,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a18c92e05290c28c",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 46,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "2c99986c320384f9",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 10,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "f993aaa061c93930",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 11,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "f425d9a72962d9b1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "dangerouslySetInnerHTML is given a non-constant value. React does not escape it, so user data in it can run scripts (XSS). Render the value as a normal child ({value}) or sanitize it with DOMPurify.sanitize() first.",
+      "location": {
+        "file": "client/src/components/ContactPage.js",
+        "line": 73,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.xss.react-dangerously-set-inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "94023d96c0f876ec",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "dangerouslySetInnerHTML is given a non-constant value. React does not escape it, so user data in it can run scripts (XSS). Render the value as a normal child ({value}) or sanitize it with DOMPurify.sanitize() first.",
+      "location": {
+        "file": "client/src/components/MessageView.js",
+        "line": 49,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.xss.react-dangerously-set-inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    }
+  ]
+}

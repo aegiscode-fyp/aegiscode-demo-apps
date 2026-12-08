@@ -1,0 +1,1055 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout2/apps/vuln-nodejs-app",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T21:51:12.883Z",
+  "durationMs": 19609,
+  "findings": [
+    {
+      "findingId": "428db91a359a3938",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 42
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "5cdc716378c3d80b",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 43
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "3cde9d3a0088e6d3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 136
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "5b4e68de13c9efda",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 144
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "06d77918dd236e16",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 153
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "b48edbfe41fceb46",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 166
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "30d070a6b5d3c3f6",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 255
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "25f1ab246bc1331e",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 472
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "72fa5154564241ef",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 144
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "74a1fa512ef4fc7c",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 38
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "8ce3ed03104abf1a",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 682
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "aa2d0813275ab48c",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 683
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "64f7deeff9eea8b8",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 684
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "75997545a7aad026",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "server.js",
+        "line": 65
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "22efbb2c0db5f654",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "server.js",
+        "line": 66
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "51f08084df5ee977",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "server.js",
+        "line": 67
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "acb97df2f42f8348",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 81
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "65edc626f33bab70",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 699
+      },
+      "ruleId": "node_nosqli_js_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in MongoDB $where operator can result in NoSQL JavaScript Injection."
+    },
+    {
+      "findingId": "719144b666c73ed3",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 110
+      },
+      "ruleId": "node_xxe",
+      "cwe": "CWE-611",
+      "message": "User controlled data in XML parsers can result in XML External or Internal Entity (XXE) Processing vulnerabilities"
+    },
+    {
+      "findingId": "8b64115b1a8d0ca3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/add-user.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "27f1f04d1768818a",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/add-user.ejs",
+        "line": 32
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "0a17093ea6dc5252",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cors-api-token.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "3745ff4b17fb10aa",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cors-api-token.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "23f0b8b22101b58d",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cors-edit-password.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "54b6f15c993daf62",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cors-edit-password.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7be23d2794a0d3f3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cross-site-websocket-hijacking.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "4e68367b51621efe",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/cross-site-websocket-hijacking.ejs",
+        "line": 12
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "ebd0519c8d720596",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/deserialization.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "b06ed43ef4a00243",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/deserialization.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "9aa1a1bd2a2e0048",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/edit_password.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "1d2ea3725dd953ff",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-idor-show-profile.ejs",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7ff8cbb175796669",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-idor-show-profile.ejs",
+        "line": 8
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "0b1b495b2a2b6cc4",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-information-disclosure.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "471df4c397bbc217",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-information-disclosure.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "4780a4d630f62b23",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-update-profile.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "ac30b8cfb7a10eaa",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-update-profile.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "d952c0eb5de554c1",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-user-profile.ejs",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "27ee1cfbaf0ad0df",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-user-profile.ejs",
+        "line": 8
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "9210a5e3af69cfa8",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/index.ejs",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "865fd4f046e1d0f3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/index.ejs",
+        "line": 8
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "fa4d7ad30b535a22",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/jsonp-injection.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "f1e9063a46946c35",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/jsonp-injection.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "78cf22eb402f2039",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/jwt1.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7008ea13c113e4a2",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/jwt1.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "493e39662f67be94",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/login.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "2e9bef3d75fbd11b",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/login.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "dbc5b9879610ef81",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/login_totp_verification.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "a35c207890def09e",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/login_totp_verification.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "57f3eb79366b0ba6",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/mongodb-notes.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "11930c4f07d600a1",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/mongodb-notes.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "16a3092e37cdcd1d",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/nosql-javascript-injection.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "00d96fdf17e5eaba",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/nosql-javascript-injection.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "0298407906ceeec7",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/notes.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "55767a7542d3fe46",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/notes.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "a30557b4cb2294eb",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/organization.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "20718290c7f8e84a",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/organization.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "8b8cb8e3959dad75",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ping.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "fe076719705bc4f7",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ping.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7375f92e3a9e28e0",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/register.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "1498b60812d03dbe",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/register.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "738f1f8bcdd0f934",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/sqli-fixed.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "3ef187ee49f46e87",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/sqli-fixed.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "665954b285f69a05",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/sqli.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "65f47f03088204a9",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/sqli.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "9c9ce554882aa2d7",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/svg-xss.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7fec47c5394da560",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/svg-xss.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "589b573a51c09e68",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "29211cbc027669b5",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 17
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "0c1f21626bb94788",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 13
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "4a3ce2809aeef377",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 15
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "29b29d6aa92d8987",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket.ejs",
+        "line": 17
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "5d85c4d9ab22dffc",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket.ejs",
+        "line": 23
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "eae3178d7e1a1575",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/totp.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "6f7c5a81c3af2adf",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/totp.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "e248c806dedf090b",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/user-edit.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "09fe5ac44d632b0c",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/user-edit.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "2103c63c6758994e",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/webmessage-api-token-popup.ejs",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "88543b476202e778",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/webmessage-api-token.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "dbba7cc0cfb07aff",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/webmessage-api-token.ejs",
+        "line": 11
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "e48c982be9988409",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/websocket-xss.ejs",
+        "line": 7
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "1444087bc6de3de4",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/websocket-xss.ejs",
+        "line": 13
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "96ed34e0e4f4357f",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 64
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "5d29ef2d00f7ee40",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 5
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "1dbc6d4938bf8c18",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 9
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "935aa48a58601bc3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 22
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "b5836884c0f19395",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xxe.ejs",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "807c6905bed84d85",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xxe.ejs",
+        "line": 8
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    }
+  ]
+}

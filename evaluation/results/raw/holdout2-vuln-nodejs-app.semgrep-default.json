@@ -1,0 +1,328 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/holdout2/apps/vuln-nodejs-app",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T21:49:34.965Z",
+  "durationMs": 55651,
+  "findings": [
+    {
+      "findingId": "f77c7df265494446",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "Dockerfile",
+        "line": 9
+      },
+      "ruleId": "rules.dockerfile.security.missing-user.missing-user",
+      "cwe": "CWE-250",
+      "message": "By not specifying a USER, a program in the container may run as 'root'. This is a security hazard. If an attacker can control a process running as root, they may have control over the container. Ensure that the last USER in a Dockerfile is a USER other than 'root'."
+    },
+    {
+      "findingId": "707ed71ccdc0b628",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 60
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "5b6b714ca5fca281",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 111
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-libxml-noent.express-libxml-noent",
+      "cwe": "CWE-611",
+      "message": "The libxml library processes user-input with the `noent` attribute is set to `true` which can lead to being vulnerable to XML External Entities (XXE) type attacks. It is recommended to set `noent` to `false` when using this feature to ensure you are protected."
+    },
+    {
+      "findingId": "944bf21ded3fa6e7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 115
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "a4fb731213136dfb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 144
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "58b5d71e72fbd30c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 168
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "3fdce7f8f319d7dc",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 255
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "a7c8673a93732a87",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 557
+      },
+      "ruleId": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+      "cwe": "CWE-89",
+      "message": "Detected a `mysql2` SQL statement that comes from a function argument. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "9f018c61f7ae20b0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 571
+      },
+      "ruleId": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+      "cwe": "CWE-89",
+      "message": "Detected a `mysql2` SQL statement that comes from a function argument. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "100e70fe1613234a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 580
+      },
+      "ruleId": "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli",
+      "cwe": "CWE-89",
+      "message": "Detected a `mysql2` SQL statement that comes from a function argument. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "240958a145dfca07",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 622
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "27e47e441643e296",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 2
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "1d84100110e5d555",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "solutions/solutions.md",
+        "line": 241
+      },
+      "ruleId": "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "message": "JWT token detected"
+    },
+    {
+      "findingId": "ca453fa9118a528a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/add-user.ejs",
+        "line": 32
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "84c68292448b7c42",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/add-user.ejs",
+        "line": 32
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag",
+      "cwe": "CWE-79",
+      "message": "Detected a template variable used in a script tag. Although template variables are HTML escaped, HTML escaping does not always prevent cross-site scripting (XSS) attacks when used directly in JavaScript. If you need this data on the rendered page, consider placing it in the HTML portion (outside of a script tag). Alternatively, use a JavaScript-specific encoder, such as the one available in OWASP ESAPI."
+    },
+    {
+      "findingId": "9fe2e1b7daeeade7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-idor-show-profile.ejs",
+        "line": 62
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag",
+      "cwe": "CWE-79",
+      "message": "Detected a template variable used in a script tag. Although template variables are HTML escaped, HTML escaping does not always prevent cross-site scripting (XSS) attacks when used directly in JavaScript. If you need this data on the rendered page, consider placing it in the HTML portion (outside of a script tag). Alternatively, use a JavaScript-specific encoder, such as the one available in OWASP ESAPI."
+    },
+    {
+      "findingId": "4e5a9b713e713387",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/graphql-user-profile.ejs",
+        "line": 62
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag",
+      "cwe": "CWE-79",
+      "message": "Detected a template variable used in a script tag. Although template variables are HTML escaped, HTML escaping does not always prevent cross-site scripting (XSS) attacks when used directly in JavaScript. If you need this data on the rendered page, consider placing it in the HTML portion (outside of a script tag). Alternatively, use a JavaScript-specific encoder, such as the one available in OWASP ESAPI."
+    },
+    {
+      "findingId": "ca4f4975848863c7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 13
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "ca4f4975848863c7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 13
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "36d2e3a858d2e78c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 15
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "9bb1e0d6d758dbc2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 17
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "dd6d251bf3dd722d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/webmessage-api-token-popup.ejs",
+        "line": 4
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "c7d082db98a7fe2e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 22
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "22182f30296a3c49",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 63
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag",
+      "cwe": "CWE-79",
+      "message": "Detected a template variable used in a script tag. Although template variables are HTML escaped, HTML escaping does not always prevent cross-site scripting (XSS) attacks when used directly in JavaScript. If you need this data on the rendered page, consider placing it in the HTML portion (outside of a script tag). Alternatively, use a JavaScript-specific encoder, such as the one available in OWASP ESAPI."
+    },
+    {
+      "findingId": "a04719e6f649bacf",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 64
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "c5c1de882f5dcd23",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 64
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag",
+      "cwe": "CWE-79",
+      "message": "Detected a template variable used in a script tag. Although template variables are HTML escaped, HTML escaping does not always prevent cross-site scripting (XSS) attacks when used directly in JavaScript. If you need this data on the rendered page, consider placing it in the HTML portion (outside of a script tag). Alternatively, use a JavaScript-specific encoder, such as the one available in OWASP ESAPI."
+    }
+  ]
+}

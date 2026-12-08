@@ -1,0 +1,400 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/holdout2/apps/dvws-node",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T21:48:37.879Z",
+  "durationMs": 28120,
+  "findings": [
+    {
+      "findingId": "6bb20af0ceaf270d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/ci.yml",
+        "line": 31
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "014805699819f5ec",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/ci.yml",
+        "line": 34
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "aa5daa3397ffddb8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "CHALLENGES.md",
+        "line": 603
+      },
+      "ruleId": "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "message": "JWT token detected"
+    },
+    {
+      "findingId": "4d5c8cb0d6dd2f4c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "Dockerfile",
+        "line": 30
+      },
+      "ruleId": "rules.dockerfile.security.missing-user.missing-user",
+      "cwe": "CWE-250",
+      "message": "By not specifying a USER, a program in the container may run as 'root'. This is a security hazard. If an attacker can control a process running as root, they may have control over the container. Ensure that the last USER in a Dockerfile is a USER other than 'root'."
+    },
+    {
+      "findingId": "ccccbac6a1b900a2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 3
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'dvws-mongo' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "9c6ef8e939677beb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 3
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'dvws-mongo' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "2d82a0234230752c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 11
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'dvws-mysql' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "ad5c039c1a21e476",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 11
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'dvws-mysql' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "9c65e370865c440e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "frontend/.npmrc",
+        "line": 1
+      },
+      "ruleId": "rules.package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "cwe": "CWE-829",
+      "message": "This .npmrc does not set a minimum release age or sets it too low. Newly published packages can be malicious or unstable. Add `min-release-age = 7` to wait 7 days before resolving newly published package versions. Added in: v11.10 Reference: https://github.blog/changelog/2026-02-18-npm-bulk-trusted-publishing-config-and-script-security-now-generally-available/"
+    },
+    {
+      "findingId": "f46636b3b3385413",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 93
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "8380de84be37d62d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 93
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "ebacaecbc824910b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 138
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "b1b5545b4996a306",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 138
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination"
+    },
+    {
+      "findingId": "ebacaecbc824910b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 138
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "2eea5c39f59d5826",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "prototype-pollution",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 185
+      },
+      "ruleId": "rules.javascript.express.security.express-data-exfiltration.express-data-exfiltration",
+      "cwe": "CWE-915",
+      "message": "Depending on the context, user control data in `Object.assign` can cause web response to include data that it should not have or can lead to a mass assignment vulnerability."
+    },
+    {
+      "findingId": "8530f17b6b16a213",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 69
+      },
+      "ruleId": "rules.javascript.lang.security.detect-child-process.detect-child-process",
+      "cwe": "CWE-78",
+      "message": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. "
+    },
+    {
+      "findingId": "e476d3f4c2d991e8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 167
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "6319753d7aadb53c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 45
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "04e086f7e89b2db1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 59
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "6dcd2ea967c6a91c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 62
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "bd1d9ddee527e2b0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 96
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "ad3d1f0abd350c54",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 84
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "7808097ec043c9db",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 138
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+      "cwe": "CWE-601",
+      "message": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website."
+    },
+    {
+      "findingId": "39ed2a23e42a42c5",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 461
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "bc71750e08ac6bf3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "src/graphql/schema.js",
+        "line": 5
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "34aeef82a43b21a4",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "src/middleware/auth.js",
+        "line": 7
+      },
+      "ruleId": "rules.javascript.jsonwebtoken.security.audit.jwt-decode-without-verify.jwt-decode-without-verify",
+      "cwe": "CWE-345",
+      "message": "Detected the decoding of a JWT token without a verify step. JWT tokens must be verified before use, otherwise the token's integrity is unknown. This means a malicious actor could forge a JWT token with any claims. Call '.verify()' before using the token."
+    },
+    {
+      "findingId": "55e5fa136aeab6fb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/middleware/auth.js",
+        "line": 27
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "cfe26f067839494f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "src/server.js",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "97d5ba448466ff1f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "src/services/account-directory.js",
+        "line": 78
+      },
+      "ruleId": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "message": "RegExp() called with a `filter` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    },
+    {
+      "findingId": "c9dd8ddcae9aa485",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/services/monthly-report-cache.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "c9dd8ddcae9aa485",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/services/monthly-report-cache.js",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "bb5e90ba86762b58",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/services/soap/user-service.js",
+        "line": 64
+      },
+      "ruleId": "rules.javascript.express.security.injection.raw-html-format.raw-html-format",
+      "cwe": "CWE-79",
+      "message": "User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a sanitization library such as DOMPurify to sanitize the HTML within."
+    }
+  ]
+}

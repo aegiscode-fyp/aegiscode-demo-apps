@@ -1,0 +1,195 @@
+{
+  "app": "dvws-node",
+  "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+  "method": "Each finding that matches no official item was checked by reading the code at the pinned commit, after the blind scan. \"real\" = a genuine weakness in AegisCode's classes that the official list does not name; \"false-positive\" = not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/lib/components/vulnerable/UnsafeHTML.svelte|14": {
+      "verdict": "real",
+      "reason": "{@html content}: the component renders whatever HTML it is given; it is used for user data."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/admin/+page.svelte|105": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/admin/users/create/+page.svelte|71": {
+      "verdict": "real",
+      "reason": "responseMessage contains the username the admin typed (\"User ${username} created\"), rendered with {@html}."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/admin/users/status/+page.svelte|104": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/admin/users/status/+page.svelte|105": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/admin/users/status/+page.svelte|106": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/notes/+page.svelte|147": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/search/+page.svelte|94": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/(app)/search/+page.svelte|128": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/+page.svelte|118": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|frontend/src/routes/+page.svelte|124": {
+      "verdict": "real",
+      "reason": "{@html} renders text that holds user input (note bodies, usernames, server messages that echo input) as HTML."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/files.js|45": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|src/controllers/files.js|67": {
+      "verdict": "real",
+      "reason": "uploadPath is built from result.user, a claim of a JWT accepted with alg \"none\"; \"../\" in it leaves the upload folder."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/files.js|92": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/files.js|102": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|src/controllers/files.js|108": {
+      "verdict": "real",
+      "reason": "Same uploadPath from the forgeable token claim as line 67."
+    },
+    "aegiscode.javascript.code-injection.eval-non-literal|src/controllers/integrations.js|11": {
+      "verdict": "real",
+      "reason": "new Function() builds the !js/function YAML tag; this is where DW-14 runs the uploaded code."
+    },
+    "aegiscode.javascript.command-injection.tainted-exec|src/controllers/integrations.js|134": {
+      "verdict": "false-positive",
+      "reason": "The helper only calls /regex/.exec(period) (RegExp.prototype.exec), which the helper sink mistook for a shell or SQL exec."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/integrations.js|134": {
+      "verdict": "real",
+      "reason": "cacheMonthlyReport() puts the forgeable token claim (DW-07) into findOne()."
+    },
+    "aegiscode.javascript.sql-injection.tainted-query|src/controllers/integrations.js|134": {
+      "verdict": "false-positive",
+      "reason": "The helper only calls /regex/.exec(period) (RegExp.prototype.exec), which the helper sink mistook for a shell or SQL exec."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/notes.js|45": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/notes.js|48": {
+      "verdict": "real",
+      "reason": "decoded.user / result.user comes from a JWT that is accepted with alg \"none\" (DW-07), so the client chooses it, objects included."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/notes.js|49": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/notes.js|106": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/notes.js|167": {
+      "verdict": "false-positive",
+      "reason": "items is an array from MongoDB, sent as JSON."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/notes.js|213": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/passphrase.js|39": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/passphrase.js|75": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/passphrase.js|85": {
+      "verdict": "real",
+      "reason": "username comes from the JSON body, so an operator object such as {\"$ne\": \"\"} reaches findOne()."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|80": {
+      "verdict": "real",
+      "reason": "username comes from the JSON body, so an operator object reaches findOne()."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/users.js|120": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/users.js|126": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/users.js|131": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|163": {
+      "verdict": "real",
+      "reason": "Login username from the JSON body reaches findOne() as it is."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|388": {
+      "verdict": "false-positive",
+      "reason": "targetUser is the text of an XML element, always a string."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/users.js|413": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/users.js|420": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|424": {
+      "verdict": "real",
+      "reason": "decoded.user / result.user comes from a JWT that is accepted with alg \"none\" (DW-07), so the client chooses it, objects included."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/users.js|438": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/controllers/users.js|461": {
+      "verdict": "false-positive",
+      "reason": "res.send() of an object is sent as JSON, not HTML."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|471": {
+      "verdict": "real",
+      "reason": "email from the JSON body reaches findOne() as it is."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/controllers/users.js|616": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/controllers/users.js|617": {
+      "verdict": "real",
+      "reason": "decoded.user / result.user comes from a JWT that is accepted with alg \"none\" (DW-07), so the client chooses it, objects included."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/server.js|101": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|src/services/soap/user-service.js|49": {
+      "verdict": "false-positive",
+      "reason": "username is the text of an XML element, always a string."
+    },
+    "aegiscode.javascript.xss.tainted-response|src/services/soap/user-service.js|73": {
+      "verdict": "false-positive",
+      "reason": "The SOAP reply is XML; script only runs in an external client, which is why item 21a is left out of scope."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|src/services/websocket-notifications.js|35": {
+      "verdict": "real",
+      "reason": "jwt.verify() with the shared options object that allows \"none\" (the same weakness as DW-07, at another call)."
+    }
+  }
+}

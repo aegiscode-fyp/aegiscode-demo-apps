@@ -1,0 +1,527 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout2/apps/dvws-node",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T21:50:30.701Z",
+  "durationMs": 26076,
+  "findings": [
+    {
+      "findingId": "9f9817de39f2cd3f",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "src/routes/notes.js",
+        "line": 22
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "ee349572aa9997e8",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 138
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "71be26118dd1d5e6",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 204
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "1d0efaa63f00af2f",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 58
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "3ce8d486d8ebc8e3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 294
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "56e5294fd4245305",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 353
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "edd90ca1769bffab",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 415
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "707d3118bb8c5a54",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 446
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "3e4daca10d033609",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 471
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "bdaab48b04fe957c",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 507
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "f20f45f523b70ecd",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 69
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "56edd1b2e38d0844",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 93
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "091d720c000a63d7",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 130
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "70de144222c81016",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 137
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "1b8f7c0298c9651b",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 96
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "75e6f403f8a7cd63",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "frontend/src/lib/utils/passgen.js",
+        "line": 10
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "44653c53af54fe47",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/api-protocol-vulnerabilities.test.js",
+        "line": 70
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "b67844fcdfede12f",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/api-protocol-vulnerabilities.test.js",
+        "line": 71
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "4ea9ca007bd549a2",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/api-protocol-vulnerabilities.test.js",
+        "line": 72
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "520c1cc63b1ef8dc",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/inspired-challenges.test.js",
+        "line": 15
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "ef340058fa179db6",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/resource-store.test.js",
+        "line": 18
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "dfe0433c6f9d639d",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/vulnerabilities.test.js",
+        "line": 256
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "ccea6b6fc03182da",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "test/xpath-promotion.test.js",
+        "line": 15
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "fcb83f192987c6a4",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 85
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "1420b7ea3f3dc8e1",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 80
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "4575dc5af534fa1a",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 163
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "613df986493adef8",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 238
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "19fce933d8c7cc9e",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 424
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "a370adb5198f6c1e",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 471
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "9c85c8fe2f80641d",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 617
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "b2bc432c8326b76d",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 630
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "9a77874038b770fd",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/routes/resource-store.js",
+        "line": 75
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "657dc611529376a5",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/services/soap/user-service.js",
+        "line": 49
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "ad717febd7a1885c",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 161
+      },
+      "ruleId": "node_nosqli_js_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in MongoDB $where operator can result in NoSQL JavaScript Injection."
+    },
+    {
+      "findingId": "1c191ca2caa3ce77",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/capital-challenges.test.js",
+        "line": 33
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "20671c681ad41b5d",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/graphql-batch-rate-limit.test.js",
+        "line": 9
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "d28f37e0501959ff",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/promotion-timing.test.js",
+        "line": 15
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "03967dff2ff0fdb6",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/vulnerabilities.test.js",
+        "line": 564
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "a3cbddb3c3a5837e",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/xml-profile-export.test.js",
+        "line": 8
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "22af7c8c5e6a59d4",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "test/xpath-promotion.test.js",
+        "line": 7
+      },
+      "ruleId": "node_password",
+      "cwe": "CWE-798",
+      "message": "A hardcoded password in plain text is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "c350d4e61a039ff5",
+      "engine": "njsscan",
+      "vulnerabilityType": "ssrf",
+      "location": {
+        "file": "src/services/xml-rpc/server.js",
+        "line": 28
+      },
+      "ruleId": "node_ssrf",
+      "cwe": "CWE-918",
+      "message": "User controlled URL in http client libraries can result in Server Side Request Forgery (SSRF)."
+    },
+    {
+      "findingId": "e5fc272fc5d2f3a4",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "src/controllers/support-tickets.js",
+        "line": 24
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    },
+    {
+      "findingId": "75f366831d7e6eb6",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 76
+      },
+      "ruleId": "yaml_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'yaml.load()' function can result in Remote Code Injection."
+    }
+  ]
+}
