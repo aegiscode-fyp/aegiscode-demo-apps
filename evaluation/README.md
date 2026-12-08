@@ -18,6 +18,52 @@ ground truth comes from each project's **own published list of vulnerabilities**
 The script downloads each app at the commit above into `evaluation/apps/`, which is not
 committed. Their code stays under their own licenses (MIT, Apache-2.0, MIT).
 
+## Running the evaluation
+
+You need a built checkout of [aegiscode](https://github.com/aegiscode-fyp/aegiscode) and Docker
+(for Semgrep and ZAP).
+
+```bash
+./evaluation/fetch-apps.sh
+node evaluation/run.mjs --aegiscode ../aegiscode          # SAST: benchmark and the three apps
+```
+
+For DAST, start the benchmark (and MongoDB) first; see `benchmark/README.md`. Then run:
+
+```bash
+node evaluation/run.mjs --aegiscode ../aegiscode --skip-sast --dast http://127.0.0.1:4000/
+node evaluation/score.mjs                                 # writes results/summary.json and RESULTS.md
+```
+
+`run.mjs` saves the raw findings, with the AegisCode commit and rule count, to
+`results/raw/`. `score.mjs` only reads files, so anyone can re-score without scanning again.
+
+## Scope
+
+`scope.json` lists what counts as application code. The same rules apply to every app: tests,
+build and setup tooling, and Juice Shop's `data/static/codefixes/` are left out. That folder
+holds the answer options of its coding challenges; the app reads them as text and never runs
+them. Findings in excluded paths are counted under "Outside scope" and not scored.
+
+## DAST
+
+The DAST engine attacks three classes: SQL injection, XSS and path traversal. It is scored on
+the benchmark routes in those classes that answer GET requests. Every GET route is given to ZAP
+as a seed URL with a sample query string, the way an API description would list them, so the
+score measures detection rather than crawling. POST routes with JSON bodies are not scored for
+DAST. A crawler cannot find them without an API description.
+
+## Triage
+
+`triage/<app>.json` records a verdict for every in-scope finding that matches no official
+item:
+
+- `real`: a genuine weakness the official list does not name.
+- `false-positive`: the flagged code is not exploitable, with the reason.
+
+The decisions were made by reading the code at the pinned commit. Each one states its reason so
+it can be checked.
+
 ## How the ground truth was built
 
 1. Start from the official list. For Juice Shop this is the challenge list plus the
@@ -51,3 +97,8 @@ Juice Shop's open redirect, the official line is the faulty allow-list check in
 Official lists are not complete, so some findings will not match any listed item. Each such
 finding is checked by hand and recorded as a real issue missing from the list, or as a false
 positive. The triage lives next to the results, so anyone can review the decisions.
+
+## Results
+
+The latest scores are in [results/RESULTS.md](results/RESULTS.md); the full numbers, with every
+case and finding, are in `results/summary.json`.

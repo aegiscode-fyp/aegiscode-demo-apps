@@ -1,0 +1,179 @@
+{
+  "app": "juice-shop",
+  "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+  "method": "Each finding that matches no item of the official list was checked by reading the code at the pinned commit. \"real\" means a genuine weakness in AegisCode's class that the official list does not name; \"false-positive\" means the flagged code is not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.code-injection.eval-non-literal|routes/captcha.ts|22": {
+      "verdict": "false-positive",
+      "reason": "eval() runs an expression built only from server-generated random numbers and operators."
+    },
+    "aegiscode.javascript.code-injection.template-from-variable|routes/userProfile.ts|90": {
+      "verdict": "real",
+      "reason": "The Pug template is compiled after the username was pasted into its source (line 73), so a username can inject template code. Same bug as the listed usernameXssChallenge, reported here as code injection."
+    },
+    "aegiscode.javascript.code-injection.template-from-variable|routes/videoHandler.ts|69": {
+      "verdict": "false-positive",
+      "reason": "Template comes from views/promotionVideo.pug with values from the config file, not from users."
+    },
+    "aegiscode.javascript.hardcoded-secret.jwt-literal-key|lib/insecurity.ts|54": {
+      "verdict": "real",
+      "reason": "JWTs are signed with the hard-coded private key from line 21."
+    },
+    "aegiscode.javascript.hardcoded-secret.private-key-block|lib/insecurity.ts|21": {
+      "verdict": "real",
+      "reason": "RSA private key for signing JWTs is hard-coded in the source."
+    },
+    "aegiscode.javascript.hardcoded-secret.session-literal-secret|server.ts|319": {
+      "verdict": "real",
+      "reason": "Cookie-signing secret \"kekse\" is hard-coded."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-decode-without-verify|routes/verify.ts|119": {
+      "verdict": "false-positive",
+      "reason": "Decodes the token only to check whether a JWT challenge was solved; no access decision depends on it."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/address.ts|18": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/basket.ts|19": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/basketItems.ts|68": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/captcha.ts|37": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/dataErasure.ts|34": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/dataExport.ts|33": {
+      "verdict": "false-positive",
+      "reason": "The value comes from the signed login token, not from the request."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/dataExport.ts|40": {
+      "verdict": "false-positive",
+      "reason": "The value comes from the signed login token, not from the request."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/delivery.ts|34": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/deluxe.ts|19": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/deluxe.ts|25": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/deluxe.ts|35": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/likeProductReviews.ts|25": {
+      "verdict": "real",
+      "reason": "req.body.id goes straight into a MarsDB (MongoDB-style) filter, so an object such as {\"$ne\": -1} selects another review. Same pattern as the listed NoSQL Manipulation challenge."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/likeProductReviews.ts|43": {
+      "verdict": "real",
+      "reason": "req.body.id goes straight into a MarsDB (MongoDB-style) filter, so an object such as {\"$ne\": -1} selects another review. Same pattern as the listed NoSQL Manipulation challenge."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/order.ts|125": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/order.ts|148": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/order.ts|35": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/orderHistory.ts|17": {
+      "verdict": "false-positive",
+      "reason": "The value comes from the signed login token, not from the request."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/passkey.ts|140": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/passkey.ts|190": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/payment.ts|41": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/wallet.ts|12": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|routes/wallet.ts|24": {
+      "verdict": "false-positive",
+      "reason": "Sequelize v6 where clause. Sequelize has not accepted string operators such as \"$ne\" since v5, so a request value cannot change the query."
+    },
+    "aegiscode.javascript.nosql-injection.where-non-literal|routes/chat.ts|150": {
+      "verdict": "false-positive",
+      "reason": "The $where value is Number(id), so only a number reaches the expression."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/profileImageFileUpload.ts|42": {
+      "verdict": "false-positive",
+      "reason": "File name is the user id from the login token plus a detected file type; no request text reaches the path."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/profileImageUrlUpload.ts|29": {
+      "verdict": "false-positive",
+      "reason": "File name is the user id from the login token plus an extension from a fixed list."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/vulnCodeFixes.ts|82": {
+      "verdict": "false-positive",
+      "reason": "The key must match an existing coding challenge (readFixes returns nothing otherwise, and the route answers 404 before this line)."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/vulnCodeFixes.ts|83": {
+      "verdict": "false-positive",
+      "reason": "The key must match an existing coding challenge (readFixes returns nothing otherwise, and the route answers 404 before this line)."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/vulnCodeSnippet.ts|89": {
+      "verdict": "false-positive",
+      "reason": "The key must match an existing coding challenge (retrieveCodeSnippet checks it and the route answers 404 before this line)."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/vulnCodeSnippet.ts|90": {
+      "verdict": "false-positive",
+      "reason": "The key must match an existing coding challenge (retrieveCodeSnippet checks it and the route answers 404 before this line)."
+    },
+    "aegiscode.javascript.weak-crypto.insecure-random|lib/insecurity.ts|53": {
+      "verdict": "real",
+      "reason": "Math.random() is used as a JWT secret; it is not a cryptographic random source."
+    },
+    "aegiscode.javascript.xss.inner-html|frontend/src/hacking-instructor/index.ts|126": {
+      "verdict": "false-positive",
+      "reason": "Hint text comes from the app's own tutorial definitions, not from users."
+    },
+    "aegiscode.javascript.xss.tainted-response|routes/chat.ts|219": {
+      "verdict": "false-positive",
+      "reason": "Server-sent event stream with JSON-encoded data, not an HTML response."
+    },
+    "aegiscode.javascript.xss.tainted-response|routes/chat.ts|229": {
+      "verdict": "false-positive",
+      "reason": "Server-sent event stream with JSON-encoded data, not an HTML response."
+    },
+    "aegiscode.javascript.xss.tainted-response|routes/chat.ts|242": {
+      "verdict": "false-positive",
+      "reason": "Server-sent event stream with JSON-encoded data, not an HTML response."
+    },
+    "aegiscode.javascript.xss.tainted-response|routes/chat.ts|260": {
+      "verdict": "false-positive",
+      "reason": "Server-sent event stream with JSON-encoded data, not an HTML response."
+    },
+    "aegiscode.javascript.xss.tainted-response|routes/userProfile.ts|101": {
+      "verdict": "real",
+      "reason": "Sends the output of that user-influenced template. Same bug as the listed usernameXssChallenge."
+    }
+  }
+}

@@ -1,0 +1,1306 @@
+{
+  "engine": "SAST",
+  "target": "benchmark",
+  "aegiscode": {
+    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "dirty": false,
+    "sastRules": 56
+  },
+  "startedAt": "2026-12-08T15:01:38.814Z",
+  "durationMs": 3685,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "453a0ded50622355",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "high",
+      "message": "jwt.decode() reads a token without checking its signature, and no jwt.verify() runs first in this code path. Anyone can create a token with any content, so trusting decoded data (user id, role) lets them impersonate users. Use jwt.verify(token, key, { algorithms: [...] }) and trust only its result.",
+      "location": {
+        "file": "cases/cwe/AUTH-01-jwt-decode/vulnerable/route.js",
+        "line": 11,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-decode-without-verify",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "646102685adc8500",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "A session or auth cookie is set with httpOnly: false or secure: false. Without httpOnly any XSS can steal the cookie; without secure it is sent over plain HTTP where it can be sniffed. Set httpOnly: true, secure: true and sameSite: \"lax\" (or \"strict\").",
+      "location": {
+        "file": "cases/cwe/AUTH-02-cookie-flags/vulnerable/route.js",
+        "line": 10,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.insecure-cookie-flags",
+      "cwe": "CWE-614",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "e01cb861f76388eb",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "cases/cwe/AUTH-03-cors-reflect/vulnerable/route.js",
+        "line": 9,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "f22d8b605962db7e",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a shell command (child_process). An attacker can add their own commands with ; && | or $( ) and run anything on the server. Use execFile()/spawn() with a fixed program and pass user values as separate arguments, and validate them against an allow-list.",
+      "location": {
+        "file": "cases/cwe/CMDI-01-ping-exec/vulnerable/route.js",
+        "line": 10,
+        "column": 8
+      },
+      "ruleId": "aegiscode.javascript.command-injection.tainted-exec",
+      "cwe": "CWE-78",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1aa80ad5cd71ec75",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a shell command (child_process). An attacker can add their own commands with ; && | or $( ) and run anything on the server. Use execFile()/spawn() with a fixed program and pass user values as separate arguments, and validate them against an allow-list.",
+      "location": {
+        "file": "cases/cwe/CMDI-02-git-log/vulnerable/route.js",
+        "line": 11,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.command-injection.tainted-exec",
+      "cwe": "CWE-78",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "6fd31499be47443a",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "high",
+      "message": "spawn()/execFile() is run with shell: true and a non-constant command or argument. With a shell, arguments are parsed by the shell again, so metacharacters in them run extra commands. Remove shell: true and pass arguments as an array.",
+      "location": {
+        "file": "cases/cwe/CMDI-03-spawn-shell/vulnerable/route.js",
+        "line": 10,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.command-injection.spawn-shell-true",
+      "cwe": "CWE-78",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b06cf7defba5dcc6",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "cases/cwe/CODE-01-eval-calculator/vulnerable/route.js",
+        "line": 10,
+        "column": 25
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "68b4a4e472f56616",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "cases/cwe/CODE-02-function-filter/vulnerable/route.js",
+        "line": 11,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "05caef7b69571d3b",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as code with the vm / vm2 module or a \"safe eval\" library. The Node.js vm module is not a security sandbox, and vm2 has known escapes, so this gives the attacker code execution. Do not run user-supplied code on the server; if you must, isolate it in a separate process or container.",
+      "location": {
+        "file": "cases/cwe/CODE-03-vm-rules/vulnerable/route.js",
+        "line": 12,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-vm-code",
+      "cwe": "CWE-94",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ab4dbf449e221871",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "cases/cwe/CRYPTO-01-md5-password/vulnerable/route.js",
+        "line": 12,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "2920ee67731fdcd9",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "Math.random() is used to make a security value (token, password, OTP, salt, session id...). Its output can be predicted. Use crypto.randomBytes(), crypto.randomInt() or crypto.randomUUID() instead.",
+      "location": {
+        "file": "cases/cwe/CRYPTO-02-reset-token/vulnerable/route.js",
+        "line": 10,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.insecure-random",
+      "cwe": "CWE-338",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "0f865b2ecdcb6c2a",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "high",
+      "message": "Encryption uses no IV (crypto.createCipher, removed from recent Node.js versions) or a fixed IV. With a fixed IV the same plaintext always gives the same ciphertext, and for GCM/CTR it can expose the key stream. Generate a new IV for each encryption with crypto.randomBytes() and store it with the ciphertext.",
+      "location": {
+        "file": "cases/cwe/CRYPTO-03-static-iv/vulnerable/route.js",
+        "line": 11,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.static-or-missing-iv",
+      "cwe": "CWE-1204",
+      "confidence": "high",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "2fbda65084dfcf88",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/safe/route.js",
+        "line": 14,
+        "column": 86
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "b3673c17d217a972",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/safe/route.js",
+        "line": 15,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "eb6f925b753c550b",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/vulnerable/route.js",
+        "line": 11,
+        "column": 92
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "ede17859c6452b9d",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/vulnerable/route.js",
+        "line": 12,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8080b173127c62da",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "critical",
+      "message": "Request data reaches a MongoDB $where clause. $where runs JavaScript inside the database, so an attacker can run their own code there (e.g. sleep() for denial of service, or always-true conditions). Replace $where with normal query operators.",
+      "location": {
+        "file": "cases/cwe/NOSQL-02-where-js/vulnerable/route.js",
+        "line": 12,
+        "column": 48
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "6b55e94c38159917",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "cases/cwe/NOSQL-03-filter-object/safe/route.js",
+        "line": 15,
+        "column": 36
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "f6c2e1442e3585cc",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "cases/cwe/NOSQL-03-filter-object/vulnerable/route.js",
+        "line": 12,
+        "column": 36
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "918825d9262c18ae",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/safe/route.js",
+        "line": 13,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "4acd599285201950",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
+        "line": 13,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "52cdacc24e268482",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "res.sendFile() / res.download() is given a path built from request input without the `root` option. An attacker can use \"../\" to download any file the server can read. Pass the file name with { root: BASE_DIR } (Express then rejects \"..\") and allow only expected file names.",
+      "location": {
+        "file": "cases/cwe/PATH-02-download/vulnerable/route.js",
+        "line": 9,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-send-file",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "afb34acd3a72af0e",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/cwe/PATH-03-write-note/safe/route.js",
+        "line": 16,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "8dcdb8d4c29adcff",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/cwe/PATH-03-write-note/vulnerable/route.js",
+        "line": 14,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "2ea79fa78f4749be",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "cases/cwe/PROTO-01-deep-merge/safe/route.js",
+        "line": 22,
+        "column": 46
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "f55fe99bd0466d0c",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "This recursive merge/copy function walks every key of the source object and recurses into it without skipping \"__proto__\" and \"constructor\". Merging a parsed JSON body such as {\"__proto__\": {\"isAdmin\": true}} pollutes Object.prototype. Skip those keys (or check Object.hasOwn on the target) before recursing.",
+      "location": {
+        "file": "cases/cwe/PROTO-01-deep-merge/vulnerable/route.js",
+        "line": 12,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.unsafe-recursive-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "36e9458b14094338",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "cases/cwe/PROTO-01-deep-merge/vulnerable/route.js",
+        "line": 21,
+        "column": 46
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "6a8f3590aa4aa7c7",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "high",
+      "message": "A property name taken from the request is used to write into a nested object (obj[key1][key2] = value). With key1 = \"__proto__\" an attacker changes Object.prototype for the whole application (prototype pollution), which can break checks or lead to code execution. Reject \"__proto__\", \"constructor\" and \"prototype\" keys, or use a Map / Object.create(null).",
+      "location": {
+        "file": "cases/cwe/PROTO-02-dynamic-keys/vulnerable/route.js",
+        "line": 12,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-key-assignment",
+      "cwe": "CWE-1321",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "db9997625da84bbe",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "cases/cwe/PROTO-03-lodash-merge/safe/route.js",
+        "line": 10,
+        "column": 65
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "cfe4405e7770227b",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "cases/cwe/PROTO-03-lodash-merge/vulnerable/route.js",
+        "line": 10,
+        "column": 65
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "f7d602d329db9d7f",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-01-login-next/safe/route.js",
+        "line": 10,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "5d4dd5b64d6437ae",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-01-login-next/vulnerable/route.js",
+        "line": 10,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "3c64c8fd0823c7f6",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-02-location-header/safe/route.js",
+        "line": 10,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "7c7ed553c5683790",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-02-location-header/vulnerable/route.js",
+        "line": 8,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "af493986e8a30cdf",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The host or base URL of an outgoing HTTP request comes from the request (host / hostname options, axios baseURL, or the base of new URL()). An attacker can send the server's requests to internal systems (SSRF). Choose the host from a fixed configuration value, never from user input.",
+      "location": {
+        "file": "cases/cwe/REDIR-03-writehead/safe/route.js",
+        "line": 11,
+        "column": 52
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-host",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "f9116ec67a9c1ffd",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The host or base URL of an outgoing HTTP request comes from the request (host / hostname options, axios baseURL, or the base of new URL()). An attacker can send the server's requests to internal systems (SSRF). Choose the host from a fixed configuration value, never from user input.",
+      "location": {
+        "file": "cases/cwe/REDIR-03-writehead/safe/route.js",
+        "line": 13,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-host",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "6daa53120136fd4d",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-03-writehead/safe/route.js",
+        "line": 16,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "f71deafa10df560a",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "cases/cwe/REDIR-03-writehead/vulnerable/route.js",
+        "line": 9,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "4d0ebc27c930472a",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
+        "line": 8,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "aa2e43e84f65a94e",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "critical",
+      "message": "JSON Web Tokens are signed or verified with a key written in the source code. Anyone who sees the code can forge valid tokens and log in as any user. Load the key from the environment (process.env.JWT_SECRET) and use a long random value.",
+      "location": {
+        "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
+        "line": 11,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.jwt-literal-key",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "e61a6a9152b61b06",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A database or message-broker connection URL contains a password. Anyone who can read this file can connect to the service. Build the URL from environment variables, or read the whole URL from one (process.env.DATABASE_URL).",
+      "location": {
+        "file": "cases/cwe/SECRET-02-db-url/vulnerable/route.js",
+        "line": 6,
+        "column": 23
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.connection-string-password",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2a1e8e5d049a71af",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "e6056502de40a6b1",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "cases/cwe/SQLI-01-login-concat/vulnerable/route.js",
+        "line": 16,
+        "column": 10
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "96420f727a002253",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "cases/cwe/SQLI-02-order-by/safe/route.js",
+        "line": 16,
+        "column": 10
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a3c988519cf90b2b",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "cases/cwe/SQLI-02-order-by/vulnerable/route.js",
+        "line": 16,
+        "column": 10
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "4d02d4c2d9678a9f",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "cases/cwe/SQLI-03-sequelize-raw/vulnerable/route.js",
+        "line": 16,
+        "column": 40
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "95f4f6fd1676e338",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-01-http-get/safe/route.js",
+        "line": 19,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "d0fdf6792b2e1a5e",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-01-http-get/vulnerable/route.js",
+        "line": 11,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "e28be6109c688a48",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-02-fetch-host/safe/route.js",
+        "line": 15,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "972453817a5887d4",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-02-fetch-host/vulnerable/route.js",
+        "line": 10,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "3d87af2b2691c1d8",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-03-webhook-axios/safe/route.js",
+        "line": 19,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "ae699634d2919b5c",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/cwe/SSRF-03-webhook-axios/vulnerable/route.js",
+        "line": 10,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "62904e3e938fd8c8",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/vulnerable/route.js",
+        "line": 9,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9e1281aad17fc9f5",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "cases/cwe/XSS-02-ejs-unescaped/vulnerable/views/guestbook.ejs",
+        "line": 6,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "14fed5acca71e1f8",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "cases/cwe/XSS-03-dom-hash/vulnerable/public/welcome.js",
+        "line": 5,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "d23178d569570852",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "cases/osv/V006-node-serialize/vulnerable/route.js",
+        "line": 10,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "87795f67f9298ab1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "cases/osv/V009-ejs/safe/route.js",
+        "line": 12,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "04e89946578d292d",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "A template engine compiles a template that is not a fixed string (server-side template injection). If a user can influence the template text, they can run code on the server. Keep templates in files or constants and pass user input only as data.",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 11,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.code-injection.template-from-variable",
+      "cwe": "CWE-1336",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "f37b334f25a6ab52",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 12,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "68c1b7854cddbca1",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/osv/V013-jszip/safe/route.js",
+        "line": 21,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "b27caa0ce81c713f",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "medium",
+      "message": "A file name taken from an archive entry is joined to the output folder without checking the result (\"Zip Slip\"). An entry named \"../../app.js\" is written outside the folder and can overwrite code. Resolve the target path and skip the entry unless it starts with the resolved output folder.",
+      "location": {
+        "file": "cases/osv/V013-jszip/vulnerable/route.js",
+        "line": 18,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.zip-slip",
+      "cwe": "CWE-22",
+      "confidence": "medium",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "ccd7a0434594b258",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "cases/osv/V013-jszip/vulnerable/route.js",
+        "line": 20,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "0f9c079689ea9946",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "cases/osv/V023-marked/vulnerable/route.js",
+        "line": 11,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8d782be3fe10f9f6",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/osv/V040-node-fetch/safe/route.js",
+        "line": 21,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "124bd4e62d6fc8af",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/osv/V040-node-fetch/vulnerable/route.js",
+        "line": 11,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "ee953fe0bab000cf",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/osv/V041-axios/safe/route.js",
+        "line": 20,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "a3f0465d390bd1cf",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "cases/osv/V041-axios/vulnerable/route.js",
+        "line": 11,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "e06ecb9eb043b163",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "medium",
+      "message": "A file name taken from an archive entry is joined to the output folder without checking the result (\"Zip Slip\"). An entry named \"../../app.js\" is written outside the folder and can overwrite code. Resolve the target path and skip the entry unless it starts with the resolved output folder.",
+      "location": {
+        "file": "scripts/build-ground-truth.mjs",
+        "line": 16,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.zip-slip",
+      "cwe": "CWE-22",
+      "confidence": "medium",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    }
+  ]
+}
