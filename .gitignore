@@ -153,3 +153,4 @@ evaluation/apps/
 evaluation/compare/.cache/
 evaluation/holdout/apps/
 evaluation/holdout2/apps/
+evaluation/zero-upload/results/run/

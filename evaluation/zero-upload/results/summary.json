@@ -1,0 +1,130 @@
+{
+  "aegiscode": {
+    "commit": "57edb35",
+    "uncommittedChanges": true
+  },
+  "part1": {
+    "containerNetworkMode": "none",
+    "packets": 10,
+    "flows": {
+      "127.0.0.1 <-> 127.0.0.1:8099": 10
+    },
+    "onlyLoopback": true,
+    "canaryHitsInCapture": {
+      "AEGISCANARY-SECRET-9f2c4e71b8d6": 0,
+      "AEGISCANARY-COMMENT-3d8a1f": 0,
+      "AEGISCANARY-LINE-5b7e0c": 0
+    },
+    "toolsRun": [
+      "ping",
+      "scan_static",
+      "get_findings",
+      "preview_upload",
+      "upload_findings"
+    ],
+    "semgrepDockerRuns": [
+      "run --rm --network none -v <mount> -v <mount> -w /src semgrep/semgrep:1.185.0 semgrep scan --config /rules --json --metrics=off --disable-version-check --quiet ."
+    ],
+    "semgrepRanWithoutNetwork": true,
+    "uploadRequests": [
+      {
+        "method": "POST",
+        "url": "/api/v1/ingest",
+        "bytes": 1334
+      }
+    ],
+    "canaryHitsInUpload": {
+      "AEGISCANARY-SECRET-9f2c4e71b8d6": 0,
+      "AEGISCANARY-COMMENT-3d8a1f": 0,
+      "AEGISCANARY-LINE-5b7e0c": 0
+    },
+    "canaryHitsInPreview": {
+      "AEGISCANARY-SECRET-9f2c4e71b8d6": 0,
+      "AEGISCANARY-COMMENT-3d8a1f": 0,
+      "AEGISCANARY-LINE-5b7e0c": 0
+    },
+    "canaryLines": {
+      "AEGISCANARY-SECRET-9f2c4e71b8d6": 11,
+      "AEGISCANARY-COMMENT-3d8a1f": 10,
+      "AEGISCANARY-LINE-5b7e0c": 25
+    },
+    "findingsOnCanaryLines": {
+      "AEGISCANARY-SECRET-9f2c4e71b8d6": [
+        "hardcoded-secret"
+      ],
+      "AEGISCANARY-COMMENT-3d8a1f": [
+        "hardcoded-secret"
+      ],
+      "AEGISCANARY-LINE-5b7e0c": [
+        "xss"
+      ]
+    },
+    "uploadedFindingFields": [
+      "confidenceScore",
+      "cwe",
+      "fingerprint",
+      "location",
+      "owasp",
+      "reportingEngines",
+      "ruleIds",
+      "severity",
+      "vulnerabilityType"
+    ],
+    "uploadedTopLevelFields": [
+      "findings",
+      "scan",
+      "schemaVersion",
+      "submissionId"
+    ],
+    "uploadedFindings": 3
+  },
+  "part2": {
+    "zapContainer": "bridge [\"-cmd\",\"-silent\",\"-autorun\",\"/zap/wrk/plan.yaml\"]",
+    "externalDestinations": [],
+    "dnsNames": [],
+    "packets": 5266,
+    "flows": {
+      "172.17.0.2 <-> 172.17.0.1:3555": 2549,
+      "127.0.0.1 <-> 127.0.0.1:41689": 638,
+      "127.0.0.1 <-> 127.0.0.1:21287": 592,
+      "127.0.0.1 <-> 127.0.0.1:17729": 590,
+      "127.0.0.1 <-> 127.0.0.1:40781": 371,
+      "127.0.0.1 <-> 127.0.0.1:35265": 370,
+      "127.0.0.1 <-> 127.0.0.1:443": 112,
+      "127.0.0.1 <-> 127.0.0.1:42028": 17,
+      "127.0.0.1 <-> 127.0.0.1:40350": 17,
+      "127.0.0.1 <-> 127.0.0.1:8080": 10
+    },
+    "dast": {
+      "target": "http://127.0.0.1:3555/",
+      "durationMs": 41233,
+      "warnings": [],
+      "findings": [
+        {
+          "type": "path-traversal",
+          "severity": "high",
+          "url": "http://127.0.0.1:3555/file",
+          "param": "name"
+        },
+        {
+          "type": "content-security-policy-csp-header-not-set",
+          "severity": "medium",
+          "url": "http://127.0.0.1:3555/",
+          "param": null
+        },
+        {
+          "type": "missing-anti-clickjacking-header",
+          "severity": "medium",
+          "url": "http://127.0.0.1:3555/",
+          "param": null
+        },
+        {
+          "type": "x-content-type-options-header-missing",
+          "severity": "low",
+          "url": "http://127.0.0.1:3555/",
+          "param": null
+        }
+      ]
+    }
+  }
+}

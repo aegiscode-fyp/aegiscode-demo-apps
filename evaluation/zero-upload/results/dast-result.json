@@ -1,0 +1,31 @@
+{
+  "target": "http://127.0.0.1:3555/",
+  "durationMs": 41233,
+  "warnings": [],
+  "findings": [
+    {
+      "type": "path-traversal",
+      "severity": "high",
+      "url": "http://127.0.0.1:3555/file",
+      "param": "name"
+    },
+    {
+      "type": "content-security-policy-csp-header-not-set",
+      "severity": "medium",
+      "url": "http://127.0.0.1:3555/",
+      "param": null
+    },
+    {
+      "type": "missing-anti-clickjacking-header",
+      "severity": "medium",
+      "url": "http://127.0.0.1:3555/",
+      "param": null
+    },
+    {
+      "type": "x-content-type-options-header-missing",
+      "severity": "low",
+      "url": "http://127.0.0.1:3555/",
+      "param": null
+    }
+  ]
+}
