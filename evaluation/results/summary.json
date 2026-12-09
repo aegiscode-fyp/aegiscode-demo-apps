@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-08T21:53:14.359Z",
+  "generatedAt": "2026-12-08T22:03:53.073Z",
   "aegiscode": {
-    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": true,
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
     "sastRules": 65
   },
   "benchmark": {
@@ -273,27 +273,27 @@
     "dast": {
       "cases": 34,
       "overall": {
-        "tp": 13,
-        "fn": 4,
+        "tp": 11,
+        "fn": 6,
         "fp": 0,
         "tn": 17,
-        "recall": 0.7647058823529411,
+        "recall": 0.6470588235294118,
         "precision": 1,
-        "f1": 0.8666666666666666,
+        "f1": 0.7857142857142858,
         "fpr": 0,
-        "youden": 0.7647058823529411
+        "youden": 0.6470588235294118
       },
       "bySet": {
         "cwe": {
-          "tp": 12,
-          "fn": 2,
+          "tp": 10,
+          "fn": 4,
           "fp": 0,
           "tn": 14,
-          "recall": 0.8571428571428571,
+          "recall": 0.7142857142857143,
           "precision": 1,
-          "f1": 0.923076923076923,
+          "f1": 0.8333333333333333,
           "fpr": 0,
-          "youden": 0.8571428571428571
+          "youden": 0.7142857142857143
         },
         "osv": {
           "tp": 1,
@@ -309,15 +309,15 @@
       },
       "byClass": {
         "command-injection": {
-          "tp": 2,
-          "fn": 0,
+          "tp": 0,
+          "fn": 2,
           "fp": 0,
           "tn": 2,
-          "recall": 1,
-          "precision": 1,
-          "f1": 1,
+          "recall": 0,
+          "precision": null,
+          "f1": null,
           "fpr": 0,
-          "youden": 1
+          "youden": 0
         },
         "code-injection": {
           "tp": 0,
@@ -376,9 +376,9 @@
         }
       },
       "perCase": {
-        "CMDI-01-vulnerable": "tp",
+        "CMDI-01-vulnerable": "fn",
         "CMDI-01-safe": "tn",
-        "CMDI-02-vulnerable": "tp",
+        "CMDI-02-vulnerable": "fn",
         "CMDI-02-safe": "tn",
         "CODE-01-vulnerable": "fn",
         "CODE-01-safe": "tn",
@@ -412,12 +412,6 @@
         "V043-safe": "tn"
       },
       "unexplained": [
-        {
-          "class": "xss",
-          "url": "/osv/V009/vulnerable",
-          "param": "greeting",
-          "routeCase": "V009-vulnerable (code-injection)"
-        },
         {
           "class": "xss",
           "url": "/osv/V009/vulnerable",
@@ -1209,11 +1203,11 @@
     }
   },
   "timings": {
-    "benchmark SAST": 4122,
-    "benchmark DAST": 314795,
-    "juice-shop SAST": 30798,
-    "nodegoat SAST": 4962,
-    "dvna SAST": 4331
+    "benchmark SAST": 8517,
+    "benchmark DAST": 331590,
+    "juice-shop SAST": 34857,
+    "nodegoat SAST": 7253,
+    "dvna SAST": 7007
   },
   "holdout2": {
     "dvws-node": {
@@ -4351,10 +4345,10 @@
     },
     "timings": {
       "AegisCode": {
-        "benchmark": 4122,
-        "juice-shop": 30798,
-        "nodegoat": 4962,
-        "dvna": 4331
+        "benchmark": 8517,
+        "juice-shop": 34857,
+        "nodegoat": 7253,
+        "dvna": 7007
       },
       "Semgrep p/default": {
         "benchmark": 14412,

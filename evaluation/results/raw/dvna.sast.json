@@ -2,12 +2,12 @@
   "engine": "SAST",
   "target": "evaluation/apps/dvna",
   "aegiscode": {
-    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
-    "dirty": true,
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
     "sastRules": 65
   },
-  "startedAt": "2026-12-08T21:12:41.469Z",
-  "durationMs": 4331,
+  "startedAt": "2026-12-08T21:57:41.042Z",
+  "durationMs": 7007,
   "warnings": [],
   "findings": [
     {
