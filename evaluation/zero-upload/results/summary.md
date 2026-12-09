@@ -1,6 +1,6 @@
 # Zero-upload proof: results
 
-Generated 2026-12-09T07:12:10Z by evaluation/zero-upload/analyse.mjs, AegisCode `57edb35` (with uncommitted changes).
+Generated 2026-12-09T07:18:59Z by evaluation/zero-upload/analyse.mjs, AegisCode `31b6da7`.
 
 ## Part 1: MCP server (scan_static, get_findings, preview_upload, upload_findings)
 
@@ -24,20 +24,24 @@ Connections in the capture:
 ## Part 2: DAST scan (OWASP ZAP)
 
 - ZAP container: `bridge ["-cmd","-silent","-autorun","/zap/wrk/plan.yaml"]`
-- Packets captured in ZAP's network namespace: 5266.
+- Packets captured in ZAP's network namespace: 5354.
 - DAST findings: 4.
 - Destinations outside this computer and private networks: none.
 - DNS names looked up: none.
 
 Connections in the capture:
 
-- 172.17.0.2 <-> 172.17.0.1:3555: 2549 packets
-- 127.0.0.1 <-> 127.0.0.1:41689: 638 packets
-- 127.0.0.1 <-> 127.0.0.1:21287: 592 packets
-- 127.0.0.1 <-> 127.0.0.1:17729: 590 packets
-- 127.0.0.1 <-> 127.0.0.1:40781: 371 packets
-- 127.0.0.1 <-> 127.0.0.1:35265: 370 packets
+- 172.17.0.2 <-> 172.17.0.1:3555: 2557 packets
+- 127.0.0.1 <-> 127.0.0.1:43783: 627 packets
+- 127.0.0.1 <-> 127.0.0.1:27481: 592 packets
+- 127.0.0.1 <-> 127.0.0.1:9795: 590 packets
+- 127.0.0.1 <-> 127.0.0.1:39217: 370 packets
+- 127.0.0.1 <-> 127.0.0.1:35199: 370 packets
 - 127.0.0.1 <-> 127.0.0.1:443: 112 packets
-- 127.0.0.1 <-> 127.0.0.1:42028: 17 packets
-- 127.0.0.1 <-> 127.0.0.1:40350: 17 packets
+- 127.0.0.1 <-> 127.0.0.1:43632: 35 packets
+- 127.0.0.1 <-> 127.0.0.1:43588: 19 packets
+- 127.0.0.1 <-> 127.0.0.1:43600: 19 packets
+- 127.0.0.1 <-> 127.0.0.1:43606: 19 packets
+- 127.0.0.1 <-> 127.0.0.1:38452: 17 packets
+- 127.0.0.1 <-> 127.0.0.1:34095: 17 packets
 - 127.0.0.1 <-> 127.0.0.1:8080: 10 packets

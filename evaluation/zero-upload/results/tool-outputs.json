@@ -24,11 +24,11 @@
   {
     "tool": "scan_static",
     "args": {},
-    "ms": 3714,
+    "ms": 4671,
     "isError": false,
     "structured": {
       "target": "/home/wahab/AegisCode-fyp/aegiscode-demo-apps/evaluation/zero-upload/results/run/canary-app",
-      "durationMs": 3661,
+      "durationMs": 4612,
       "total": 3,
       "counts": {
         "info": 0,
@@ -102,7 +102,7 @@
   {
     "tool": "get_findings",
     "args": {},
-    "ms": 8,
+    "ms": 11,
     "isError": false,
     "structured": {
       "total": 3,
@@ -192,18 +192,18 @@
   {
     "tool": "preview_upload",
     "args": {},
-    "ms": 9,
+    "ms": 7,
     "isError": false,
     "structured": {
-      "previewId": "c4297d07944c9d37",
+      "previewId": "bee3a1305cf5813b",
       "endpoint": "http://127.0.0.1:8099/api/v1/ingest",
       "findingCount": 3,
       "payload": {
         "schemaVersion": "1.0",
-        "submissionId": "35714f4a-8429-845e-a49c-89231ae8a606",
+        "submissionId": "2fd6c269-d788-8a24-bb73-dc21eb3da60f",
         "scan": {
-          "startedAt": "2026-12-09T07:10:01.843Z",
-          "finishedAt": "2026-12-09T07:10:05.504Z",
+          "startedAt": "2026-12-09T07:18:02.195Z",
+          "finishedAt": "2026-12-09T07:18:06.807Z",
           "source": "mcp",
           "scope": "full",
           "engines": [
@@ -212,7 +212,7 @@
           "incompleteEngines": [],
           "scannerVersion": "0.1.0",
           "durationsMs": {
-            "SAST": 3661
+            "SAST": 4612
           }
         },
         "findings": [
@@ -287,13 +287,13 @@
   {
     "tool": "upload_findings",
     "args": {
-      "previewId": "c4297d07944c9d37"
+      "previewId": "bee3a1305cf5813b"
     },
     "ms": 30,
     "isError": false,
     "structured": {
       "endpoint": "http://127.0.0.1:8099/api/v1/ingest",
-      "submissionId": "35714f4a-8429-845e-a49c-89231ae8a606",
+      "submissionId": "2fd6c269-d788-8a24-bb73-dc21eb3da60f",
       "received": 3,
       "new": 3,
       "fixed": 0,
