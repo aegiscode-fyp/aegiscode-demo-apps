@@ -98,6 +98,31 @@ set2 = blind("holdout2", "holdout2Tools")
 both = {t: (set1[t][0] + set2[t][0], set1[t][1] + set2[t][1]) for t, _ in TOOLS}
 HELD_PREC = [a["findings"]["precision"] for k in ("holdout", "holdout2") for a in S[k].values() if "findings" in a]
 
+
+def blind_scores(keys):
+    """Recall over every official item (seeds included), precision over all in-scope findings of
+    the hand-triaged apps (findings on official items + real unlisted, divided by all), and F1."""
+    found = total = good = findings = 0
+    for k in keys:
+        for a in S[k].values():
+            if "officialList" in a:
+                found += a["officialList"]["found"]
+                total += a["officialList"]["inScope"]
+            else:
+                found += a["found"]
+                total += a["inScope"]
+            if "findings" in a:
+                f = a["findings"]
+                good += f["matchingOfficialList"] + f["realButUnlisted"]
+                findings += f["inScope"]
+    recall = found / total
+    precision = good / findings
+    return {"found": found, "total": total, "good": good, "findings": findings, "recall": recall,
+            "precision": precision, "f1": 2 * precision * recall / (precision + recall)}
+
+
+BLIND1, BLIND2, BLIND = blind_scores(["holdout"]), blind_scores(["holdout2"]), blind_scores(["holdout", "holdout2"])
+
 # ---------------------------------------------------------------- charts
 TMP = tempfile.mkdtemp(prefix="aegis-report-")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
@@ -224,7 +249,9 @@ story += [table([
     ["Measure", "Result"],
     ["Blind recall on 5 held-out apps nobody looked at while the rules were written (official vulnerability lists)",
      f"<b>{frac(*bb)}</b> (Semgrep {pct(sg[0] / sg[1], 0)}, njsscan {pct(nj[0] / nj[1], 0)})"],
-    ["Precision on the held-out apps (hand-triaged)", f"{pct(min(HELD_PREC), 0)} to {pct(max(HELD_PREC), 0)} per app"],
+    ["Precision on the held-out apps (hand-triaged)",
+     f"<b>{pct(BLIND['precision'])}</b> overall ({BLIND['good']} of {BLIND['findings']} findings); {pct(min(HELD_PREC), 0)} to {pct(max(HELD_PREC), 0)} per app"],
+    ["F1 on the held-out apps", f"<b>{BLIND['f1']:.2f}</b> both sets; {BLIND2['f1']:.2f} on set 2, which tests the final version"],
     ["AegisCode Benchmark, SAST (90 labelled cases)",
      f"recall {pct(bench['overall']['recall'])}, precision {pct(bench['overall']['precision'])}, false-positive rate {pct(bench['overall']['fpr'])}"],
     ["AegisCode Benchmark, DAST (34 GET cases in 6 classes)",
@@ -370,12 +397,27 @@ rows += held_rows("holdout2", "holdout2Tools", ["dvws-node", "DVSA", "vuln-nodej
 rows += [["<b>Both sets</b>", both["AegisCode"][1], f"<b>{frac(*both['AegisCode'])}</b>", frac(*both["Semgrep p/default"]),
           frac(*both["njsscan"]), ""]]
 story += [table(rows, [3.6, 1.8, 2.7, 2.7, 2.7, 2.9])]
+story += [Paragraph("6.1 AegisCode recall, precision and F1 on the blind sets", H2)]
+story += [table([
+    ["Set", "Recall", "Precision", "F1"],
+    [f"Set 1 (AegisCode {S['holdoutAegiscode']['commit'][:7]})", f"{BLIND1['found']} / {BLIND1['total']} ({pct(BLIND1['recall'])})",
+     f"{BLIND1['good']} / {BLIND1['findings']} ({pct(BLIND1['precision'])})", f"{BLIND1['f1']:.2f}"],
+    [f"<b>Set 2 (AegisCode {S['holdout2Aegiscode']['commit'][:7]}, final version)</b>", f"<b>{BLIND2['found']} / {BLIND2['total']} ({pct(BLIND2['recall'])})</b>",
+     f"<b>{BLIND2['good']} / {BLIND2['findings']} ({pct(BLIND2['precision'])})</b>", f"<b>{BLIND2['f1']:.2f}</b>"],
+    ["Both sets", f"{BLIND['found']} / {BLIND['total']} ({pct(BLIND['recall'])})",
+     f"{BLIND['good']} / {BLIND['findings']} ({pct(BLIND['precision'])})", f"{BLIND['f1']:.2f}"],
+], [6.6, 3.4, 3.6, 1.8])]
+story += [Paragraph(
+    "Recall counts every official item, the vulnerable-node seeds included. Precision counts every in-scope finding of the "
+    "hand-triaged apps: findings on official items plus real weaknesses the lists do not name, divided by all findings "
+    "(the seed benchmark is scored only by its own method and is left out of precision). F1 = 2PR / (P + R). "
+    "The other tools' findings were not triaged, so only their recall is compared.", SMALL)]
 story += [Spacer(1, 6), Paragraph(
     f"Set 1 was scanned with the version after the second round of rule work; its misses then guided the generalisation work "
     f"(taint through same-file helper functions, more DAST rules, routes seeded from the code). Set 2 was chosen and labelled "
     f"afterwards and tests that final version. Recall fell from {pct(b1[0] / b1[1], 0)} on set 1 to {pct(b2[0] / b2[1], 0)} on set 2: "
     f"set 2 uses interfaces the rules do not model yet (GraphQL resolvers, XML-RPC, JWT headers, browser postMessage), so it is the harder and more honest test.", P)]
-story += [Paragraph("6.1 What the blind sets missed", H2)]
+story += [Paragraph("6.2 What the blind sets missed", H2)]
 story += [table([
     ["Category", "Examples", "Items"],
     ["Input that does not come from an HTTP request object", "GraphQL resolver arguments, XML-RPC parameters, JWT header claims (kid), postMessage event.data in an EJS view", "4"],
