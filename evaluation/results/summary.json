@@ -1,0 +1,4367 @@
+{
+  "generatedAt": "2026-12-08T22:03:53.073Z",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "benchmark": {
+    "sast": {
+      "cases": 90,
+      "overall": {
+        "tp": 45,
+        "fn": 0,
+        "fp": 1,
+        "tn": 44,
+        "recall": 1,
+        "precision": 0.9782608695652174,
+        "f1": 0.989010989010989,
+        "fpr": 0.022222222222222223,
+        "youden": 0.9777777777777777
+      },
+      "bySet": {
+        "cwe": {
+          "tp": 36,
+          "fn": 0,
+          "fp": 1,
+          "tn": 35,
+          "recall": 1,
+          "precision": 0.972972972972973,
+          "f1": 0.9863013698630138,
+          "fpr": 0.027777777777777776,
+          "youden": 0.9722222222222222
+        },
+        "osv": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 9,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        }
+      },
+      "byClass": {
+        "insecure-auth-config": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "command-injection": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "code-injection": {
+          "tp": 5,
+          "fn": 0,
+          "fp": 0,
+          "tn": 5,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "weak-crypto": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "nosql-injection": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "path-traversal": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "prototype-pollution": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "open-redirect": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "hardcoded-secret": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "sql-injection": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "ssrf": {
+          "tp": 5,
+          "fn": 0,
+          "fp": 1,
+          "tn": 4,
+          "recall": 1,
+          "precision": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "fpr": 0.2,
+          "youden": 0.8
+        },
+        "xss": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        }
+      },
+      "perCase": {
+        "AUTH-01-vulnerable": "tp",
+        "AUTH-01-safe": "tn",
+        "AUTH-02-vulnerable": "tp",
+        "AUTH-02-safe": "tn",
+        "AUTH-03-vulnerable": "tp",
+        "AUTH-03-safe": "tn",
+        "CMDI-01-vulnerable": "tp",
+        "CMDI-01-safe": "tn",
+        "CMDI-02-vulnerable": "tp",
+        "CMDI-02-safe": "tn",
+        "CMDI-03-vulnerable": "tp",
+        "CMDI-03-safe": "tn",
+        "CODE-01-vulnerable": "tp",
+        "CODE-01-safe": "tn",
+        "CODE-02-vulnerable": "tp",
+        "CODE-02-safe": "tn",
+        "CODE-03-vulnerable": "tp",
+        "CODE-03-safe": "tn",
+        "CRYPTO-01-vulnerable": "tp",
+        "CRYPTO-01-safe": "tn",
+        "CRYPTO-02-vulnerable": "tp",
+        "CRYPTO-02-safe": "tn",
+        "CRYPTO-03-vulnerable": "tp",
+        "CRYPTO-03-safe": "tn",
+        "NOSQL-01-vulnerable": "tp",
+        "NOSQL-01-safe": "tn",
+        "NOSQL-02-vulnerable": "tp",
+        "NOSQL-02-safe": "tn",
+        "NOSQL-03-vulnerable": "tp",
+        "NOSQL-03-safe": "tn",
+        "PATH-01-vulnerable": "tp",
+        "PATH-01-safe": "tn",
+        "PATH-02-vulnerable": "tp",
+        "PATH-02-safe": "tn",
+        "PATH-03-vulnerable": "tp",
+        "PATH-03-safe": "tn",
+        "PROTO-01-vulnerable": "tp",
+        "PROTO-01-safe": "tn",
+        "PROTO-02-vulnerable": "tp",
+        "PROTO-02-safe": "tn",
+        "PROTO-03-vulnerable": "tp",
+        "PROTO-03-safe": "tn",
+        "REDIR-01-vulnerable": "tp",
+        "REDIR-01-safe": "tn",
+        "REDIR-02-vulnerable": "tp",
+        "REDIR-02-safe": "tn",
+        "REDIR-03-vulnerable": "tp",
+        "REDIR-03-safe": "tn",
+        "SECRET-01-vulnerable": "tp",
+        "SECRET-01-safe": "tn",
+        "SECRET-02-vulnerable": "tp",
+        "SECRET-02-safe": "tn",
+        "SECRET-03-vulnerable": "tp",
+        "SECRET-03-safe": "tn",
+        "SQLI-01-vulnerable": "tp",
+        "SQLI-01-safe": "tn",
+        "SQLI-02-vulnerable": "tp",
+        "SQLI-02-safe": "tn",
+        "SQLI-03-vulnerable": "tp",
+        "SQLI-03-safe": "tn",
+        "SSRF-01-vulnerable": "tp",
+        "SSRF-01-safe": "tn",
+        "SSRF-02-vulnerable": "tp",
+        "SSRF-02-safe": "tn",
+        "SSRF-03-vulnerable": "tp",
+        "SSRF-03-safe": "fp",
+        "XSS-01-vulnerable": "tp",
+        "XSS-01-safe": "tn",
+        "XSS-02-vulnerable": "tp",
+        "XSS-02-safe": "tn",
+        "XSS-03-vulnerable": "tp",
+        "XSS-03-safe": "tn",
+        "V002-vulnerable": "tp",
+        "V002-safe": "tn",
+        "V006-vulnerable": "tp",
+        "V006-safe": "tn",
+        "V009-vulnerable": "tp",
+        "V009-safe": "tn",
+        "V013-vulnerable": "tp",
+        "V013-safe": "tn",
+        "V018-vulnerable": "tp",
+        "V018-safe": "tn",
+        "V023-vulnerable": "tp",
+        "V023-safe": "tn",
+        "V040-vulnerable": "tp",
+        "V040-safe": "tn",
+        "V041-vulnerable": "tp",
+        "V041-safe": "tn",
+        "V043-vulnerable": "tp",
+        "V043-safe": "tn"
+      }
+    },
+    "dast": {
+      "cases": 34,
+      "overall": {
+        "tp": 11,
+        "fn": 6,
+        "fp": 0,
+        "tn": 17,
+        "recall": 0.6470588235294118,
+        "precision": 1,
+        "f1": 0.7857142857142858,
+        "fpr": 0,
+        "youden": 0.6470588235294118
+      },
+      "bySet": {
+        "cwe": {
+          "tp": 10,
+          "fn": 4,
+          "fp": 0,
+          "tn": 14,
+          "recall": 0.7142857142857143,
+          "precision": 1,
+          "f1": 0.8333333333333333,
+          "fpr": 0,
+          "youden": 0.7142857142857143
+        },
+        "osv": {
+          "tp": 1,
+          "fn": 2,
+          "fp": 0,
+          "tn": 3,
+          "recall": 0.3333333333333333,
+          "precision": 1,
+          "f1": 0.5,
+          "fpr": 0,
+          "youden": 0.3333333333333333
+        }
+      },
+      "byClass": {
+        "command-injection": {
+          "tp": 0,
+          "fn": 2,
+          "fp": 0,
+          "tn": 2,
+          "recall": 0,
+          "precision": null,
+          "f1": null,
+          "fpr": 0,
+          "youden": 0
+        },
+        "code-injection": {
+          "tp": 0,
+          "fn": 3,
+          "fp": 0,
+          "tn": 3,
+          "recall": 0,
+          "precision": null,
+          "f1": null,
+          "fpr": 0,
+          "youden": 0
+        },
+        "path-traversal": {
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 2,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "open-redirect": {
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        },
+        "sql-injection": {
+          "tp": 2,
+          "fn": 1,
+          "fp": 0,
+          "tn": 3,
+          "recall": 0.6666666666666666,
+          "precision": 1,
+          "f1": 0.8,
+          "fpr": 0,
+          "youden": 0.6666666666666666
+        },
+        "xss": {
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "youden": 1
+        }
+      },
+      "perCase": {
+        "CMDI-01-vulnerable": "fn",
+        "CMDI-01-safe": "tn",
+        "CMDI-02-vulnerable": "fn",
+        "CMDI-02-safe": "tn",
+        "CODE-01-vulnerable": "fn",
+        "CODE-01-safe": "tn",
+        "CODE-02-vulnerable": "fn",
+        "CODE-02-safe": "tn",
+        "PATH-01-vulnerable": "tp",
+        "PATH-01-safe": "tn",
+        "PATH-02-vulnerable": "tp",
+        "PATH-02-safe": "tn",
+        "REDIR-01-vulnerable": "tp",
+        "REDIR-01-safe": "tn",
+        "REDIR-02-vulnerable": "tp",
+        "REDIR-02-safe": "tn",
+        "REDIR-03-vulnerable": "tp",
+        "REDIR-03-safe": "tn",
+        "SQLI-01-vulnerable": "tp",
+        "SQLI-01-safe": "tn",
+        "SQLI-02-vulnerable": "tp",
+        "SQLI-02-safe": "tn",
+        "XSS-01-vulnerable": "tp",
+        "XSS-01-safe": "tn",
+        "XSS-02-vulnerable": "tp",
+        "XSS-02-safe": "tn",
+        "XSS-03-vulnerable": "tp",
+        "XSS-03-safe": "tn",
+        "V009-vulnerable": "fn",
+        "V009-safe": "tn",
+        "V023-vulnerable": "tp",
+        "V023-safe": "tn",
+        "V043-vulnerable": "fn",
+        "V043-safe": "tn"
+      },
+      "unexplained": [
+        {
+          "class": "xss",
+          "url": "/osv/V009/vulnerable",
+          "param": "greeting",
+          "routeCase": "V009-vulnerable (code-injection)"
+        },
+        {
+          "class": "path-traversal",
+          "url": "/cwe/REDIR-01/vulnerable",
+          "param": "next",
+          "routeCase": "REDIR-01-vulnerable (open-redirect)"
+        },
+        {
+          "class": "path-traversal",
+          "url": "/cwe/REDIR-02/vulnerable",
+          "param": "returnTo",
+          "routeCase": "REDIR-02-vulnerable (open-redirect)"
+        },
+        {
+          "class": "path-traversal",
+          "url": "/cwe/REDIR-03/vulnerable",
+          "param": "url",
+          "routeCase": "REDIR-03-vulnerable (open-redirect)"
+        }
+      ]
+    },
+    "either": {
+      "cases": 34,
+      "overall": {
+        "tp": 17,
+        "fn": 0,
+        "fp": 0,
+        "tn": 17,
+        "recall": 1,
+        "precision": 1,
+        "f1": 1,
+        "fpr": 0,
+        "youden": 1
+      }
+    }
+  },
+  "apps": {
+    "juice-shop": {
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "officialList": {
+        "inScope": 20,
+        "found": 18,
+        "missed": 2,
+        "recall": 0.9
+      },
+      "findings": {
+        "total": 106,
+        "outsideScope": 58,
+        "inScope": 48,
+        "matchingOfficialList": 20,
+        "realButUnlisted": 11,
+        "falsePositive": 17,
+        "untriaged": 0,
+        "precision": 0.6458333333333334
+      },
+      "byClass": {
+        "sql-injection": {
+          "found": 2,
+          "missed": 0
+        },
+        "nosql-injection": {
+          "found": 3,
+          "missed": 0
+        },
+        "code-injection": {
+          "found": 1,
+          "missed": 1
+        },
+        "xss": {
+          "found": 7,
+          "missed": 1
+        },
+        "open-redirect": {
+          "found": 1,
+          "missed": 0
+        },
+        "ssrf": {
+          "found": 1,
+          "missed": 0
+        },
+        "path-traversal": {
+          "found": 1,
+          "missed": 0
+        },
+        "weak-crypto": {
+          "found": 1,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "JS-01",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-02",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-03",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-04",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-05",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-06",
+          "class": "code-injection",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "JS-07",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-08",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-09",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-10",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-11",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-12",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-13",
+          "class": "xss",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "JS-14",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-15",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "JS-16",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-17",
+          "class": "ssrf",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-18",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-19",
+          "class": "weak-crypto",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-20",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "JS-21",
+          "class": "insecure-auth-config",
+          "inScope": false,
+          "found": true,
+          "findings": 1
+        }
+      ],
+      "untriaged": []
+    },
+    "nodegoat": {
+      "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+      "officialList": {
+        "inScope": 6,
+        "found": 6,
+        "missed": 0,
+        "recall": 1
+      },
+      "findings": {
+        "total": 15,
+        "outsideScope": 4,
+        "inScope": 11,
+        "matchingOfficialList": 8,
+        "realButUnlisted": 3,
+        "falsePositive": 0,
+        "untriaged": 0,
+        "precision": 1
+      },
+      "byClass": {
+        "code-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "nosql-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "xss": {
+          "found": 1,
+          "missed": 0
+        },
+        "insecure-auth-config": {
+          "found": 1,
+          "missed": 0
+        },
+        "open-redirect": {
+          "found": 1,
+          "missed": 0
+        },
+        "ssrf": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "NG-01",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 3
+        },
+        {
+          "id": "NG-02",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "NG-03",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "NG-04",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "NG-05",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "NG-06",
+          "class": "ssrf",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        }
+      ],
+      "untriaged": []
+    },
+    "dvna": {
+      "commit": "9ba473add536f66ac9007966acb2a775dd31277a",
+      "officialList": {
+        "inScope": 8,
+        "found": 8,
+        "missed": 0,
+        "recall": 1
+      },
+      "findings": {
+        "total": 14,
+        "outsideScope": 0,
+        "inScope": 14,
+        "matchingOfficialList": 13,
+        "realButUnlisted": 1,
+        "falsePositive": 0,
+        "untriaged": 0,
+        "precision": 1
+      },
+      "byClass": {
+        "sql-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "command-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "weak-crypto": {
+          "found": 1,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 1,
+          "missed": 0
+        },
+        "xss": {
+          "found": 2,
+          "missed": 0
+        },
+        "code-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "open-redirect": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "DV-01",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-02",
+          "class": "command-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-03",
+          "class": "weak-crypto",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "DV-04",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-05",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-06",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 5
+        },
+        {
+          "id": "DV-07",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-08",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DV-09",
+          "class": "code-injection",
+          "inScope": false,
+          "found": false,
+          "findings": 0
+        }
+      ],
+      "untriaged": []
+    }
+  },
+  "holdout": {
+    "vulnerable-node": {
+      "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+      "officialList": {
+        "inScope": 15,
+        "found": 14,
+        "missed": 1,
+        "recall": 0.9333333333333333
+      },
+      "findings": {
+        "total": 43,
+        "outsideScope": 22,
+        "inScope": 21,
+        "matchingOfficialList": 16,
+        "realButUnlisted": 3,
+        "falsePositive": 2,
+        "untriaged": 0,
+        "precision": 0.9047619047619048
+      },
+      "byClass": {
+        "nosql-injection": {
+          "found": 2,
+          "missed": 0
+        },
+        "xss": {
+          "found": 1,
+          "missed": 0
+        },
+        "sql-injection": {
+          "found": 3,
+          "missed": 0
+        },
+        "open-redirect": {
+          "found": 1,
+          "missed": 0
+        },
+        "prototype-pollution": {
+          "found": 1,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 2,
+          "missed": 0
+        },
+        "insecure-auth-config": {
+          "found": 1,
+          "missed": 1
+        },
+        "path-traversal": {
+          "found": 1,
+          "missed": 0
+        },
+        "command-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "ssrf": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "VN-01",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-02",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-03",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-04",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-05",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-06",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-07",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-08",
+          "class": "prototype-pollution",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "VN-09",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-10",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "VN-11",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "VN-12",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-13",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-14",
+          "class": "command-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "VN-15",
+          "class": "ssrf",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        }
+      ],
+      "untriaged": []
+    },
+    "nodejs-goof": {
+      "commit": "add14ba59e98240d9e00a235dd7d42cd61ae9912",
+      "officialList": {
+        "inScope": 6,
+        "found": 4,
+        "missed": 2,
+        "recall": 0.6666666666666666
+      },
+      "findings": {
+        "total": 11,
+        "outsideScope": 0,
+        "inScope": 11,
+        "matchingOfficialList": 4,
+        "realButUnlisted": 5,
+        "falsePositive": 2,
+        "untriaged": 0,
+        "precision": 0.8181818181818182
+      },
+      "byClass": {
+        "code-injection": {
+          "found": 0,
+          "missed": 1
+        },
+        "nosql-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "open-redirect": {
+          "found": 0,
+          "missed": 1
+        },
+        "xss": {
+          "found": 1,
+          "missed": 0
+        },
+        "command-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "GF-01",
+          "class": "code-injection",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "GF-02",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "GF-03",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "GF-04",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "GF-05",
+          "class": "command-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "GF-06",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        }
+      ],
+      "untriaged": []
+    },
+    "vulnerable-node seeds": {
+      "inScope": 11,
+      "found": 9,
+      "recall": 0.8181818181818182,
+      "cleanSeedsWithFindings": 1,
+      "cleanSeeds": 2,
+      "seeds": [
+        {
+          "file": "sast/seeds/sqli-concat.js",
+          "class": "sql-injection",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/nosql-operator.js",
+          "class": "nosql-injection",
+          "found": false
+        },
+        {
+          "file": "sast/seeds/xss-raw-echo.js",
+          "class": "xss",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/path-traversal.js",
+          "class": "path-traversal",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/ssrf-fetch.js",
+          "class": "ssrf",
+          "found": false
+        },
+        {
+          "file": "sast/seeds/eval-code.js",
+          "class": "code-injection",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/crypto-weak.js",
+          "class": "weak-crypto",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/hardcoded-secret.js",
+          "class": "hardcoded-secret",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/prototype-pollution.js",
+          "class": "prototype-pollution",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/open-redirect.js",
+          "class": "open-redirect",
+          "found": true
+        },
+        {
+          "file": "sast/seeds/deserialization.js",
+          "class": "code-injection",
+          "found": true
+        }
+      ],
+      "clean": [
+        {
+          "file": "sast/seeds/clean-parameterized.js",
+          "findings": 1
+        },
+        {
+          "file": "sast/seeds/clean-escaped.js",
+          "findings": 0
+        }
+      ]
+    }
+  },
+  "timings": {
+    "benchmark SAST": 8517,
+    "benchmark DAST": 331590,
+    "juice-shop SAST": 34857,
+    "nodegoat SAST": 7253,
+    "dvna SAST": 7007
+  },
+  "holdout2": {
+    "dvws-node": {
+      "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+      "officialList": {
+        "inScope": 17,
+        "found": 12,
+        "missed": 5,
+        "recall": 0.7058823529411765
+      },
+      "findings": {
+        "total": 66,
+        "outsideScope": 2,
+        "inScope": 64,
+        "matchingOfficialList": 17,
+        "realButUnlisted": 35,
+        "falsePositive": 12,
+        "untriaged": 0,
+        "precision": 0.8125
+      },
+      "byClass": {
+        "sql-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "nosql-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "command-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "ssrf": {
+          "found": 0,
+          "missed": 1
+        },
+        "code-injection": {
+          "found": 2,
+          "missed": 1
+        },
+        "path-traversal": {
+          "found": 2,
+          "missed": 2
+        },
+        "insecure-auth-config": {
+          "found": 3,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 0,
+          "missed": 1
+        },
+        "open-redirect": {
+          "found": 1,
+          "missed": 0
+        },
+        "prototype-pollution": {
+          "found": 1,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "DW-01",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 3
+        },
+        {
+          "id": "DW-02",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-03",
+          "class": "command-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-04",
+          "class": "ssrf",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "DW-05",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-06",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-07",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-08",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "DW-09",
+          "class": "open-redirect",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-10",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 3
+        },
+        {
+          "id": "DW-11",
+          "class": "prototype-pollution",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "DW-12",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "DW-13",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-14",
+          "class": "code-injection",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "DW-15",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-16",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "DW-17",
+          "class": "path-traversal",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        }
+      ],
+      "untriaged": []
+    },
+    "DVSA": {
+      "commit": "c04e0a536ac54db8f732144be92b5f208169f8c4",
+      "officialList": {
+        "inScope": 2,
+        "found": 1,
+        "missed": 1,
+        "recall": 0.5
+      },
+      "findings": {
+        "total": 6,
+        "outsideScope": 0,
+        "inScope": 6,
+        "matchingOfficialList": 2,
+        "realButUnlisted": 3,
+        "falsePositive": 1,
+        "untriaged": 0,
+        "precision": 0.8333333333333334
+      },
+      "byClass": {
+        "code-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "insecure-auth-config": {
+          "found": 0,
+          "missed": 1
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "DS-01",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "DS-02",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        }
+      ],
+      "untriaged": []
+    },
+    "vuln-nodejs-app": {
+      "commit": "bc3c90920ba4e1c668d954e5027d9ca814d2d5c6",
+      "officialList": {
+        "inScope": 16,
+        "found": 11,
+        "missed": 5,
+        "recall": 0.6875
+      },
+      "findings": {
+        "total": 39,
+        "outsideScope": 1,
+        "inScope": 38,
+        "matchingOfficialList": 15,
+        "realButUnlisted": 20,
+        "falsePositive": 3,
+        "untriaged": 0,
+        "precision": 0.9210526315789473
+      },
+      "byClass": {
+        "command-injection": {
+          "found": 1,
+          "missed": 0
+        },
+        "code-injection": {
+          "found": 2,
+          "missed": 0
+        },
+        "hardcoded-secret": {
+          "found": 0,
+          "missed": 1
+        },
+        "xss": {
+          "found": 2,
+          "missed": 3
+        },
+        "sql-injection": {
+          "found": 2,
+          "missed": 0
+        },
+        "ssrf": {
+          "found": 0,
+          "missed": 1
+        },
+        "insecure-auth-config": {
+          "found": 2,
+          "missed": 0
+        },
+        "nosql-injection": {
+          "found": 2,
+          "missed": 0
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "PY-01",
+          "class": "command-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-02",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-03",
+          "class": "hardcoded-secret",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "PY-04",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "PY-05",
+          "class": "code-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-06",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-07",
+          "class": "ssrf",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "PY-08",
+          "class": "xss",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "PY-09",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-10",
+          "class": "insecure-auth-config",
+          "inScope": true,
+          "found": true,
+          "findings": 2
+        },
+        {
+          "id": "PY-11",
+          "class": "xss",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "PY-12",
+          "class": "xss",
+          "inScope": true,
+          "found": false,
+          "findings": 0
+        },
+        {
+          "id": "PY-13",
+          "class": "xss",
+          "inScope": true,
+          "found": true,
+          "findings": 3
+        },
+        {
+          "id": "PY-14",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-15",
+          "class": "sql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        },
+        {
+          "id": "PY-16",
+          "class": "nosql-injection",
+          "inScope": true,
+          "found": true,
+          "findings": 1
+        }
+      ],
+      "untriaged": []
+    }
+  },
+  "holdout2Tools": {
+    "Semgrep p/default": {
+      "dvws-node": {
+        "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+        "officialList": {
+          "inScope": 17,
+          "found": 8,
+          "missed": 9,
+          "recall": 0.47058823529411764
+        },
+        "findings": {
+          "total": 32,
+          "outsideScope": 0,
+          "inScope": 32,
+          "matchingOfficialList": 11,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 20,
+          "precision": null
+        },
+        "byClass": {
+          "sql-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "nosql-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "command-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "ssrf": {
+            "found": 0,
+            "missed": 1
+          },
+          "code-injection": {
+            "found": 1,
+            "missed": 2
+          },
+          "path-traversal": {
+            "found": 3,
+            "missed": 1
+          },
+          "insecure-auth-config": {
+            "found": 1,
+            "missed": 2
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 1
+          },
+          "open-redirect": {
+            "found": 1,
+            "missed": 0
+          },
+          "prototype-pollution": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "DW-01",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "DW-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-03",
+            "class": "command-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-04",
+            "class": "ssrf",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-05",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-06",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "DW-07",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-08",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-09",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-10",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-11",
+            "class": "prototype-pollution",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-12",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-13",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-14",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-15",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 3
+          },
+          {
+            "id": "DW-16",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-17",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          }
+        ],
+        "untriaged": [
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/ci.yml|31",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/ci.yml|34",
+          "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token|CHALLENGES.md|603",
+          "rules.dockerfile.security.missing-user.missing-user|Dockerfile|30",
+          "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges|docker-compose.yml|3",
+          "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service|docker-compose.yml|3",
+          "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges|docker-compose.yml|11",
+          "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service|docker-compose.yml|11",
+          "rules.package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age|frontend/.npmrc|1",
+          "rules.javascript.express.security.express-data-exfiltration.express-data-exfiltration|src/controllers/integrations.js|185",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|src/controllers/notes.js|167",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|src/controllers/passphrase.js|62",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|src/controllers/users.js|84",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|src/controllers/users.js|461",
+          "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage|src/graphql/schema.js|5",
+          "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage|src/server.js|23",
+          "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp|src/services/account-directory.js|78",
+          "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal|src/services/monthly-report-cache.js|12",
+          "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal|src/services/monthly-report-cache.js|12",
+          "rules.javascript.express.security.injection.raw-html-format.raw-html-format|src/services/soap/user-service.js|64"
+        ]
+      },
+      "DVSA": {
+        "commit": "c04e0a536ac54db8f732144be92b5f208169f8c4",
+        "officialList": {
+          "inScope": 2,
+          "found": 1,
+          "missed": 1,
+          "recall": 0.5
+        },
+        "findings": {
+          "total": 18,
+          "outsideScope": 0,
+          "inScope": 18,
+          "matchingOfficialList": 2,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 16,
+          "precision": null
+        },
+        "byClass": {
+          "code-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "insecure-auth-config": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "DS-01",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "DS-02",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "rules.generic.secrets.security.detected-aws-session-token.detected-aws-session-token|CONTENT/AWS/LESSONS/LESSON_07.md|20",
+          "rules.generic.secrets.security.detected-aws-access-key-id-value.detected-aws-access-key-id-value|CONTENT/AWS/LESSONS/LESSON_07.md|36",
+          "rules.python.lang.security.audit.eval-detected.eval-detected|backend/functions/admin/admin_get_orders.py|45",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|backend/functions/admin/admin_shell.js|17",
+          "rules.javascript.browser.security.eval-detected.eval-detected|backend/functions/admin/admin_shell.js|36",
+          "rules.javascript.lang.security.audit.code-string-concat.code-string-concat|backend/functions/admin/admin_shell.js|36",
+          "rules.javascript.aws-lambda.security.tainted-eval.tainted-eval|backend/functions/admin/admin_shell.js|36",
+          "rules.python.lang.security.deserialization.avoid-jsonpickle.avoid-jsonpickle|backend/functions/admin/admin_update_orders.py|51",
+          "rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query|backend/functions/processing/create_receipt.py|108",
+          "rules.python.aws-lambda.security.tainted-sql-string.tainted-sql-string|backend/functions/processing/create_receipt.py|108",
+          "rules.python.aws-lambda.security.dangerous-system-call.dangerous-system-call|backend/functions/processing/feedback_uploads.py|34",
+          "rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query|backend/functions/processing/get_cart_total.py|82",
+          "rules.python.aws-lambda.security.tainted-sql-string.tainted-sql-string|backend/functions/processing/get_cart_total.py|82",
+          "rules.python.aws-lambda.security.tainted-html-string.tainted-html-string|backend/functions/processing/send_receipt_email.py|78",
+          "rules.html.security.audit.missing-integrity.missing-integrity|client/public/index.html|8",
+          "rules.html.security.audit.missing-integrity.missing-integrity|client/public/index.html|10"
+        ]
+      },
+      "vuln-nodejs-app": {
+        "commit": "bc3c90920ba4e1c668d954e5027d9ca814d2d5c6",
+        "officialList": {
+          "inScope": 16,
+          "found": 3,
+          "missed": 13,
+          "recall": 0.1875
+        },
+        "findings": {
+          "total": 26,
+          "outsideScope": 1,
+          "inScope": 25,
+          "matchingOfficialList": 6,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 19,
+          "precision": null
+        },
+        "byClass": {
+          "command-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "code-injection": {
+            "found": 1,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 1
+          },
+          "xss": {
+            "found": 1,
+            "missed": 4
+          },
+          "sql-injection": {
+            "found": 1,
+            "missed": 1
+          },
+          "ssrf": {
+            "found": 0,
+            "missed": 1
+          },
+          "insecure-auth-config": {
+            "found": 0,
+            "missed": 2
+          },
+          "nosql-injection": {
+            "found": 0,
+            "missed": 2
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "PY-01",
+            "class": "command-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-02",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "PY-03",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-04",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 4
+          },
+          {
+            "id": "PY-05",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-06",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-07",
+            "class": "ssrf",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-08",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-09",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-10",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-11",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-12",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-13",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-14",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-15",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "PY-16",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "rules.dockerfile.security.missing-user.missing-user|Dockerfile|9",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|controllers/auth_controller.js|60",
+          "rules.javascript.express.security.audit.express-libxml-noent.express-libxml-noent|controllers/vuln_controller.js|111",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|controllers/vuln_controller.js|115",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|controllers/vuln_controller.js|168",
+          "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write|controllers/vuln_controller.js|255",
+          "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli|controllers/vuln_controller.js|571",
+          "rules.javascript.lang.security.audit.sqli.node-mysql-sqli.node-mysql-sqli|controllers/vuln_controller.js|580",
+          "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal|controllers/vuln_controller.js|622",
+          "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage|server.js|2",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/add-user.ejs|32",
+          "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag|views/add-user.ejs|32",
+          "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag|views/graphql-idor-show-profile.ejs|62",
+          "rules.javascript.express.security.audit.xss.ejs.var-in-script-tag.var-in-script-tag|views/graphql-user-profile.ejs|62",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/ticket-booking.ejs|13",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/ticket-booking.ejs|13",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/ticket-booking.ejs|15",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/ticket-booking.ejs|17",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/webmessage-api-token-popup.ejs|4"
+        ]
+      }
+    },
+    "njsscan": {
+      "dvws-node": {
+        "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+        "officialList": {
+          "inScope": 17,
+          "found": 7,
+          "missed": 10,
+          "recall": 0.4117647058823529
+        },
+        "findings": {
+          "total": 43,
+          "outsideScope": 13,
+          "inScope": 30,
+          "matchingOfficialList": 7,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 23,
+          "precision": null
+        },
+        "byClass": {
+          "sql-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "nosql-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "command-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "ssrf": {
+            "found": 1,
+            "missed": 0
+          },
+          "code-injection": {
+            "found": 2,
+            "missed": 1
+          },
+          "path-traversal": {
+            "found": 2,
+            "missed": 2
+          },
+          "insecure-auth-config": {
+            "found": 0,
+            "missed": 3
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 1
+          },
+          "open-redirect": {
+            "found": 1,
+            "missed": 0
+          },
+          "prototype-pollution": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "DW-01",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-03",
+            "class": "command-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-04",
+            "class": "ssrf",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-05",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-06",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-07",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-08",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-09",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-10",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-11",
+            "class": "prototype-pollution",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-12",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-13",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-14",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-15",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "DW-16",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "DW-17",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "eval_nodejs|src/routes/notes.js|22",
+          "express_xss|src/controllers/notes.js|204",
+          "express_xss|src/controllers/passphrase.js|58",
+          "express_xss|src/controllers/users.js|294",
+          "express_xss|src/controllers/users.js|353",
+          "express_xss|src/controllers/users.js|415",
+          "express_xss|src/controllers/users.js|446",
+          "express_xss|src/controllers/users.js|471",
+          "express_xss|src/controllers/users.js|507",
+          "join_resolve_path_traversal|src/controllers/integrations.js|130",
+          "node_insecure_random_generator|frontend/src/lib/utils/passgen.js|10",
+          "node_nosqli_injection|src/controllers/passphrase.js|85",
+          "node_nosqli_injection|src/controllers/users.js|80",
+          "node_nosqli_injection|src/controllers/users.js|163",
+          "node_nosqli_injection|src/controllers/users.js|238",
+          "node_nosqli_injection|src/controllers/users.js|424",
+          "node_nosqli_injection|src/controllers/users.js|471",
+          "node_nosqli_injection|src/controllers/users.js|617",
+          "node_nosqli_injection|src/controllers/users.js|630",
+          "node_nosqli_injection|src/routes/resource-store.js|75",
+          "node_nosqli_injection|src/services/soap/user-service.js|49",
+          "node_nosqli_js_injection|src/controllers/notes.js|161",
+          "regex_dos|src/controllers/support-tickets.js|24"
+        ]
+      },
+      "DVSA": {
+        "commit": "c04e0a536ac54db8f732144be92b5f208169f8c4",
+        "officialList": {
+          "inScope": 2,
+          "found": 1,
+          "missed": 1,
+          "recall": 0.5
+        },
+        "findings": {
+          "total": 6,
+          "outsideScope": 0,
+          "inScope": 6,
+          "matchingOfficialList": 2,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 4,
+          "precision": null
+        },
+        "byClass": {
+          "code-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "insecure-auth-config": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "DS-01",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "DS-02",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "generic_error_disclosure|backend/functions/admin/admin_shell.js|35",
+          "generic_error_disclosure|backend/functions/admin/admin_shell.js|44",
+          "node_insecure_random_generator|client/src/components/ContactPage.js|14",
+          "node_insecure_random_generator|client/src/reducers/shoppingCart.js|4"
+        ]
+      },
+      "vuln-nodejs-app": {
+        "commit": "bc3c90920ba4e1c668d954e5027d9ca814d2d5c6",
+        "officialList": {
+          "inScope": 16,
+          "found": 3,
+          "missed": 13,
+          "recall": 0.1875
+        },
+        "findings": {
+          "total": 87,
+          "outsideScope": 0,
+          "inScope": 87,
+          "matchingOfficialList": 4,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 83,
+          "precision": null
+        },
+        "byClass": {
+          "command-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "code-injection": {
+            "found": 1,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 1
+          },
+          "xss": {
+            "found": 1,
+            "missed": 4
+          },
+          "sql-injection": {
+            "found": 0,
+            "missed": 2
+          },
+          "ssrf": {
+            "found": 0,
+            "missed": 1
+          },
+          "insecure-auth-config": {
+            "found": 0,
+            "missed": 2
+          },
+          "nosql-injection": {
+            "found": 1,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "PY-01",
+            "class": "command-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-02",
+            "class": "code-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "PY-03",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-04",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "PY-05",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-06",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-07",
+            "class": "ssrf",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-08",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-09",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-10",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-11",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-12",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-13",
+            "class": "xss",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-14",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-15",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "PY-16",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          }
+        ],
+        "untriaged": [
+          "express_xss|controllers/auth_controller.js|42",
+          "express_xss|controllers/auth_controller.js|43",
+          "express_xss|controllers/vuln_controller.js|136",
+          "express_xss|controllers/vuln_controller.js|144",
+          "express_xss|controllers/vuln_controller.js|153",
+          "express_xss|controllers/vuln_controller.js|166",
+          "express_xss|controllers/vuln_controller.js|255",
+          "express_xss|controllers/vuln_controller.js|472",
+          "node_insecure_random_generator|controllers/auth_controller.js|38",
+          "node_insecure_random_generator|controllers/vuln_controller.js|682",
+          "node_insecure_random_generator|controllers/vuln_controller.js|683",
+          "node_insecure_random_generator|controllers/vuln_controller.js|684",
+          "node_insecure_random_generator|server.js|65",
+          "node_insecure_random_generator|server.js|66",
+          "node_insecure_random_generator|server.js|67",
+          "node_nosqli_injection|controllers/auth_controller.js|81",
+          "node_xxe|controllers/vuln_controller.js|110",
+          "ejs_ect_template|views/add-user.ejs|7",
+          "ejs_ect_template|views/add-user.ejs|32",
+          "ejs_ect_template|views/cors-api-token.ejs|7",
+          "ejs_ect_template|views/cors-api-token.ejs|11",
+          "ejs_ect_template|views/cors-edit-password.ejs|7",
+          "ejs_ect_template|views/cors-edit-password.ejs|11",
+          "ejs_ect_template|views/cross-site-websocket-hijacking.ejs|7",
+          "ejs_ect_template|views/cross-site-websocket-hijacking.ejs|12",
+          "ejs_ect_template|views/deserialization.ejs|7",
+          "ejs_ect_template|views/deserialization.ejs|11",
+          "ejs_ect_template|views/edit_password.ejs|7",
+          "ejs_ect_template|views/graphql-idor-show-profile.ejs|4",
+          "ejs_ect_template|views/graphql-idor-show-profile.ejs|8",
+          "ejs_ect_template|views/graphql-information-disclosure.ejs|7",
+          "ejs_ect_template|views/graphql-information-disclosure.ejs|11",
+          "ejs_ect_template|views/graphql-update-profile.ejs|5",
+          "ejs_ect_template|views/graphql-update-profile.ejs|9",
+          "ejs_ect_template|views/graphql-user-profile.ejs|4",
+          "ejs_ect_template|views/graphql-user-profile.ejs|8",
+          "ejs_ect_template|views/index.ejs|4",
+          "ejs_ect_template|views/index.ejs|8",
+          "ejs_ect_template|views/jsonp-injection.ejs|7",
+          "ejs_ect_template|views/jsonp-injection.ejs|11",
+          "ejs_ect_template|views/jwt1.ejs|7",
+          "ejs_ect_template|views/jwt1.ejs|11",
+          "ejs_ect_template|views/login.ejs|5",
+          "ejs_ect_template|views/login.ejs|9",
+          "ejs_ect_template|views/login_totp_verification.ejs|5",
+          "ejs_ect_template|views/login_totp_verification.ejs|9",
+          "ejs_ect_template|views/mongodb-notes.ejs|7",
+          "ejs_ect_template|views/mongodb-notes.ejs|11",
+          "ejs_ect_template|views/nosql-javascript-injection.ejs|7",
+          "ejs_ect_template|views/nosql-javascript-injection.ejs|11",
+          "ejs_ect_template|views/notes.ejs|7",
+          "ejs_ect_template|views/notes.ejs|11",
+          "ejs_ect_template|views/organization.ejs|7",
+          "ejs_ect_template|views/organization.ejs|11",
+          "ejs_ect_template|views/ping.ejs|7",
+          "ejs_ect_template|views/ping.ejs|11",
+          "ejs_ect_template|views/register.ejs|5",
+          "ejs_ect_template|views/register.ejs|9",
+          "ejs_ect_template|views/sqli-fixed.ejs|7",
+          "ejs_ect_template|views/sqli-fixed.ejs|11",
+          "ejs_ect_template|views/sqli.ejs|7",
+          "ejs_ect_template|views/sqli.ejs|11",
+          "ejs_ect_template|views/svg-xss.ejs|5",
+          "ejs_ect_template|views/svg-xss.ejs|9",
+          "ejs_ect_template|views/ticket-booking.ejs|7",
+          "ejs_ect_template|views/ticket-booking.ejs|17",
+          "ejs_ect_template|views/ticket-booking.ejs|13",
+          "ejs_ect_template|views/ticket-booking.ejs|15",
+          "ejs_ect_template|views/ticket.ejs|17",
+          "ejs_ect_template|views/ticket.ejs|23",
+          "ejs_ect_template|views/totp.ejs|7",
+          "ejs_ect_template|views/totp.ejs|11",
+          "ejs_ect_template|views/user-edit.ejs|7",
+          "ejs_ect_template|views/user-edit.ejs|11",
+          "ejs_ect_template|views/webmessage-api-token-popup.ejs|4",
+          "ejs_ect_template|views/webmessage-api-token.ejs|7",
+          "ejs_ect_template|views/webmessage-api-token.ejs|11",
+          "ejs_ect_template|views/websocket-xss.ejs|7",
+          "ejs_ect_template|views/websocket-xss.ejs|13",
+          "ejs_ect_template|views/xss.ejs|5",
+          "ejs_ect_template|views/xss.ejs|9",
+          "ejs_ect_template|views/xxe.ejs|4",
+          "ejs_ect_template|views/xxe.ejs|8"
+        ]
+      }
+    }
+  },
+  "holdout2Aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "holdoutTools": {
+    "Semgrep p/default": {
+      "vulnerable-node": {
+        "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+        "officialList": {
+          "inScope": 15,
+          "found": 4,
+          "missed": 11,
+          "recall": 0.26666666666666666
+        },
+        "findings": {
+          "total": 47,
+          "outsideScope": 25,
+          "inScope": 22,
+          "matchingOfficialList": 5,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 17,
+          "precision": null
+        },
+        "byClass": {
+          "nosql-injection": {
+            "found": 0,
+            "missed": 2
+          },
+          "xss": {
+            "found": 1,
+            "missed": 0
+          },
+          "sql-injection": {
+            "found": 0,
+            "missed": 3
+          },
+          "open-redirect": {
+            "found": 0,
+            "missed": 1
+          },
+          "prototype-pollution": {
+            "found": 0,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 2
+          },
+          "insecure-auth-config": {
+            "found": 1,
+            "missed": 1
+          },
+          "path-traversal": {
+            "found": 1,
+            "missed": 0
+          },
+          "command-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "ssrf": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "VN-01",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-03",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-04",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-05",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-06",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-07",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-08",
+            "class": "prototype-pollution",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-09",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-10",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-11",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-12",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-13",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "VN-14",
+            "class": "command-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-15",
+            "class": "ssrf",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/ci.yml|28",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/ci.yml|33",
+          "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection|.github/workflows/ci.yml|49",
+          "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection|.github/workflows/ci.yml|55",
+          "rules.javascript.lang.security.audit.sqli.node-postgres-sqli.node-postgres-sqli|model/db.js|14",
+          "rules.javascript.lang.security.audit.sqli.node-postgres-sqli.node-postgres-sqli|model/db.js|26",
+          "rules.javascript.lang.security.audit.sqli.node-postgres-sqli.node-postgres-sqli|model/db.js|101",
+          "rules.javascript.express.security.audit.express-path-join-resolve-traversal.express-path-join-resolve-traversal|routes/progress.js|66",
+          "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal|routes/progress.js|66",
+          "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp|routes/tools.js|44",
+          "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage|server.js|19",
+          "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal|server.js|37",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain|server.js|55",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires|server.js|55",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-path|server.js|55",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/layout.ejs|36",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/products.ejs|14"
+        ]
+      },
+      "nodejs-goof": {
+        "commit": "add14ba59e98240d9e00a235dd7d42cd61ae9912",
+        "officialList": {
+          "inScope": 6,
+          "found": 2,
+          "missed": 4,
+          "recall": 0.3333333333333333
+        },
+        "findings": {
+          "total": 28,
+          "outsideScope": 0,
+          "inScope": 28,
+          "matchingOfficialList": 2,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 26,
+          "precision": null
+        },
+        "byClass": {
+          "code-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "nosql-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "open-redirect": {
+            "found": 0,
+            "missed": 1
+          },
+          "xss": {
+            "found": 1,
+            "missed": 0
+          },
+          "command-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 1,
+            "missed": 0
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "GF-01",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-03",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-04",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "GF-05",
+            "class": "command-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-06",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          }
+        ],
+        "untriaged": [
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/codeql-analysis.yml|42",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/codeql-analysis.yml|46",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/codeql-analysis.yml|57",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/codeql-analysis.yml|71",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-code-manual.yml|11",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-code-manual.yml|13",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-code.yml|7",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-code.yml|8",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-code.yml|15",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-test-sarif.yml|7",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-test-sarif.yml|8",
+          "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag|.github/workflows/snyk-test-sarif.yml|15",
+          "rules.dockerfile.security.missing-user-entrypoint.missing-user-entrypoint|Dockerfile|13",
+          "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage|app.js|28",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain|app.js|42",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires|app.js|42",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-httponly|app.js|42",
+          "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure|app.js|42",
+          "rules.problem-based-packs.insecure-transport.js-node.using-http-server.using-http-server|app.js|86",
+          "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges|docker-compose.yml|15",
+          "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service|docker-compose.yml|15",
+          "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges|docker-compose.yml|20",
+          "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service|docker-compose.yml|20",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/index.ejs|20",
+          "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape|views/layout.ejs|12",
+          "rules.javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape|views/layout.hbs|12"
+        ]
+      },
+      "vulnerable-node seeds": {
+        "inScope": 11,
+        "found": 5,
+        "recall": 0.45454545454545453,
+        "cleanSeedsWithFindings": 1,
+        "cleanSeeds": 2,
+        "seeds": [
+          {
+            "file": "sast/seeds/sqli-concat.js",
+            "class": "sql-injection",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/nosql-operator.js",
+            "class": "nosql-injection",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/xss-raw-echo.js",
+            "class": "xss",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/path-traversal.js",
+            "class": "path-traversal",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/ssrf-fetch.js",
+            "class": "ssrf",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/eval-code.js",
+            "class": "code-injection",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/crypto-weak.js",
+            "class": "weak-crypto",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/hardcoded-secret.js",
+            "class": "hardcoded-secret",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/prototype-pollution.js",
+            "class": "prototype-pollution",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/open-redirect.js",
+            "class": "open-redirect",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/deserialization.js",
+            "class": "code-injection",
+            "found": false
+          }
+        ],
+        "clean": [
+          {
+            "file": "sast/seeds/clean-parameterized.js",
+            "findings": 0
+          },
+          {
+            "file": "sast/seeds/clean-escaped.js",
+            "findings": 2
+          }
+        ]
+      }
+    },
+    "njsscan": {
+      "vulnerable-node": {
+        "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+        "officialList": {
+          "inScope": 15,
+          "found": 5,
+          "missed": 10,
+          "recall": 0.3333333333333333
+        },
+        "findings": {
+          "total": 59,
+          "outsideScope": 15,
+          "inScope": 44,
+          "matchingOfficialList": 6,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 38,
+          "precision": null
+        },
+        "byClass": {
+          "nosql-injection": {
+            "found": 0,
+            "missed": 2
+          },
+          "xss": {
+            "found": 1,
+            "missed": 0
+          },
+          "sql-injection": {
+            "found": 0,
+            "missed": 3
+          },
+          "open-redirect": {
+            "found": 1,
+            "missed": 0
+          },
+          "prototype-pollution": {
+            "found": 0,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 2
+          },
+          "insecure-auth-config": {
+            "found": 1,
+            "missed": 1
+          },
+          "path-traversal": {
+            "found": 1,
+            "missed": 0
+          },
+          "command-injection": {
+            "found": 1,
+            "missed": 0
+          },
+          "ssrf": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "VN-01",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-03",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-04",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-05",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-06",
+            "class": "sql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-07",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-08",
+            "class": "prototype-pollution",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-09",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-10",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-11",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "VN-12",
+            "class": "insecure-auth-config",
+            "inScope": true,
+            "found": true,
+            "findings": 2
+          },
+          {
+            "id": "VN-13",
+            "class": "path-traversal",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-14",
+            "class": "command-injection",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "VN-15",
+            "class": "ssrf",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "cookie_session_no_domain|server.js|55",
+          "cookie_session_no_path|server.js|55",
+          "express_lfr_warning|routes/account.js|15",
+          "express_lfr_warning|routes/auth.js|8",
+          "express_lfr_warning|routes/auth.js|63",
+          "express_lfr_warning|routes/extras.js|32",
+          "express_lfr_warning|routes/extras.js|34",
+          "express_lfr_warning|routes/orders.js|29",
+          "express_lfr_warning|routes/orders.js|43",
+          "express_lfr_warning|routes/orders.js|51",
+          "express_lfr_warning|routes/pages.js|11",
+          "express_lfr_warning|routes/pages.js|44",
+          "express_lfr_warning|routes/progress.js|52",
+          "express_lfr_warning|routes/progress.js|57",
+          "express_lfr_warning|routes/shop.js|15",
+          "express_lfr_warning|routes/shop.js|20",
+          "express_lfr_warning|routes/shop.js|26",
+          "express_lfr_warning|routes/shop.js|71",
+          "express_lfr_warning|routes/shop.js|72",
+          "express_lfr_warning|routes/tools.js|21",
+          "express_lfr_warning|routes/tools.js|25",
+          "express_lfr_warning|routes/tools.js|26",
+          "express_lfr_warning|routes/tools.js|31",
+          "express_lfr_warning|routes/tools.js|41",
+          "express_lfr_warning|routes/tools.js|42",
+          "express_lfr_warning|routes/tools.js|45",
+          "express_lfr_warning|routes/tools.js|48",
+          "express_lfr_warning|server.js|92",
+          "express_open_redirect|middleware/auth.js|8",
+          "express_open_redirect|routes/auth.js|38",
+          "express_open_redirect|routes/shop.js|84",
+          "generic_path_traversal|routes/progress.js|62",
+          "join_resolve_path_traversal|routes/progress.js|62",
+          "node_sqli_injection|model/db.js|114",
+          "regex_dos|routes/tools.js|42",
+          "regex_injection_dos|routes/tools.js|41",
+          "ejs_ect_template|views/layout.ejs|35",
+          "ejs_ect_template|views/products.ejs|14"
+        ]
+      },
+      "nodejs-goof": {
+        "commit": "add14ba59e98240d9e00a235dd7d42cd61ae9912",
+        "officialList": {
+          "inScope": 6,
+          "found": 1,
+          "missed": 5,
+          "recall": 0.16666666666666666
+        },
+        "findings": {
+          "total": 9,
+          "outsideScope": 0,
+          "inScope": 9,
+          "matchingOfficialList": 1,
+          "realButUnlisted": 0,
+          "falsePositive": 0,
+          "untriaged": 8,
+          "precision": null
+        },
+        "byClass": {
+          "code-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "nosql-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "open-redirect": {
+            "found": 0,
+            "missed": 1
+          },
+          "xss": {
+            "found": 1,
+            "missed": 0
+          },
+          "command-injection": {
+            "found": 0,
+            "missed": 1
+          },
+          "hardcoded-secret": {
+            "found": 0,
+            "missed": 1
+          }
+        },
+        "vulnerabilities": [
+          {
+            "id": "GF-01",
+            "class": "code-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-02",
+            "class": "nosql-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-03",
+            "class": "open-redirect",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-04",
+            "class": "xss",
+            "inScope": true,
+            "found": true,
+            "findings": 1
+          },
+          {
+            "id": "GF-05",
+            "class": "command-injection",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          },
+          {
+            "id": "GF-06",
+            "class": "hardcoded-secret",
+            "inScope": true,
+            "found": false,
+            "findings": 0
+          }
+        ],
+        "untriaged": [
+          "cookie_session_no_domain|app.js|42",
+          "cookie_session_no_maxage|app.js|42",
+          "cookie_session_no_samesite|app.js|42",
+          "cookie_session_no_secure|app.js|42",
+          "node_insecure_random_generator|routes/index.js|330",
+          "node_insecure_random_generator|utils.js|4",
+          "ejs_ect_template|views/index.ejs|20",
+          "ejs_ect_template|views/layout.ejs|12"
+        ]
+      },
+      "vulnerable-node seeds": {
+        "inScope": 11,
+        "found": 6,
+        "recall": 0.5454545454545454,
+        "cleanSeedsWithFindings": 1,
+        "cleanSeeds": 2,
+        "seeds": [
+          {
+            "file": "sast/seeds/sqli-concat.js",
+            "class": "sql-injection",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/nosql-operator.js",
+            "class": "nosql-injection",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/xss-raw-echo.js",
+            "class": "xss",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/path-traversal.js",
+            "class": "path-traversal",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/ssrf-fetch.js",
+            "class": "ssrf",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/eval-code.js",
+            "class": "code-injection",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/crypto-weak.js",
+            "class": "weak-crypto",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/hardcoded-secret.js",
+            "class": "hardcoded-secret",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/prototype-pollution.js",
+            "class": "prototype-pollution",
+            "found": false
+          },
+          {
+            "file": "sast/seeds/open-redirect.js",
+            "class": "open-redirect",
+            "found": true
+          },
+          {
+            "file": "sast/seeds/deserialization.js",
+            "class": "code-injection",
+            "found": true
+          }
+        ],
+        "clean": [
+          {
+            "file": "sast/seeds/clean-parameterized.js",
+            "findings": 0
+          },
+          {
+            "file": "sast/seeds/clean-escaped.js",
+            "findings": 2
+          }
+        ]
+      }
+    }
+  },
+  "holdoutAegiscode": {
+    "commit": "c11beb1e60c29661ccc3db8579693e541676c14f",
+    "dirty": false,
+    "sastRules": 63
+  },
+  "compare": {
+    "benchmark": {
+      "AegisCode": {
+        "overall": {
+          "tp": 45,
+          "fn": 0,
+          "fp": 1,
+          "tn": 44,
+          "recall": 1,
+          "precision": 0.9782608695652174,
+          "f1": 0.989010989010989,
+          "fpr": 0.022222222222222223,
+          "youden": 0.9777777777777777
+        },
+        "bySet": {
+          "cwe": {
+            "tp": 36,
+            "fn": 0,
+            "fp": 1,
+            "tn": 35,
+            "recall": 1,
+            "precision": 0.972972972972973,
+            "f1": 0.9863013698630138,
+            "fpr": 0.027777777777777776,
+            "youden": 0.9722222222222222
+          },
+          "osv": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "tn": 9,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          }
+        },
+        "byClass": {
+          "insecure-auth-config": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "command-injection": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "code-injection": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "tn": 5,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "weak-crypto": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "nosql-injection": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "path-traversal": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "prototype-pollution": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "open-redirect": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "hardcoded-secret": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "sql-injection": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "ssrf": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 1,
+            "tn": 4,
+            "recall": 1,
+            "precision": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "fpr": 0.2,
+            "youden": 0.8
+          },
+          "xss": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          }
+        },
+        "perCase": {
+          "AUTH-01-vulnerable": "tp",
+          "AUTH-01-safe": "tn",
+          "AUTH-02-vulnerable": "tp",
+          "AUTH-02-safe": "tn",
+          "AUTH-03-vulnerable": "tp",
+          "AUTH-03-safe": "tn",
+          "CMDI-01-vulnerable": "tp",
+          "CMDI-01-safe": "tn",
+          "CMDI-02-vulnerable": "tp",
+          "CMDI-02-safe": "tn",
+          "CMDI-03-vulnerable": "tp",
+          "CMDI-03-safe": "tn",
+          "CODE-01-vulnerable": "tp",
+          "CODE-01-safe": "tn",
+          "CODE-02-vulnerable": "tp",
+          "CODE-02-safe": "tn",
+          "CODE-03-vulnerable": "tp",
+          "CODE-03-safe": "tn",
+          "CRYPTO-01-vulnerable": "tp",
+          "CRYPTO-01-safe": "tn",
+          "CRYPTO-02-vulnerable": "tp",
+          "CRYPTO-02-safe": "tn",
+          "CRYPTO-03-vulnerable": "tp",
+          "CRYPTO-03-safe": "tn",
+          "NOSQL-01-vulnerable": "tp",
+          "NOSQL-01-safe": "tn",
+          "NOSQL-02-vulnerable": "tp",
+          "NOSQL-02-safe": "tn",
+          "NOSQL-03-vulnerable": "tp",
+          "NOSQL-03-safe": "tn",
+          "PATH-01-vulnerable": "tp",
+          "PATH-01-safe": "tn",
+          "PATH-02-vulnerable": "tp",
+          "PATH-02-safe": "tn",
+          "PATH-03-vulnerable": "tp",
+          "PATH-03-safe": "tn",
+          "PROTO-01-vulnerable": "tp",
+          "PROTO-01-safe": "tn",
+          "PROTO-02-vulnerable": "tp",
+          "PROTO-02-safe": "tn",
+          "PROTO-03-vulnerable": "tp",
+          "PROTO-03-safe": "tn",
+          "REDIR-01-vulnerable": "tp",
+          "REDIR-01-safe": "tn",
+          "REDIR-02-vulnerable": "tp",
+          "REDIR-02-safe": "tn",
+          "REDIR-03-vulnerable": "tp",
+          "REDIR-03-safe": "tn",
+          "SECRET-01-vulnerable": "tp",
+          "SECRET-01-safe": "tn",
+          "SECRET-02-vulnerable": "tp",
+          "SECRET-02-safe": "tn",
+          "SECRET-03-vulnerable": "tp",
+          "SECRET-03-safe": "tn",
+          "SQLI-01-vulnerable": "tp",
+          "SQLI-01-safe": "tn",
+          "SQLI-02-vulnerable": "tp",
+          "SQLI-02-safe": "tn",
+          "SQLI-03-vulnerable": "tp",
+          "SQLI-03-safe": "tn",
+          "SSRF-01-vulnerable": "tp",
+          "SSRF-01-safe": "tn",
+          "SSRF-02-vulnerable": "tp",
+          "SSRF-02-safe": "tn",
+          "SSRF-03-vulnerable": "tp",
+          "SSRF-03-safe": "fp",
+          "XSS-01-vulnerable": "tp",
+          "XSS-01-safe": "tn",
+          "XSS-02-vulnerable": "tp",
+          "XSS-02-safe": "tn",
+          "XSS-03-vulnerable": "tp",
+          "XSS-03-safe": "tn",
+          "V002-vulnerable": "tp",
+          "V002-safe": "tn",
+          "V006-vulnerable": "tp",
+          "V006-safe": "tn",
+          "V009-vulnerable": "tp",
+          "V009-safe": "tn",
+          "V013-vulnerable": "tp",
+          "V013-safe": "tn",
+          "V018-vulnerable": "tp",
+          "V018-safe": "tn",
+          "V023-vulnerable": "tp",
+          "V023-safe": "tn",
+          "V040-vulnerable": "tp",
+          "V040-safe": "tn",
+          "V041-vulnerable": "tp",
+          "V041-safe": "tn",
+          "V043-vulnerable": "tp",
+          "V043-safe": "tn"
+        }
+      },
+      "Semgrep p/default": {
+        "overall": {
+          "tp": 17,
+          "fn": 28,
+          "fp": 4,
+          "tn": 41,
+          "recall": 0.37777777777777777,
+          "precision": 0.8095238095238095,
+          "f1": 0.5151515151515151,
+          "fpr": 0.08888888888888889,
+          "youden": 0.28888888888888886
+        },
+        "bySet": {
+          "cwe": {
+            "tp": 13,
+            "fn": 23,
+            "fp": 2,
+            "tn": 34,
+            "recall": 0.3611111111111111,
+            "precision": 0.8666666666666667,
+            "f1": 0.5098039215686274,
+            "fpr": 0.05555555555555555,
+            "youden": 0.3055555555555556
+          },
+          "osv": {
+            "tp": 4,
+            "fn": 5,
+            "fp": 2,
+            "tn": 7,
+            "recall": 0.4444444444444444,
+            "precision": 0.6666666666666666,
+            "f1": 0.5333333333333333,
+            "fpr": 0.2222222222222222,
+            "youden": 0.2222222222222222
+          }
+        },
+        "byClass": {
+          "insecure-auth-config": {
+            "tp": 1,
+            "fn": 2,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0.3333333333333333,
+            "precision": 1,
+            "f1": 0.5,
+            "fpr": 0,
+            "youden": 0.3333333333333333
+          },
+          "command-injection": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "recall": 1,
+            "precision": 1,
+            "f1": 1,
+            "fpr": 0,
+            "youden": 1
+          },
+          "code-injection": {
+            "tp": 4,
+            "fn": 1,
+            "fp": 1,
+            "tn": 4,
+            "recall": 0.8,
+            "precision": 0.8,
+            "f1": 0.8000000000000002,
+            "fpr": 0.2,
+            "youden": 0.6000000000000001
+          },
+          "weak-crypto": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0.25,
+            "precision": 1,
+            "f1": 0.4,
+            "fpr": 0,
+            "youden": 0.25
+          },
+          "nosql-injection": {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "path-traversal": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 2,
+            "tn": 2,
+            "recall": 0.75,
+            "precision": 0.6,
+            "f1": 0.6666666666666665,
+            "fpr": 0.5,
+            "youden": 0.25
+          },
+          "prototype-pollution": {
+            "tp": 0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "open-redirect": {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "hardcoded-secret": {
+            "tp": 1,
+            "fn": 2,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0.3333333333333333,
+            "precision": 1,
+            "f1": 0.5,
+            "fpr": 0,
+            "youden": 0.3333333333333333
+          },
+          "sql-injection": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0.25,
+            "precision": 1,
+            "f1": 0.4,
+            "fpr": 0,
+            "youden": 0.25
+          },
+          "ssrf": {
+            "tp": 0,
+            "fn": 5,
+            "fp": 0,
+            "tn": 5,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "xss": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "tn": 3,
+            "recall": 0.75,
+            "precision": 0.75,
+            "f1": 0.75,
+            "fpr": 0.25,
+            "youden": 0.5
+          }
+        },
+        "perCase": {
+          "AUTH-01-vulnerable": "tp",
+          "AUTH-01-safe": "tn",
+          "AUTH-02-vulnerable": "fn",
+          "AUTH-02-safe": "tn",
+          "AUTH-03-vulnerable": "fn",
+          "AUTH-03-safe": "tn",
+          "CMDI-01-vulnerable": "tp",
+          "CMDI-01-safe": "tn",
+          "CMDI-02-vulnerable": "tp",
+          "CMDI-02-safe": "tn",
+          "CMDI-03-vulnerable": "tp",
+          "CMDI-03-safe": "tn",
+          "CODE-01-vulnerable": "tp",
+          "CODE-01-safe": "tn",
+          "CODE-02-vulnerable": "fn",
+          "CODE-02-safe": "tn",
+          "CODE-03-vulnerable": "tp",
+          "CODE-03-safe": "tn",
+          "CRYPTO-01-vulnerable": "tp",
+          "CRYPTO-01-safe": "tn",
+          "CRYPTO-02-vulnerable": "fn",
+          "CRYPTO-02-safe": "tn",
+          "CRYPTO-03-vulnerable": "fn",
+          "CRYPTO-03-safe": "tn",
+          "NOSQL-01-vulnerable": "fn",
+          "NOSQL-01-safe": "tn",
+          "NOSQL-02-vulnerable": "fn",
+          "NOSQL-02-safe": "tn",
+          "NOSQL-03-vulnerable": "fn",
+          "NOSQL-03-safe": "tn",
+          "PATH-01-vulnerable": "tp",
+          "PATH-01-safe": "fp",
+          "PATH-02-vulnerable": "fn",
+          "PATH-02-safe": "tn",
+          "PATH-03-vulnerable": "tp",
+          "PATH-03-safe": "tn",
+          "PROTO-01-vulnerable": "fn",
+          "PROTO-01-safe": "tn",
+          "PROTO-02-vulnerable": "fn",
+          "PROTO-02-safe": "tn",
+          "PROTO-03-vulnerable": "fn",
+          "PROTO-03-safe": "tn",
+          "REDIR-01-vulnerable": "fn",
+          "REDIR-01-safe": "tn",
+          "REDIR-02-vulnerable": "fn",
+          "REDIR-02-safe": "tn",
+          "REDIR-03-vulnerable": "fn",
+          "REDIR-03-safe": "tn",
+          "SECRET-01-vulnerable": "fn",
+          "SECRET-01-safe": "tn",
+          "SECRET-02-vulnerable": "fn",
+          "SECRET-02-safe": "tn",
+          "SECRET-03-vulnerable": "tp",
+          "SECRET-03-safe": "tn",
+          "SQLI-01-vulnerable": "fn",
+          "SQLI-01-safe": "tn",
+          "SQLI-02-vulnerable": "fn",
+          "SQLI-02-safe": "tn",
+          "SQLI-03-vulnerable": "tp",
+          "SQLI-03-safe": "tn",
+          "SSRF-01-vulnerable": "fn",
+          "SSRF-01-safe": "tn",
+          "SSRF-02-vulnerable": "fn",
+          "SSRF-02-safe": "tn",
+          "SSRF-03-vulnerable": "fn",
+          "SSRF-03-safe": "tn",
+          "XSS-01-vulnerable": "tp",
+          "XSS-01-safe": "fp",
+          "XSS-02-vulnerable": "tp",
+          "XSS-02-safe": "tn",
+          "XSS-03-vulnerable": "fn",
+          "XSS-03-safe": "tn",
+          "V002-vulnerable": "fn",
+          "V002-safe": "tn",
+          "V006-vulnerable": "tp",
+          "V006-safe": "tn",
+          "V009-vulnerable": "tp",
+          "V009-safe": "fp",
+          "V013-vulnerable": "tp",
+          "V013-safe": "fp",
+          "V018-vulnerable": "fn",
+          "V018-safe": "tn",
+          "V023-vulnerable": "tp",
+          "V023-safe": "tn",
+          "V040-vulnerable": "fn",
+          "V040-safe": "tn",
+          "V041-vulnerable": "fn",
+          "V041-safe": "tn",
+          "V043-vulnerable": "fn",
+          "V043-safe": "tn"
+        }
+      },
+      "njsscan": {
+        "overall": {
+          "tp": 19,
+          "fn": 26,
+          "fp": 5,
+          "tn": 40,
+          "recall": 0.4222222222222222,
+          "precision": 0.7916666666666666,
+          "f1": 0.5507246376811594,
+          "fpr": 0.1111111111111111,
+          "youden": 0.3111111111111111
+        },
+        "bySet": {
+          "cwe": {
+            "tp": 16,
+            "fn": 20,
+            "fp": 4,
+            "tn": 32,
+            "recall": 0.4444444444444444,
+            "precision": 0.8,
+            "f1": 0.5714285714285714,
+            "fpr": 0.1111111111111111,
+            "youden": 0.3333333333333333
+          },
+          "osv": {
+            "tp": 3,
+            "fn": 6,
+            "fp": 1,
+            "tn": 8,
+            "recall": 0.3333333333333333,
+            "precision": 0.75,
+            "f1": 0.46153846153846156,
+            "fpr": 0.1111111111111111,
+            "youden": 0.2222222222222222
+          }
+        },
+        "byClass": {
+          "insecure-auth-config": {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "command-injection": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "f1": 0.8,
+            "fpr": 0,
+            "youden": 0.6666666666666666
+          },
+          "code-injection": {
+            "tp": 4,
+            "fn": 1,
+            "fp": 0,
+            "tn": 5,
+            "recall": 0.8,
+            "precision": 1,
+            "f1": 0.888888888888889,
+            "fpr": 0,
+            "youden": 0.8
+          },
+          "weak-crypto": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0.5,
+            "precision": 1,
+            "f1": 0.6666666666666666,
+            "fpr": 0,
+            "youden": 0.5
+          },
+          "nosql-injection": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 1,
+            "tn": 2,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "fpr": 0.3333333333333333,
+            "youden": 0.3333333333333333
+          },
+          "path-traversal": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 1,
+            "tn": 3,
+            "recall": 0.25,
+            "precision": 0.5,
+            "f1": 0.3333333333333333,
+            "fpr": 0.25,
+            "youden": 0
+          },
+          "prototype-pollution": {
+            "tp": 0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "open-redirect": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 1,
+            "tn": 2,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "fpr": 0.3333333333333333,
+            "youden": 0.3333333333333333
+          },
+          "hardcoded-secret": {
+            "tp": 1,
+            "fn": 2,
+            "fp": 0,
+            "tn": 3,
+            "recall": 0.3333333333333333,
+            "precision": 1,
+            "f1": 0.5,
+            "fpr": 0,
+            "youden": 0.3333333333333333
+          },
+          "sql-injection": {
+            "tp": 0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 4,
+            "recall": 0,
+            "precision": null,
+            "f1": null,
+            "fpr": 0,
+            "youden": 0
+          },
+          "ssrf": {
+            "tp": 2,
+            "fn": 3,
+            "fp": 0,
+            "tn": 5,
+            "recall": 0.4,
+            "precision": 1,
+            "f1": 0.5714285714285715,
+            "fpr": 0,
+            "youden": 0.4
+          },
+          "xss": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 2,
+            "tn": 2,
+            "recall": 0.75,
+            "precision": 0.6,
+            "f1": 0.6666666666666665,
+            "fpr": 0.5,
+            "youden": 0.25
+          }
+        },
+        "perCase": {
+          "AUTH-01-vulnerable": "fn",
+          "AUTH-01-safe": "tn",
+          "AUTH-02-vulnerable": "fn",
+          "AUTH-02-safe": "tn",
+          "AUTH-03-vulnerable": "fn",
+          "AUTH-03-safe": "tn",
+          "CMDI-01-vulnerable": "tp",
+          "CMDI-01-safe": "tn",
+          "CMDI-02-vulnerable": "tp",
+          "CMDI-02-safe": "tn",
+          "CMDI-03-vulnerable": "fn",
+          "CMDI-03-safe": "tn",
+          "CODE-01-vulnerable": "tp",
+          "CODE-01-safe": "tn",
+          "CODE-02-vulnerable": "tp",
+          "CODE-02-safe": "tn",
+          "CODE-03-vulnerable": "tp",
+          "CODE-03-safe": "tn",
+          "CRYPTO-01-vulnerable": "tp",
+          "CRYPTO-01-safe": "tn",
+          "CRYPTO-02-vulnerable": "tp",
+          "CRYPTO-02-safe": "tn",
+          "CRYPTO-03-vulnerable": "fn",
+          "CRYPTO-03-safe": "tn",
+          "NOSQL-01-vulnerable": "tp",
+          "NOSQL-01-safe": "fp",
+          "NOSQL-02-vulnerable": "tp",
+          "NOSQL-02-safe": "tn",
+          "NOSQL-03-vulnerable": "fn",
+          "NOSQL-03-safe": "tn",
+          "PATH-01-vulnerable": "tp",
+          "PATH-01-safe": "fp",
+          "PATH-02-vulnerable": "fn",
+          "PATH-02-safe": "tn",
+          "PATH-03-vulnerable": "fn",
+          "PATH-03-safe": "tn",
+          "PROTO-01-vulnerable": "fn",
+          "PROTO-01-safe": "tn",
+          "PROTO-02-vulnerable": "fn",
+          "PROTO-02-safe": "tn",
+          "PROTO-03-vulnerable": "fn",
+          "PROTO-03-safe": "tn",
+          "REDIR-01-vulnerable": "tp",
+          "REDIR-01-safe": "fp",
+          "REDIR-02-vulnerable": "fn",
+          "REDIR-02-safe": "tn",
+          "REDIR-03-vulnerable": "tp",
+          "REDIR-03-safe": "tn",
+          "SECRET-01-vulnerable": "tp",
+          "SECRET-01-safe": "tn",
+          "SECRET-02-vulnerable": "fn",
+          "SECRET-02-safe": "tn",
+          "SECRET-03-vulnerable": "fn",
+          "SECRET-03-safe": "tn",
+          "SQLI-01-vulnerable": "fn",
+          "SQLI-01-safe": "tn",
+          "SQLI-02-vulnerable": "fn",
+          "SQLI-02-safe": "tn",
+          "SQLI-03-vulnerable": "fn",
+          "SQLI-03-safe": "tn",
+          "SSRF-01-vulnerable": "fn",
+          "SSRF-01-safe": "tn",
+          "SSRF-02-vulnerable": "fn",
+          "SSRF-02-safe": "tn",
+          "SSRF-03-vulnerable": "tp",
+          "SSRF-03-safe": "tn",
+          "XSS-01-vulnerable": "tp",
+          "XSS-01-safe": "fp",
+          "XSS-02-vulnerable": "tp",
+          "XSS-02-safe": "tn",
+          "XSS-03-vulnerable": "fn",
+          "XSS-03-safe": "tn",
+          "V002-vulnerable": "fn",
+          "V002-safe": "tn",
+          "V006-vulnerable": "tp",
+          "V006-safe": "tn",
+          "V009-vulnerable": "fn",
+          "V009-safe": "tn",
+          "V013-vulnerable": "fn",
+          "V013-safe": "tn",
+          "V018-vulnerable": "fn",
+          "V018-safe": "tn",
+          "V023-vulnerable": "tp",
+          "V023-safe": "fp",
+          "V040-vulnerable": "fn",
+          "V040-safe": "tn",
+          "V041-vulnerable": "tp",
+          "V041-safe": "tn",
+          "V043-vulnerable": "fn",
+          "V043-safe": "tn"
+        }
+      }
+    },
+    "apps": {
+      "juice-shop": {
+        "AegisCode": {
+          "found": 18,
+          "inScope": 20,
+          "recall": 0.9,
+          "findingsInScope": 48,
+          "findingsInClasses": 106,
+          "vulnerabilities": {
+            "JS-01": true,
+            "JS-02": true,
+            "JS-03": true,
+            "JS-04": true,
+            "JS-05": true,
+            "JS-06": false,
+            "JS-07": true,
+            "JS-08": true,
+            "JS-09": true,
+            "JS-10": true,
+            "JS-11": true,
+            "JS-12": true,
+            "JS-13": false,
+            "JS-14": true,
+            "JS-15": true,
+            "JS-16": true,
+            "JS-17": true,
+            "JS-18": true,
+            "JS-19": true,
+            "JS-20": true,
+            "JS-21": null
+          }
+        },
+        "Semgrep p/default": {
+          "found": 5,
+          "inScope": 20,
+          "recall": 0.25,
+          "findingsInScope": 51,
+          "findingsInClasses": 45,
+          "vulnerabilities": {
+            "JS-01": true,
+            "JS-02": true,
+            "JS-03": false,
+            "JS-04": false,
+            "JS-05": false,
+            "JS-06": false,
+            "JS-07": true,
+            "JS-08": false,
+            "JS-09": false,
+            "JS-10": false,
+            "JS-11": false,
+            "JS-12": false,
+            "JS-13": false,
+            "JS-14": true,
+            "JS-15": false,
+            "JS-16": true,
+            "JS-17": false,
+            "JS-18": false,
+            "JS-19": false,
+            "JS-20": false,
+            "JS-21": null
+          }
+        },
+        "njsscan": {
+          "found": 0,
+          "inScope": 20,
+          "recall": 0,
+          "findingsInScope": 0,
+          "findingsInClasses": 0,
+          "vulnerabilities": {
+            "JS-01": false,
+            "JS-02": false,
+            "JS-03": false,
+            "JS-04": false,
+            "JS-05": false,
+            "JS-06": false,
+            "JS-07": false,
+            "JS-08": false,
+            "JS-09": false,
+            "JS-10": false,
+            "JS-11": false,
+            "JS-12": false,
+            "JS-13": false,
+            "JS-14": false,
+            "JS-15": false,
+            "JS-16": false,
+            "JS-17": false,
+            "JS-18": false,
+            "JS-19": false,
+            "JS-20": false,
+            "JS-21": null
+          }
+        }
+      },
+      "nodegoat": {
+        "AegisCode": {
+          "found": 6,
+          "inScope": 6,
+          "recall": 1,
+          "findingsInScope": 11,
+          "findingsInClasses": 15,
+          "vulnerabilities": {
+            "NG-01": true,
+            "NG-02": true,
+            "NG-03": true,
+            "NG-04": true,
+            "NG-05": true,
+            "NG-06": true
+          }
+        },
+        "Semgrep p/default": {
+          "found": 3,
+          "inScope": 6,
+          "recall": 0.5,
+          "findingsInScope": 31,
+          "findingsInClasses": 13,
+          "vulnerabilities": {
+            "NG-01": true,
+            "NG-02": false,
+            "NG-03": false,
+            "NG-04": true,
+            "NG-05": true,
+            "NG-06": false
+          }
+        },
+        "njsscan": {
+          "found": 4,
+          "inScope": 6,
+          "recall": 0.6666666666666666,
+          "findingsInScope": 27,
+          "findingsInClasses": 24,
+          "vulnerabilities": {
+            "NG-01": true,
+            "NG-02": false,
+            "NG-03": false,
+            "NG-04": true,
+            "NG-05": true,
+            "NG-06": true
+          }
+        }
+      },
+      "dvna": {
+        "AegisCode": {
+          "found": 8,
+          "inScope": 8,
+          "recall": 1,
+          "findingsInScope": 14,
+          "findingsInClasses": 14,
+          "vulnerabilities": {
+            "DV-01": true,
+            "DV-02": true,
+            "DV-03": true,
+            "DV-04": true,
+            "DV-05": true,
+            "DV-06": true,
+            "DV-07": true,
+            "DV-08": true,
+            "DV-09": null
+          }
+        },
+        "Semgrep p/default": {
+          "found": 6,
+          "inScope": 8,
+          "recall": 0.75,
+          "findingsInScope": 23,
+          "findingsInClasses": 13,
+          "vulnerabilities": {
+            "DV-01": true,
+            "DV-02": false,
+            "DV-03": false,
+            "DV-04": true,
+            "DV-05": true,
+            "DV-06": true,
+            "DV-07": true,
+            "DV-08": true,
+            "DV-09": null
+          }
+        },
+        "njsscan": {
+          "found": 4,
+          "inScope": 8,
+          "recall": 0.5,
+          "findingsInScope": 18,
+          "findingsInClasses": 12,
+          "vulnerabilities": {
+            "DV-01": false,
+            "DV-02": false,
+            "DV-03": false,
+            "DV-04": false,
+            "DV-05": true,
+            "DV-06": true,
+            "DV-07": true,
+            "DV-08": true,
+            "DV-09": null
+          }
+        }
+      }
+    },
+    "timings": {
+      "AegisCode": {
+        "benchmark": 8517,
+        "juice-shop": 34857,
+        "nodegoat": 7253,
+        "dvna": 7007
+      },
+      "Semgrep p/default": {
+        "benchmark": 14412,
+        "juice-shop": 25150,
+        "nodegoat": 14573,
+        "dvna": 14472
+      },
+      "njsscan": {
+        "benchmark": 13263,
+        "juice-shop": 28208,
+        "nodegoat": 8908,
+        "dvna": 6707
+      }
+    }
+  }
+}

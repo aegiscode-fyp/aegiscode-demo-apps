@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-ssrf-01-http-get-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case SSRF-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

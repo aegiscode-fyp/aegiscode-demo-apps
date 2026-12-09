@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-crypto-03-static-iv-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case CRYPTO-03 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

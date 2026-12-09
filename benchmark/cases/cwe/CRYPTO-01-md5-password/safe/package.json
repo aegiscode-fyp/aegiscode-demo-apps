@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-crypto-01-md5-password-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case CRYPTO-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

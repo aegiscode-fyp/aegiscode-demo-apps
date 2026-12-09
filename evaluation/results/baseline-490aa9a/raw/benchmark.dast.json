@@ -1,0 +1,272 @@
+{
+  "engine": "DAST",
+  "target": "http://127.0.0.1:4000",
+  "aegiscode": {
+    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "dirty": false,
+    "sastRules": 56
+  },
+  "startedAt": "2026-12-08T15:04:32.255Z",
+  "durationMs": 23671,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "55d2496ea105b28b",
+      "engine": "DAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "Parameter \"entry\" of GET http://127.0.0.1:4000/cwe/XSS-02/vulnerable is vulnerable (Cross Site Scripting (Persistent)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: </li><script>alert(1);</script><li>",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/XSS-02/vulnerable",
+        "param": "entry"
+      },
+      "ruleId": "zap-40014",
+      "cwe": "CWE-79",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "976cb8aa2d5c9036",
+      "engine": "DAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "Parameter \"q\" of GET http://127.0.0.1:4000/cwe/XSS-01/vulnerable is vulnerable (Cross Site Scripting (Reflected)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: </h1><scrIpt>alert(1);</scRipt><h1>",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/XSS-01/vulnerable",
+        "param": "q"
+      },
+      "ruleId": "zap-40012",
+      "cwe": "CWE-79",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "766a2b1fc6cd08f5",
+      "engine": "DAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "Parameter \"entry\" of GET http://127.0.0.1:4000/cwe/XSS-02/vulnerable is vulnerable (Cross Site Scripting (Reflected)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: </li><scrIpt>alert(1);</scRipt><li>",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/XSS-02/vulnerable",
+        "param": "entry"
+      },
+      "ruleId": "zap-40012",
+      "cwe": "CWE-79",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "bdfccee3403ab84f",
+      "engine": "DAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "Parameter \"greeting\" of GET http://127.0.0.1:4000/osv/V009/vulnerable is vulnerable (Cross Site Scripting (Reflected)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: <scrIpt>alert(1);</scRipt>",
+      "location": {
+        "url": "http://127.0.0.1:4000/osv/V009/vulnerable",
+        "param": "greeting"
+      },
+      "ruleId": "zap-40012",
+      "cwe": "CWE-79",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "7056dd8e5ddec1dd",
+      "engine": "DAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "Parameter \"md\" of GET http://127.0.0.1:4000/osv/V023/vulnerable is vulnerable (Cross Site Scripting (Reflected)). HTML-escape request input before writing it into a page, or use a template engine that escapes by default. ZAP's attack: </p><scrIpt>alert(1);</scRipt><p>",
+      "location": {
+        "url": "http://127.0.0.1:4000/osv/V023/vulnerable",
+        "param": "md"
+      },
+      "ruleId": "zap-40012",
+      "cwe": "CWE-79",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "8e0ab78537a3a584",
+      "engine": "DAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "Parameter \"next\" of GET http://127.0.0.1:4000/cwe/REDIR-01/vulnerable is vulnerable (Path Traversal). Do not build file paths from request input; map the input to an allowlist of files, or check that the resolved path stays inside the intended folder. ZAP's attack: vulnerable",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-01/vulnerable",
+        "param": "next"
+      },
+      "ruleId": "zap-6",
+      "cwe": "CWE-22",
+      "confidence": "low"
+    },
+    {
+      "findingId": "606845f3c53a360e",
+      "engine": "DAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "Parameter \"returnTo\" of GET http://127.0.0.1:4000/cwe/REDIR-02/vulnerable is vulnerable (Path Traversal). Do not build file paths from request input; map the input to an allowlist of files, or check that the resolved path stays inside the intended folder. ZAP's attack: vulnerable",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-02/vulnerable",
+        "param": "returnTo"
+      },
+      "ruleId": "zap-6",
+      "cwe": "CWE-22",
+      "confidence": "low"
+    },
+    {
+      "findingId": "a5f0957ad84ecb06",
+      "engine": "DAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "Parameter \"url\" of GET http://127.0.0.1:4000/cwe/REDIR-03/vulnerable is vulnerable (Path Traversal). Do not build file paths from request input; map the input to an allowlist of files, or check that the resolved path stays inside the intended folder. ZAP's attack: vulnerable",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/REDIR-03/vulnerable",
+        "param": "url"
+      },
+      "ruleId": "zap-6",
+      "cwe": "CWE-22",
+      "confidence": "low"
+    },
+    {
+      "findingId": "53922920defb366d",
+      "engine": "DAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "Parameter \"page\" of GET http://127.0.0.1:4000/cwe/PATH-01/vulnerable is vulnerable (Path Traversal). Do not build file paths from request input; map the input to an allowlist of files, or check that the resolved path stays inside the intended folder. ZAP's attack: ../../../../../../../../../../../../../../../../etc/passwd",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/PATH-01/vulnerable",
+        "param": "page"
+      },
+      "ruleId": "zap-6",
+      "cwe": "CWE-22",
+      "confidence": "low"
+    },
+    {
+      "findingId": "6f35887526dfa03e",
+      "engine": "DAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "Parameter \"name\" of GET http://127.0.0.1:4000/cwe/SQLI-01/vulnerable is vulnerable (SQL Injection). Use parameterized queries (placeholders) instead of building SQL from request input. ZAP's attack: '",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/SQLI-01/vulnerable",
+        "param": "name"
+      },
+      "ruleId": "zap-40018",
+      "cwe": "CWE-89",
+      "confidence": "low"
+    },
+    {
+      "findingId": "c74735d6c1d48d02",
+      "engine": "DAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "Parameter \"sort\" of GET http://127.0.0.1:4000/cwe/SQLI-02/vulnerable is vulnerable (SQL Injection - SQLite). Use parameterized queries (placeholders) instead of building SQL from request input. ZAP's attack: '",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/SQLI-02/vulnerable",
+        "param": "sort"
+      },
+      "ruleId": "zap-40018",
+      "cwe": "CWE-89",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "482e7d29042fd801",
+      "engine": "DAST",
+      "vulnerabilityType": "csp-failure-to-define-directive-with-no-fallback",
+      "severity": "medium",
+      "message": "CSP: Failure to Define Directive with No Fallback at http://127.0.0.1:4000/cwe (and 4 more URL(s)). Ensure that your web server, application server, load balancer, etc.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe"
+      },
+      "ruleId": "zap-10055",
+      "cwe": "CWE-693",
+      "confidence": "high"
+    },
+    {
+      "findingId": "5fa39b9b0b8af6c4",
+      "engine": "DAST",
+      "vulnerabilityType": "content-security-policy-csp-header-not-set",
+      "severity": "medium",
+      "message": "Content Security Policy (CSP) Header Not Set at http://127.0.0.1:4000/cwe/XSS-02/safe (and 4 more URL(s)). Ensure that your web server, application server, load balancer, etc.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/XSS-02/safe"
+      },
+      "ruleId": "zap-10038",
+      "cwe": "CWE-693",
+      "confidence": "high"
+    },
+    {
+      "findingId": "17cb43e22a04b374",
+      "engine": "DAST",
+      "vulnerabilityType": "missing-anti-clickjacking-header",
+      "severity": "medium",
+      "message": "Missing Anti-clickjacking Header at http://127.0.0.1:4000/cwe/XSS-01/safe (and 4 more URL(s)). Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/XSS-01/safe"
+      },
+      "ruleId": "zap-10020",
+      "cwe": "CWE-1021",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "7f2b07660ddd50b2",
+      "engine": "DAST",
+      "vulnerabilityType": "application-error-disclosure",
+      "severity": "low",
+      "message": "Application Error Disclosure at http://127.0.0.1:4000/cwe/SSRF-01/vulnerable (and 1 more URL(s)). Review the source code of this page.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/SSRF-01/vulnerable"
+      },
+      "ruleId": "zap-90022",
+      "cwe": "CWE-550",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "68092727c55d9c9d",
+      "engine": "DAST",
+      "vulnerabilityType": "cookie-no-httponly-flag",
+      "severity": "low",
+      "message": "Cookie No HttpOnly Flag at http://127.0.0.1:4000/cwe/AUTH-02/vulnerable. Ensure that the HttpOnly flag is set for all cookies.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/AUTH-02/vulnerable"
+      },
+      "ruleId": "zap-10010",
+      "cwe": "CWE-1004",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "52dac7722b824b43",
+      "engine": "DAST",
+      "vulnerabilityType": "cookie-without-samesite-attribute",
+      "severity": "low",
+      "message": "Cookie without SameSite Attribute at http://127.0.0.1:4000/cwe/AUTH-02/vulnerable. Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/AUTH-02/vulnerable"
+      },
+      "ruleId": "zap-10054",
+      "cwe": "CWE-1275",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "b7ef74a6ff3df13f",
+      "engine": "DAST",
+      "vulnerabilityType": "server-leaks-information-via-x-powered-by-http-response-header-field-s",
+      "severity": "low",
+      "message": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s) at http://127.0.0.1:4000/cwe/AUTH-01/vulnerable (and 3 more URL(s)). Ensure that your web server, application server, load balancer, etc.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/AUTH-01/vulnerable"
+      },
+      "ruleId": "zap-10037",
+      "cwe": "CWE-497",
+      "confidence": "medium"
+    },
+    {
+      "findingId": "4afbaf5090e08f3f",
+      "engine": "DAST",
+      "vulnerabilityType": "x-content-type-options-header-missing",
+      "severity": "low",
+      "message": "X-Content-Type-Options Header Missing at http://127.0.0.1:4000/cwe/AUTH-02/safe (and 3 more URL(s)). Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.",
+      "location": {
+        "url": "http://127.0.0.1:4000/cwe/AUTH-02/safe"
+      },
+      "ruleId": "zap-10021",
+      "cwe": "CWE-693",
+      "confidence": "medium"
+    }
+  ]
+}

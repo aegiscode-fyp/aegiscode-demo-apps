@@ -1,0 +1,23 @@
+{
+  "id": "XSS-01",
+  "set": "cwe",
+  "title": "Search term echoed into HTML (reflected XSS)",
+  "class": "xss",
+  "cwe": "CWE-79",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/79.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?q=mug",
+      "safe": "?q=mug"
+    }
+  }
+}

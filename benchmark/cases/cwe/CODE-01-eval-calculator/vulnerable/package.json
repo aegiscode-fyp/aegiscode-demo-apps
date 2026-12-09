@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-code-01-eval-calculator-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case CODE-01 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

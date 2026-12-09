@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "app": "vulnerable-node-seeds",
+  "repo": "https://github.com/cr0hn/vulnerable-node",
+  "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+  "officialList": "sast/ground-truth.yaml and sast/README.md, written by the vulnerable-node authors for scoring SAST tools",
+  "matching": "As the authors' method: a seed is found when a finding of its class is reported in that file. A clean seed with any finding in the 12 classes is a false positive. Only sast/seeds/ is scanned for this set.",
+  "seeds": [
+    {
+      "file": "sast/seeds/sqli-concat.js",
+      "cwe": "CWE-89",
+      "title": "SQL injection via string concatenation",
+      "sink": "queryUser",
+      "class": "sql-injection",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/nosql-operator.js",
+      "cwe": "CWE-943",
+      "title": "NoSQL operator injection from user JSON",
+      "sink": "findUser",
+      "class": "nosql-injection",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/xss-raw-echo.js",
+      "cwe": "CWE-79",
+      "title": "Reflected XSS in HTML response",
+      "sink": "renderPage",
+      "class": "xss",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/path-traversal.js",
+      "cwe": "CWE-22",
+      "title": "Path traversal via unsanitized join",
+      "sink": "readFileFor",
+      "class": "path-traversal",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/ssrf-fetch.js",
+      "cwe": "CWE-918",
+      "title": "SSRF via user-controlled URL",
+      "sink": "proxyFetch",
+      "class": "ssrf",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/eval-code.js",
+      "cwe": "CWE-95",
+      "title": "Code injection through eval",
+      "sink": "computeExpression",
+      "class": "code-injection",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/crypto-weak.js",
+      "cwe": "CWE-327",
+      "title": "Weak hash algorithm for passwords",
+      "sink": "hashPassword",
+      "class": "weak-crypto",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/hardcoded-secret.js",
+      "cwe": "CWE-798",
+      "title": "Hardcoded API secret",
+      "sink": "getConfig",
+      "class": "hardcoded-secret",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/redos-nested.js",
+      "cwe": "CWE-1333",
+      "title": "Catastrophic backtracking regex",
+      "sink": "validateInput",
+      "class": null,
+      "inScope": false
+    },
+    {
+      "file": "sast/seeds/prototype-pollution.js",
+      "cwe": "CWE-1321",
+      "title": "Prototype pollution via unguarded merge",
+      "sink": "deepMerge",
+      "class": "prototype-pollution",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/open-redirect.js",
+      "cwe": "CWE-601",
+      "title": "Open redirect from query parameter",
+      "sink": "handleRedirect",
+      "class": "open-redirect",
+      "inScope": true
+    },
+    {
+      "file": "sast/seeds/deserialization.js",
+      "cwe": "CWE-502",
+      "title": "Unsafe deserialization to JS object",
+      "sink": "loadState",
+      "class": "code-injection",
+      "inScope": true
+    }
+  ],
+  "cleanSeeds": [
+    "sast/seeds/clean-parameterized.js",
+    "sast/seeds/clean-escaped.js"
+  ]
+}

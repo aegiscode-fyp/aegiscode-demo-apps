@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-proto-03-lodash-merge-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case PROTO-03 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "lodash": "4.17.4"
+  }
+}

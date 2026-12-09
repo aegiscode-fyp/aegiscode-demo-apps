@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-xss-03-dom-hash-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case XSS-03 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

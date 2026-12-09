@@ -1,0 +1,35 @@
+{
+  "app": "dvna",
+  "commit": "9ba473add536f66ac9007966acb2a775dd31277a",
+  "method": "Each finding that matches no item of the official list was checked by reading the code at the pinned commit. \"real\" means a genuine weakness in AegisCode's class that the official list does not name; \"false-positive\" means the flagged code is not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.insecure-auth-config.insecure-cookie-flags|server.js|23": {
+      "verdict": "real",
+      "reason": "Session cookie has no Secure flag (express-session sets only HttpOnly by default), so it is sent over plain HTTP."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/appHandler.js|107": {
+      "verdict": "false-positive",
+      "reason": "req.body comes from urlencoded({ extended: false }), so every value is a string; no operator can reach Sequelize."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/appHandler.js|145": {
+      "verdict": "false-positive",
+      "reason": "req.body comes from urlencoded({ extended: false }), so every value is a string; no operator can reach Sequelize."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/appHandler.js|85": {
+      "verdict": "real",
+      "reason": "Sequelize v4 accepts string operators by default, and Express parses ?id[$ne]=0 into an object, so req.query.id can change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/authHandler.js|21": {
+      "verdict": "false-positive",
+      "reason": "req.body comes from urlencoded({ extended: false }), so every value is a string; no operator can reach Sequelize."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/authHandler.js|43": {
+      "verdict": "real",
+      "reason": "Sequelize v4 accepts string operators by default, and Express parses ?login[$ne]=x into an object, so req.query.login can change the query."
+    },
+    "aegiscode.javascript.nosql-injection.tainted-query-filter|core/authHandler.js|72": {
+      "verdict": "false-positive",
+      "reason": "req.body comes from urlencoded({ extended: false }), so every value is a string; no operator can reach Sequelize."
+    }
+  }
+}

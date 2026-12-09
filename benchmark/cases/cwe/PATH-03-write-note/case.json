@@ -1,0 +1,18 @@
+{
+  "id": "PATH-03",
+  "set": "cwe",
+  "title": "Note title used as the file name for fs.writeFile()",
+  "class": "path-traversal",
+  "cwe": "CWE-22",
+  "owasp2021": "A01:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/22.html",
+      "https://owasp.org/www-community/attacks/Path_Traversal"
+    ]
+  },
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
+}

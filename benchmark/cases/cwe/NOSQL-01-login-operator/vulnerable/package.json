@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-nosql-01-login-operator-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case NOSQL-01 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

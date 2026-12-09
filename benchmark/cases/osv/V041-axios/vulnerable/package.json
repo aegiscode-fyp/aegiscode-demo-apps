@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v041-axios-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V041 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "axios": "0.21.0"
+  }
+}

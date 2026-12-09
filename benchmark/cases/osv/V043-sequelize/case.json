@@ -1,0 +1,38 @@
+{
+  "id": "V043",
+  "set": "osv",
+  "title": "JSON filter from the query string becomes a where clause",
+  "class": "sql-injection",
+  "cwe": "CWE-89",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "sequelize@6.19.0",
+    "advisories": [
+      "GHSA-6457-6jrx-69cr",
+      "GHSA-8c25-f3mj-v6h8",
+      "GHSA-f598-mfpv-gmfx",
+      "GHSA-v8fg-2rw7-q452",
+      "GHSA-vqfx-gj96-3w95",
+      "GHSA-wrh9-cjv3-2hpw"
+    ],
+    "advisoryCwes": [
+      "CWE-200",
+      "CWE-790",
+      "CWE-843",
+      "CWE-89"
+    ],
+    "severity": "CRITICAL",
+    "maxCvss": 10,
+    "url": "https://www.npmjs.com/package/sequelize/v/6.19.0"
+  },
+  "safeTwin": "sequelize@6.37.8 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?filter=%7B%22color%22%3A%22red%22%7D",
+      "safe": "?color=red"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-secret-02-db-url-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case SECRET-02 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

@@ -1,0 +1,2062 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/apps/juice-shop",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "startedAt": "2026-12-08T21:56:58.928Z",
+  "durationMs": 34857,
+  "warnings": [
+    "data/static/codefixes/registerAdminChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/registerAdminChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/registerAdminChallenge_3_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/registerAdminChallenge_1.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/weakPasswordChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/weakPasswordChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/weakPasswordChallenge_1_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/weakPasswordChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginAdminChallenge_1.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginBenderChallenge_1.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginJimChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginAdminChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginAdminChallenge_4_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginJimChallenge_1_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginAdminChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginBenderChallenge_2_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginBenderChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginJimChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginBenderChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/loginJimChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "Semgrep warn (Timeout) in frontend/src/assets/private/three.js; results may be incomplete.",
+    "Semgrep warn (Timeout) in frontend/src/assets/private/three.js; results may be incomplete.",
+    "Semgrep warn (Timeout) in frontend/src/assets/private/three.js; results may be incomplete.",
+    "data/static/codefixes/chatbotPromptInjectionChallenge_1.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/chatbotPromptInjectionChallenge_2_correct.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/chatbotPromptInjectionChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/chatbotPromptInjectionChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/restfulXssChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/restfulXssChallenge_3.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/restfulXssChallenge_4.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/tokenSaleChallenge_1.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/tokenSaleChallenge_2.ts could not be fully parsed, so parts of it were not checked.",
+    "data/static/codefixes/tokenSaleChallenge_3_correct.ts could not be fully parsed, so parts of it were not checked."
+  ],
+  "findings": [
+    {
+      "findingId": "3cc0eacd305b8130",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/accessLogDisclosureChallenge_1_correct.ts",
+        "line": 24,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "e26fd00ca1e07542",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/accessLogDisclosureChallenge_2.ts",
+        "line": 28,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "8ecef2e08955a1db",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/accessLogDisclosureChallenge_3.ts",
+        "line": 27,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "e57063f3bda84e8e",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/accessLogDisclosureChallenge_4.ts",
+        "line": 27,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "8a26653a8bfa32df",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "data/static/codefixes/dbSchemaChallenge_1.ts",
+        "line": 5,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "6f35c65c01b21f69",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+        "line": 11,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "06f9496c22a68786",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/directoryListingChallenge_1_correct.ts",
+        "line": 23,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "5557f6a8efec44bb",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/directoryListingChallenge_2.ts",
+        "line": 27,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "aad8427e07a183ce",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/directoryListingChallenge_3.ts",
+        "line": 26,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "86827803f3e6bf40",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "data/static/codefixes/directoryListingChallenge_4.ts",
+        "line": 28,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "8292eecd0cc2ed4f",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "data/static/codefixes/forgedReviewChallenge_1.ts",
+        "line": 5,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c7b9cca50849d8ac",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "data/static/codefixes/forgedReviewChallenge_2_correct.ts",
+        "line": 5,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a7754c95a8617c66",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "data/static/codefixes/forgedReviewChallenge_3.ts",
+        "line": 5,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "4f2327c2e7c577e3",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_1.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "f607fb100704ed04",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_3.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8de33157da87329d",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/localXssChallenge_4.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9f929dc2f61d7663",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "data/static/codefixes/noSqlReviewsChallenge_1.ts",
+        "line": 11,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "70393394622ea28a",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "data/static/codefixes/noSqlReviewsChallenge_2.ts",
+        "line": 5,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0712c1db8a01d762",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/restfulXssChallenge_3.ts",
+        "line": 48,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "27200c252a0bd3de",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/restfulXssChallenge_4.ts",
+        "line": 48,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c752c76aad972daf",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+        "line": 6,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a1767dd0aeb709f3",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+        "line": 10,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "bb3b4c47ac345973",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "data/static/codefixes/xssBonusChallenge_2.ts",
+        "line": 6,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "83c1cb447343fa36",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/Services/keys.service.spec.ts",
+        "line": 68,
+        "column": 53
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "6f0e5e73cdece7bf",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/Services/passkey.service.spec.ts",
+        "line": 62,
+        "column": 83
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2365235fe2801cbc",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/about/about.component.ts",
+        "line": 120,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0c0bc84ad9cafc52",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/administration/administration.component.ts",
+        "line": 74,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "350d24237ee259b1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/administration/administration.component.ts",
+        "line": 92,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "758e5191604ce59c",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/change-password/change-password.component.spec.ts",
+        "line": 98,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "7921805782129ad0",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/change-password/change-password.component.spec.ts",
+        "line": 103,
+        "column": 38
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "b5805770e62563ee",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/change-password/change-password.component.spec.ts",
+        "line": 146,
+        "column": 87
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "d8a5ece2a799f41d",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/change-password/change-password.component.spec.ts",
+        "line": 223,
+        "column": 58
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "afb783b6459b7f13",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/data-export/data-export.component.ts",
+        "line": 58,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "7e80ca7dfc0c366c",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 126,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "6d7bdaabb754714b",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 140,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "3753d4ab2666fe3b",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 146,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "871366962c770346",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 162,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "6ae84bf691db69c5",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 171,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "346ad85b0aeb236e",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 183,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "709272bda82f43e6",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 199,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "4943ce424c6a2051",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 212,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "39dffae8a0b0268c",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+        "line": 233,
+        "column": 84
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2af91817fdec49a3",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/last-login-ip/last-login-ip.component.ts",
+        "line": 40,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c319b32ed2cef461",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 341,
+        "column": 103
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "d2cd1ba43d703d3b",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 445,
+        "column": 103
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "7440edcc210bab4c",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 459,
+        "column": 103
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "828164febbe8a28d",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 470,
+        "column": 103
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "a5a0d7f469cc5575",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 478,
+        "column": 87
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "feac4796aaa27610",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 487,
+        "column": 87
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "69a6a4ee0125a372",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.spec.ts",
+        "line": 496,
+        "column": 87
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "e0841fedb0ebfdb1",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/login/login.component.ts",
+        "line": 73,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "24516db95858b2b6",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts",
+        "line": 16,
+        "column": 23
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "decb772e3231c52e",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/nft-unlock/nft-unlock.component.spec.ts",
+        "line": 74,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2a3aa097d48af0a9",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/nft-unlock/nft-unlock.component.spec.ts",
+        "line": 83,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "df5de0fe4da74787",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/nft-unlock/nft-unlock.component.spec.ts",
+        "line": 90,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "523286a807445dfc",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/oauth/oauth.component.spec.ts",
+        "line": 91,
+        "column": 92
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "fcae0f1fa3971f16",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/oauth/oauth.component.spec.ts",
+        "line": 98,
+        "column": 93
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "5214fb1d7824d0fc",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/register/register.component.spec.ts",
+        "line": 162,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "97428dd8e1622ed6",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/register/register.component.spec.ts",
+        "line": 163,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "c4c956939518141a",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/register/register.component.spec.ts",
+        "line": 167,
+        "column": 52
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "2bec9a5e03dd7719",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/register/register.component.spec.ts",
+        "line": 204,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "3d36033cb929bb34",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/register/register.component.spec.ts",
+        "line": 205,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "1efff2a8a6f98ee7",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/score-board/score-board.component.ts",
+        "line": 103,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e48cb242c0b1acd1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/search-result/search-result.component.ts",
+        "line": 113,
+        "column": 34
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0b473ddb905e8ddf",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/search-result/search-result.component.ts",
+        "line": 146,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ef3792e807656d9b",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Angular's DomSanitizer.bypassSecurityTrust...() is called with a non-constant value, which turns off Angular's built-in XSS protection for it. If the value holds user data (a search term, a stored comment, an e-mail address), its HTML or script runs in the page. Bind the value as text ({{ value }}), or sanitise it with DomSanitizer.sanitize(SecurityContext.HTML, value) instead of bypassing.",
+      "location": {
+        "file": "frontend/src/app/track-result/track-result.component.ts",
+        "line": 49,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.xss.angular-bypass-security-trust",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "5dc34550ef8b356a",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "frontend/src/app/two-factor-auth/two-factor-auth.component.spec.ts",
+        "line": 243,
+        "column": 97
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "35dffd2cc738dafb",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "frontend/src/hacking-instructor/index.ts",
+        "line": 126,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "5186352b8d19a516",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "critical",
+      "message": "A private key is stored in this file. Anyone with the file can impersonate the server or user the key belongs to. Remove it, generate a new key pair, and load keys from a secure location outside the repository.",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 21,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.private-key-block",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "a639f9e2bcbb178d",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 41,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "5d97b2e4627d05e1",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "Math.random() is used to make a security value (token, password, OTP, salt, session id...). Its output can be predicted. Use crypto.randomBytes(), crypto.randomInt() or crypto.randomUUID() instead.",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 53,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.insecure-random",
+      "cwe": "CWE-338",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "b7b9633b6cbc32f1",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "critical",
+      "message": "JSON Web Tokens are signed or verified with a key written in the source code. Anyone who sees the code can forge valid tokens and log in as any user. Load the key from the environment (process.env.JWT_SECRET) and use a long random value.",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 54,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.jwt-literal-key",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "4b96a98455ca3927",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 189,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "b2cf60efb56bafea",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "Code built at run time is executed (eval, new Function, the vm module, or a string passed to setTimeout/setInterval). If any part of it can come from a user, a file or another service, an attacker can run code on the server. Avoid evaluating strings: use JSON.parse() for data and a fixed map of functions for behaviour.",
+      "location": {
+        "file": "routes/captcha.ts",
+        "line": 22,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.code-injection.eval-non-literal",
+      "cwe": "CWE-95",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ad4859a327aff622",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/dataExport.ts",
+        "line": 33,
+        "column": 51
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "2ec0ae7c678b7c4f",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/dataExport.ts",
+        "line": 40,
+        "column": 53
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "5cf1be8d41ae1f6d",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "medium",
+      "message": "An archive entry's own name reaches a file write (\"Zip Slip\"), also when it is first concatenated into a path. An entry named \"../../app.js\" is written outside the output folder. A check such as absolutePath.includes(base) does not stop this; resolve the target and write only if it starts with the resolved output folder plus a separator.",
+      "location": {
+        "file": "routes/fileUpload.ts",
+        "line": 34,
+        "column": 59
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.zip-entry-written",
+      "cwe": "CWE-22",
+      "confidence": "medium",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "e5250d9e8c0b6c6e",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 25,
+        "column": 57
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "84798614a793a2d7",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 36,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e1af5a099611ef01",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 43,
+        "column": 74
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0f3423ddfcdf5f88",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/likeProductReviews.ts",
+        "line": 51,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "69fd31a01a2dac46",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "routes/login.ts",
+        "line": 34,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "6e10f9408260588d",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/orderHistory.ts",
+        "line": 17,
+        "column": 49
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c7832ce5d8699f47",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "routes/passkey.ts",
+        "line": 53,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "e41ebb1aca4eb905",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/profileImageFileUpload.ts",
+        "line": 42,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "af03c2a1a9669ade",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "routes/profileImageUrlUpload.ts",
+        "line": 24,
+        "column": 40
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "25b55c577b776bf8",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/profileImageUrlUpload.ts",
+        "line": 29,
+        "column": 51
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "485c40a91727f465",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "A JSON object parsed from the request is used inside a Sequelize where clause. Its keys and nested values become query structure: old Sequelize versions put such keys into the generated SQL (CVE-2023-22578, CVE-2023-22579), and any version lets the client choose which columns and conditions are checked. Build the where clause from known fields with checked types.",
+      "location": {
+        "file": "routes/recycles.ts",
+        "line": 12,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.sequelize-where-from-json",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1da8782b2b9b49dc",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "routes/redirect.ts",
+        "line": 18,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "a9d7fc45a4d8cb69",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "routes/search.ts",
+        "line": 23,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b2ae143a149a0b19",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "critical",
+      "message": "Request data reaches a MongoDB $where clause. $where runs JavaScript inside the database, so an attacker can run their own code there (e.g. sleep() for denial of service, or always-true conditions). Replace $where with normal query operators.",
+      "location": {
+        "file": "routes/showProductReviews.ts",
+        "line": 36,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1197c131f6fe195b",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "critical",
+      "message": "Request data reaches a MongoDB $where clause. $where runs JavaScript inside the database, so an attacker can run their own code there (e.g. sleep() for denial of service, or always-true conditions). Replace $where with normal query operators.",
+      "location": {
+        "file": "routes/trackOrder.ts",
+        "line": 18,
+        "column": 40
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1b90ea6b45cadfd2",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "routes/updateProductReviews.ts",
+        "line": 18,
+        "column": 7
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "5cde78665eaeebde",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "routes/userProfile.ts",
+        "line": 65,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c6725564039ed76c",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "A template engine compiles a template that is not a fixed string (server-side template injection). If a user can influence the template text, they can run code on the server. Keep templates in files or constants and pass user input only as data.",
+      "location": {
+        "file": "routes/userProfile.ts",
+        "line": 90,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.code-injection.template-from-variable",
+      "cwe": "CWE-1336",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "45d54adecafb20bd",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "routes/userProfile.ts",
+        "line": 101,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "2dce4130578940f4",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "high",
+      "message": "jwt.decode() reads a token without checking its signature, and no jwt.verify() runs first in this code path. Anyone can create a token with any content, so trusting decoded data (user id, role) lets them impersonate users. Use jwt.verify(token, key, { algorithms: [...] }) and trust only its result.",
+      "location": {
+        "file": "routes/verify.ts",
+        "line": 119,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-decode-without-verify",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "0482aa35b157536b",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "routes/verify.ts",
+        "line": 125,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "25d81d0ede26a108",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "A template engine compiles a template that is not a fixed string (server-side template injection). If a user can influence the template text, they can run code on the server. Keep templates in files or constants and pass user input only as data.",
+      "location": {
+        "file": "routes/videoHandler.ts",
+        "line": 69,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.code-injection.template-from-variable",
+      "cwe": "CWE-1336",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "69f31b6f869538a9",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is placed inside a <script> element of an HTML string. HTML escaping does not protect this spot: a value containing \"</script>\" ends the element and lets the rest run as a new script. Pass data as JSON in a data- attribute or a <script type=\"application/json\"> block, with \"<\" escaped as <.",
+      "location": {
+        "file": "routes/videoHandler.ts",
+        "line": 71,
+        "column": 86
+      },
+      "ruleId": "aegiscode.javascript.xss.dynamic-value-in-script-tag",
+      "cwe": "CWE-79",
+      "confidence": "low",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "201d4ffdd74f46ad",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/vulnCodeFixes.ts",
+        "line": 82,
+        "column": 23
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "07907a444acb7517",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/vulnCodeFixes.ts",
+        "line": 83,
+        "column": 62
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "22dd7db1296b5f72",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/vulnCodeSnippet.ts",
+        "line": 89,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "6d37b3a970e0874c",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "routes/vulnCodeSnippet.ts",
+        "line": 90,
+        "column": 62
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "5a5b18b1ef287035",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "scripts/package.mjs",
+        "line": 122,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "0eb5be742460e1d8",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "server.ts",
+        "line": 319,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    }
+  ]
+}

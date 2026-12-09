@@ -1,0 +1,119 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout/apps/nodejs-goof",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T20:34:20.205Z",
+  "durationMs": 5095,
+  "findings": [
+    {
+      "findingId": "9c74307df45cfc64",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "6c63b9b0b84b6d1a",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "cookie_session_no_maxage",
+      "cwe": "CWE-613",
+      "message": "Session middleware settings: `maxAge` not set. Use it to set expiration date for cookies."
+    },
+    {
+      "findingId": "084c6e1939f18b8e",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "cookie_session_no_samesite",
+      "cwe": "CWE-1275",
+      "message": "Default session middleware settings: `sameSite` attribute is not configured to strict or lax. These configurations provides protection against Cross Site Request Forgery attacks."
+    },
+    {
+      "findingId": "dd68840c666750e4",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "3bbc41f3bf4b089d",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "routes/index.js",
+        "line": 330
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "80a21dc2f8a4fcf3",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "utils.js",
+        "line": 4
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "c031a31e44793335",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/admin.ejs",
+        "line": 17
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "3f13443b560e84b0",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/index.ejs",
+        "line": 20
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "8bb78940ec3ba9f7",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/layout.ejs",
+        "line": 12
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    }
+  ]
+}

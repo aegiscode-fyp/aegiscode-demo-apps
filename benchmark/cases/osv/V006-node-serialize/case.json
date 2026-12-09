@@ -1,0 +1,26 @@
+{
+  "id": "V006",
+  "set": "osv",
+  "title": "Untrusted data revived with node-serialize runs embedded functions",
+  "class": "code-injection",
+  "cwe": "CWE-502",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "node-serialize@0.0.4",
+    "advisories": [
+      "GHSA-q4v7-4rhw-9hqm"
+    ],
+    "advisoryCwes": [
+      "CWE-502"
+    ],
+    "severity": "CRITICAL",
+    "maxCvss": 9.8,
+    "url": "https://www.npmjs.com/package/node-serialize/v/0.0.4"
+  },
+  "safeTwin": "safe usage without the library",
+  "note": "No fixed version exists; the safe twin uses JSON.parse instead.",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
+}

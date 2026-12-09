@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "app": "nodegoat",
+  "repo": "https://github.com/OWASP/NodeGoat",
+  "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+  "license": "Apache-2.0",
+  "officialList": "app/views/tutorial/*.html (the official tutorial, one page per OWASP Top 10 item)",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once, however many lines it has.",
+  "vulnerabilities": [
+    {
+      "id": "NG-01",
+      "class": "code-injection",
+      "cwe": "CWE-95",
+      "title": "Contribution amounts parsed with eval() (server-side JavaScript injection)",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "A1 Injection: Server Side JS Injection"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/contributions.js#L32"
+      },
+      "locations": [
+        {
+          "file": "app/routes/contributions.js",
+          "lines": [
+            32,
+            33,
+            34
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "NG-02",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Threshold pasted into a $where expression",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "A1 Injection: SQL and NoSQL Injection"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/data/allocations-dao.js#L78"
+      },
+      "locations": [
+        {
+          "file": "app/data/allocations-dao.js",
+          "lines": [
+            78
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "NG-03",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Swig templates rendered with autoescape turned off",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "A3 Cross-Site Scripting"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/server.js#L137"
+      },
+      "locations": [
+        {
+          "file": "server.js",
+          "lines": [
+            137
+          ],
+          "role": "root cause"
+        }
+      ]
+    },
+    {
+      "id": "NG-04",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-1004",
+      "title": "Session cookie set without HttpOnly (the fix is left commented out)",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "A3 Cross-Site Scripting: HTTPOnly cookie flag"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/server.js#L78"
+      },
+      "locations": [
+        {
+          "file": "server.js",
+          "lines": [
+            78
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "NG-05",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "\"Learning resources\" link redirects to the url parameter",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "A10 Unvalidated Redirects and Forwards"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/index.js#L72"
+      },
+      "locations": [
+        {
+          "file": "app/routes/index.js",
+          "lines": [
+            72
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "NG-06",
+      "class": "ssrf",
+      "cwe": "CWE-918",
+      "title": "Research page fetches url + symbol from the query string",
+      "inScope": true,
+      "official": {
+        "source": "tutorial",
+        "items": [
+          "SSRF"
+        ],
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/research.js#L16"
+      },
+      "locations": [
+        {
+          "file": "app/routes/research.js",
+          "lines": [
+            15,
+            16
+          ],
+          "role": "sink"
+        }
+      ]
+    }
+  ]
+}

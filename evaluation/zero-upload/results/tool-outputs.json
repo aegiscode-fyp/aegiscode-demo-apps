@@ -1,0 +1,304 @@
+[
+  {
+    "tool": "ping",
+    "args": {},
+    "ms": 4,
+    "isError": false,
+    "structured": {
+      "server": "aegiscode",
+      "version": "0.1.0",
+      "tools": [
+        "ping",
+        "scan_static",
+        "scan_dynamic",
+        "get_findings",
+        "preview_upload",
+        "upload_findings"
+      ],
+      "engines": [
+        "SAST",
+        "DAST"
+      ]
+    }
+  },
+  {
+    "tool": "scan_static",
+    "args": {},
+    "ms": 4671,
+    "isError": false,
+    "structured": {
+      "target": "/home/wahab/AegisCode-fyp/aegiscode-demo-apps/evaluation/zero-upload/results/run/canary-app",
+      "durationMs": 4612,
+      "total": 3,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 3,
+        "critical": 0
+      },
+      "findings": [
+        {
+          "findingId": "72da3d446568231e",
+          "engine": "SAST",
+          "vulnerabilityType": "hardcoded-secret",
+          "severity": "high",
+          "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+          "location": {
+            "file": "src/server.js",
+            "line": 11,
+            "column": 26
+          },
+          "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+          "cwe": "CWE-798",
+          "confidence": "medium",
+          "owasp": [
+            "A07:2021",
+            "A07:2025"
+          ]
+        },
+        {
+          "findingId": "f39955872c3f44c9",
+          "engine": "SAST",
+          "vulnerabilityType": "xss",
+          "severity": "high",
+          "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+          "location": {
+            "file": "src/server.js",
+            "line": 25,
+            "column": 13
+          },
+          "ruleId": "aegiscode.javascript.xss.tainted-response",
+          "cwe": "CWE-79",
+          "confidence": "high",
+          "owasp": [
+            "A03:2021",
+            "A05:2025"
+          ]
+        },
+        {
+          "findingId": "dff62bdf217aaac6",
+          "engine": "SAST",
+          "vulnerabilityType": "path-traversal",
+          "severity": "high",
+          "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+          "location": {
+            "file": "src/server.js",
+            "line": 30,
+            "column": 17
+          },
+          "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+          "cwe": "CWE-22",
+          "confidence": "high",
+          "owasp": [
+            "A01:2021",
+            "A01:2025"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "tool": "get_findings",
+    "args": {},
+    "ms": 11,
+    "isError": false,
+    "structured": {
+      "total": 3,
+      "engineFindings": 3,
+      "findings": [
+        {
+          "correlationId": "21f523e6149e3acb",
+          "vulnerabilityType": "xss",
+          "severity": "high",
+          "confidenceScore": 0.8,
+          "reportingEngines": [
+            "SAST"
+          ],
+          "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+          "locations": [
+            {
+              "file": "src/server.js",
+              "line": 25,
+              "column": 13
+            }
+          ],
+          "ruleIds": [
+            "aegiscode.javascript.xss.tainted-response"
+          ],
+          "cwe": "CWE-79",
+          "owasp": [
+            "A03:2021",
+            "A05:2025"
+          ],
+          "matchedBy": []
+        },
+        {
+          "correlationId": "ac4d021f667e55a2",
+          "vulnerabilityType": "path-traversal",
+          "severity": "high",
+          "confidenceScore": 0.8,
+          "reportingEngines": [
+            "SAST"
+          ],
+          "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+          "locations": [
+            {
+              "file": "src/server.js",
+              "line": 30,
+              "column": 17
+            }
+          ],
+          "ruleIds": [
+            "aegiscode.javascript.path-traversal.tainted-fs-path"
+          ],
+          "cwe": "CWE-22",
+          "owasp": [
+            "A01:2021",
+            "A01:2025"
+          ],
+          "matchedBy": []
+        },
+        {
+          "correlationId": "4610bc924e996f63",
+          "vulnerabilityType": "hardcoded-secret",
+          "severity": "high",
+          "confidenceScore": 0.6,
+          "reportingEngines": [
+            "SAST"
+          ],
+          "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+          "locations": [
+            {
+              "file": "src/server.js",
+              "line": 11,
+              "column": 26
+            }
+          ],
+          "ruleIds": [
+            "aegiscode.javascript.hardcoded-secret.credential-assignment"
+          ],
+          "cwe": "CWE-798",
+          "owasp": [
+            "A07:2021",
+            "A07:2025"
+          ],
+          "matchedBy": []
+        }
+      ]
+    }
+  },
+  {
+    "tool": "preview_upload",
+    "args": {},
+    "ms": 7,
+    "isError": false,
+    "structured": {
+      "previewId": "bee3a1305cf5813b",
+      "endpoint": "http://127.0.0.1:8099/api/v1/ingest",
+      "findingCount": 3,
+      "payload": {
+        "schemaVersion": "1.0",
+        "submissionId": "2fd6c269-d788-8a24-bb73-dc21eb3da60f",
+        "scan": {
+          "startedAt": "2026-12-09T07:18:02.195Z",
+          "finishedAt": "2026-12-09T07:18:06.807Z",
+          "source": "mcp",
+          "scope": "full",
+          "engines": [
+            "SAST"
+          ],
+          "incompleteEngines": [],
+          "scannerVersion": "0.1.0",
+          "durationsMs": {
+            "SAST": 4612
+          }
+        },
+        "findings": [
+          {
+            "fingerprint": "05ccaa65f26fe1243286f1bf6f5a51b2f283315e19b619261a9c06eed9329007",
+            "vulnerabilityType": "path-traversal",
+            "severity": "high",
+            "reportingEngines": [
+              "SAST"
+            ],
+            "confidenceScore": 0.8,
+            "cwe": "CWE-22",
+            "location": {
+              "file": "src/server.js",
+              "line": 30
+            },
+            "ruleIds": [
+              "aegiscode.javascript.path-traversal.tainted-fs-path"
+            ],
+            "owasp": [
+              "A01:2021",
+              "A01:2025"
+            ]
+          },
+          {
+            "fingerprint": "0d9f65516c0582de4ee396760c0eea797fe5d4cf11a8cf098a7ae1fa410c5326",
+            "vulnerabilityType": "xss",
+            "severity": "high",
+            "reportingEngines": [
+              "SAST"
+            ],
+            "confidenceScore": 0.8,
+            "cwe": "CWE-79",
+            "location": {
+              "file": "src/server.js",
+              "line": 25
+            },
+            "ruleIds": [
+              "aegiscode.javascript.xss.tainted-response"
+            ],
+            "owasp": [
+              "A03:2021",
+              "A05:2025"
+            ]
+          },
+          {
+            "fingerprint": "ad45154ecfa24234a8613373e5a84910a983ba02584f23ad053e3dd2886e6369",
+            "vulnerabilityType": "hardcoded-secret",
+            "severity": "high",
+            "reportingEngines": [
+              "SAST"
+            ],
+            "confidenceScore": 0.6,
+            "cwe": "CWE-798",
+            "location": {
+              "file": "src/server.js",
+              "line": 11
+            },
+            "ruleIds": [
+              "aegiscode.javascript.hardcoded-secret.credential-assignment"
+            ],
+            "owasp": [
+              "A07:2021",
+              "A07:2025"
+            ]
+          }
+        ]
+      },
+      "warnings": []
+    }
+  },
+  {
+    "tool": "upload_findings",
+    "args": {
+      "previewId": "bee3a1305cf5813b"
+    },
+    "ms": 30,
+    "isError": false,
+    "structured": {
+      "endpoint": "http://127.0.0.1:8099/api/v1/ingest",
+      "submissionId": "2fd6c269-d788-8a24-bb73-dc21eb3da60f",
+      "received": 3,
+      "new": 3,
+      "fixed": 0,
+      "reopened": 0,
+      "replayed": false
+    }
+  }
+]

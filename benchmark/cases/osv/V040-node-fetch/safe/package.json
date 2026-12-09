@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v040-node-fetch-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V040 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "node-fetch": "2.6.7"
+  }
+}

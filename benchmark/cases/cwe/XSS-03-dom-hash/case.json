@@ -1,0 +1,25 @@
+{
+  "id": "XSS-03",
+  "set": "cwe",
+  "title": "URL fragment written with innerHTML (DOM-based XSS)",
+  "class": "xss",
+  "cwe": "CWE-79",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/79.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  "labelledFile": "public/welcome.js",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "/",
+      "safe": "/"
+    }
+  }
+}

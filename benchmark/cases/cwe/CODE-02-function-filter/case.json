@@ -1,0 +1,23 @@
+{
+  "id": "CODE-02",
+  "set": "cwe",
+  "title": "Filter text compiled with new Function()",
+  "class": "code-injection",
+  "cwe": "CWE-94",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/94.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?where=true",
+      "safe": "?field=price&op=gt&value=1"
+    }
+  }
+}

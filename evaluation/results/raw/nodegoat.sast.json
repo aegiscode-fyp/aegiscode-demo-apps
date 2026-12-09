@@ -1,0 +1,299 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/apps/NodeGoat",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "startedAt": "2026-12-08T21:57:33.788Z",
+  "durationMs": 7253,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "bfc8043e1ce2a69a",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "high",
+      "message": "A shell command is built from variables and run with exec()/execSync(). If any part comes from a user, file name or other untrusted source, an attacker can inject extra commands. Use execFile()/spawn() with an argument array instead.",
+      "location": {
+        "file": "Gruntfile.js",
+        "line": 165,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.command-injection.exec-non-literal",
+      "cwe": "CWE-78",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "958235d13a13e0b6",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "A MongoDB $where clause is built from a value that is not a fixed string. $where runs JavaScript inside the database, so if any part comes from a user, a file or another service an attacker can change or slow down the query. Use normal query operators instead of $where.",
+      "location": {
+        "file": "app/data/allocations-dao.js",
+        "line": 77,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.where-non-literal",
+      "cwe": "CWE-943",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "d2ee98ea44915253",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 32,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "37155e3fc4adeec3",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 33,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9931d571b5785e3a",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "app/routes/contributions.js",
+        "line": 34,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "7f7d217d03671bcd",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "app/routes/index.js",
+        "line": 72,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "06397022d7ad7de7",
+      "engine": "SAST",
+      "vulnerabilityType": "ssrf",
+      "severity": "high",
+      "message": "The server makes an HTTP request to a URL taken from the request. An attacker can make it call internal services (http://localhost:..., cloud metadata at 169.254.169.254) and read the answers (SSRF). Allow only known hosts: parse the URL with new URL() and check its hostname against an allow-list.",
+      "location": {
+        "file": "app/routes/research.js",
+        "line": 16,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.ssrf.tainted-request-url",
+      "cwe": "CWE-918",
+      "confidence": "high",
+      "owasp": [
+        "A10:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "9b6aede1ab8d5be0",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 18,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "caa410d8dbca8c44",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 27,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "dff1319376416e34",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "artifacts/db-reset.js",
+        "line": 35,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "f80d133460daeefb",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "config/env/all.js",
+        "line": 8,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "575389539188a980",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "config/env/development.js",
+        "line": 6,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "b5dd02edcb7a0e5a",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "config/env/test.js",
+        "line": 6,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "534c2302c39ab2cc",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "express-session is set up without cookie.secure, and its default is false, so the session cookie is also sent over plain HTTP, where it can be sniffed and reused. Set cookie: { secure: true, httpOnly: true, sameSite: \"lax\" } (behind a proxy, also app.set(\"trust proxy\", 1)).",
+      "location": {
+        "file": "server.js",
+        "line": 78,
+        "column": 13
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.session-cookie-not-secure",
+      "cwe": "CWE-614",
+      "confidence": "medium",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "2b9c4960cb283b4e",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "Automatic HTML escaping of a template engine is turned off or bypassed (autoescape: false, noEscape: true, Handlebars.SafeString, or an overridden Mustache.escape). Every value rendered this way can inject HTML and scripts. Keep escaping on and mark only trusted, constant HTML as safe.",
+      "location": {
+        "file": "server.js",
+        "line": 135,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.xss.template-escaping-disabled",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v009-ejs-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V009 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "ejs": "3.1.6"
+  }
+}

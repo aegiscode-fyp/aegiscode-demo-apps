@@ -1,0 +1,24 @@
+{
+  "id": "SECRET-03",
+  "set": "cwe",
+  "title": "express-session secret is the tutorial value \"keyboard cat\"",
+  "class": "hardcoded-secret",
+  "cwe": "CWE-798",
+  "owasp2021": "A07:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/798.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "https://github.com/expressjs/session#secret"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "SSRF-02",
+  "set": "cwe",
+  "title": "Host from the query string used in a fetch() URL",
+  "class": "ssrf",
+  "cwe": "CWE-918",
+  "owasp2021": "A10:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/918.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?service=benchmark",
+      "safe": "?service=benchmark"
+    }
+  }
+}

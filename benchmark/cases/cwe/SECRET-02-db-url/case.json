@@ -1,0 +1,23 @@
+{
+  "id": "SECRET-02",
+  "set": "cwe",
+  "title": "Database URL with password written in the source",
+  "class": "hardcoded-secret",
+  "cwe": "CWE-798",
+  "owasp2021": "A07:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/798.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
+  }
+}

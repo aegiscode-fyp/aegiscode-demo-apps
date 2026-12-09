@@ -1,0 +1,24 @@
+{
+  "id": "CMDI-01",
+  "set": "cwe",
+  "title": "Host appended to a shell command run with exec()",
+  "class": "command-injection",
+  "cwe": "CWE-78",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "https://nodejs.org/api/child_process.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?host=127.0.0.1",
+      "safe": "?host=127.0.0.1"
+    }
+  }
+}

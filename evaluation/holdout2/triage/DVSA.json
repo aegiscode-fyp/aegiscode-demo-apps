@@ -1,0 +1,23 @@
+{
+  "app": "DVSA",
+  "commit": "c04e0a536ac54db8f732144be92b5f208169f8c4",
+  "method": "Each finding that matches no official item was checked by reading the code at the pinned commit, after the blind scan. \"real\" = a genuine weakness in AegisCode's classes that the official list does not name; \"false-positive\" = not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.code-injection.tainted-eval|backend/functions/admin/admin_shell.js|36": {
+      "verdict": "real",
+      "reason": "The admin function evaluates code from the event; the lessons reach it through the order-manager injection."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|backend/functions/admin/admin_shell.js|46": {
+      "verdict": "real",
+      "reason": "The admin function reads a file named in the event."
+    },
+    "aegiscode.javascript.xss.react-dangerously-set-inner-html|client/src/components/ContactPage.js|73": {
+      "verdict": "false-positive",
+      "reason": "msg only echoes the name the same user just typed (self-XSS); nobody else sees it."
+    },
+    "aegiscode.javascript.xss.react-dangerously-set-inner-html|client/src/components/MessageView.js|49": {
+      "verdict": "real",
+      "reason": "Decoded message data is rendered with dangerouslySetInnerHTML after a regex that only strips <script>; event-handler payloads pass."
+    }
+  }
+}

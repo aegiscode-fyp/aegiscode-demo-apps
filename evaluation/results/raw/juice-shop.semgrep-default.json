@@ -1,0 +1,844 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/apps/juice-shop",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T18:09:41.768Z",
+  "durationMs": 25150,
+  "findings": [
+    {
+      "findingId": "4e95b58f05f2857a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/ci.yml",
+        "line": 198
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "dfb4d0cdd085f52d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/ci.yml",
+        "line": 352
+      },
+      "ruleId": "rules.yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+      "cwe": "CWE-78",
+      "message": "A `run:` step pipes the output of `curl` or `wget` directly into a shell interpreter. This is the \"curl | bash\" install pattern — if the remote server is compromised or the URL is hijacked, an attacker can execute arbitrary code in your CI runner. Consider downloading the file first, verifying its checksum or signature, and then executing it."
+    },
+    {
+      "findingId": "152ae18130d8b0dd",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 23
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "ac71838f7f213af0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 34
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "00d665af38ef72d7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 36
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "ddcd8312a8f2104d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/image_actions.yml",
+        "line": 30
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "3094bbf51d07a203",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/image_actions.yml",
+        "line": 33
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "641c4cbd2a39180d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/image_actions.yml",
+        "line": 42
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "539360f2a63c1eba",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-ebook.yml",
+        "line": 23
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "a910efbb8de36a14",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-ebook.yml",
+        "line": 28
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "8df43337f50393a9",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-www-legacy.yml",
+        "line": 27
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "3bddf64139ec7787",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-www-legacy.yml",
+        "line": 36
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "40fecbc12f5e0e19",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-www.yml",
+        "line": 28
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "0589405a08293546",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-www.yml",
+        "line": 37
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "00e20a7ec2df83d8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": ".github/workflows/update-challenges-www.yml",
+        "line": 46
+      },
+      "ruleId": "rules.yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "message": "Using variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\"."
+    },
+    {
+      "findingId": "4844ef0f28e16b45",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "data/static/codefixes/dbSchemaChallenge_1.ts",
+        "line": 5
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "a9c8f390cc2b44ff",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "1e2ae19d4de605c8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 17
+      },
+      "ruleId": "rules.terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "message": "Resources in the AWS subnet are assigned a public IP address. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application. Set `map_public_ip_on_launch` to false so that resources are not publicly-accessible."
+    },
+    {
+      "findingId": "136d9d06a1cbeae3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 121
+      },
+      "ruleId": "rules.terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "message": "ELB has no logging. Missing logs can cause missing important event information."
+    },
+    {
+      "findingId": "66aa08a613b0a29d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 159
+      },
+      "ruleId": "rules.terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "message": "Detected an AWS load balancer with an insecure TLS version. TLS versions less than 1.2 are considered insecure because they can be broken. To fix this, set your `ssl_policy` to `\"ELBSecurityPolicy-TLS13-1-2-Res-2021-06\"`, or include a default action to redirect to HTTPS."
+    },
+    {
+      "findingId": "5e210ab6b404d920",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+        "line": 17
+      },
+      "ruleId": "rules.terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "message": "Resources in the AWS subnet are assigned a public IP address. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application. Set `map_public_ip_on_launch` to false so that resources are not publicly-accessible."
+    },
+    {
+      "findingId": "6a94dfd1463f62af",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+        "line": 121
+      },
+      "ruleId": "rules.terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "message": "ELB has no logging. Missing logs can cause missing important event information."
+    },
+    {
+      "findingId": "1ca8f5709ff915d1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+        "line": 159
+      },
+      "ruleId": "rules.terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "message": "Detected an AWS load balancer with an insecure TLS version. TLS versions less than 1.2 are considered insecure because they can be broken. To fix this, set your `ssl_policy` to `\"ELBSecurityPolicy-TLS13-1-2-Res-2021-06\"`, or include a default action to redirect to HTTPS."
+    },
+    {
+      "findingId": "6b5406e14150a4ba",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+        "line": 17
+      },
+      "ruleId": "rules.terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "message": "Resources in the AWS subnet are assigned a public IP address. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application. Set `map_public_ip_on_launch` to false so that resources are not publicly-accessible."
+    },
+    {
+      "findingId": "0bacaa9bb090ddf1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+        "line": 121
+      },
+      "ruleId": "rules.terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "message": "ELB has no logging. Missing logs can cause missing important event information."
+    },
+    {
+      "findingId": "716e2a65287d1189",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+        "line": 159
+      },
+      "ruleId": "rules.terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "message": "Detected an AWS load balancer with an insecure TLS version. TLS versions less than 1.2 are considered insecure because they can be broken. To fix this, set your `ssl_policy` to `\"ELBSecurityPolicy-TLS13-1-2-Res-2021-06\"`, or include a default action to redirect to HTTPS."
+    },
+    {
+      "findingId": "ee1c9d9b899d5b10",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+        "line": 48
+      },
+      "ruleId": "rules.javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "message": "Detected a call to `replaceAll()` in an attempt to HTML escape the string `tableData[i].description`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`."
+    },
+    {
+      "findingId": "ee1c9d9b899d5b10",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+        "line": 48
+      },
+      "ruleId": "rules.javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "message": "Detected a call to `replaceAll()` in an attempt to HTML escape the string `tableData[i].description.replaceAll('<', '&lt;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`."
+    },
+    {
+      "findingId": "fe3c011cbd0032d0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+        "line": 6
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "7e7822c4a0297a98",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "8d8ecc14a5decd12",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "data/static/users.yml",
+        "line": 151
+      },
+      "ruleId": "rules.generic.secrets.security.detected-generic-secret.detected-generic-secret",
+      "cwe": "CWE-798",
+      "message": "Generic Secret detected"
+    },
+    {
+      "findingId": "9429634e9258d9c2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "frontend/src/app/app.guard.spec.ts",
+        "line": 46
+      },
+      "ruleId": "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "message": "JWT token detected"
+    },
+    {
+      "findingId": "4b3b17aa5bd91cd7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+        "line": 72
+      },
+      "ruleId": "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "message": "JWT token detected"
+    },
+    {
+      "findingId": "4622f9cde9723360",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+        "line": 78
+      },
+      "ruleId": "rules.generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "message": "JWT token detected"
+    },
+    {
+      "findingId": "4350e6c397a90c8a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "prototype-pollution",
+      "location": {
+        "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+        "line": 49
+      },
+      "ruleId": "rules.javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "cwe": "CWE-915",
+      "message": "Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
+    },
+    {
+      "findingId": "add66a9923382143",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "infrastructure/terraform/main.tf",
+        "line": 126
+      },
+      "ruleId": "rules.terraform.aws.security.aws-cloudwatch-log-group-unencrypted.aws-cloudwatch-log-group-unencrypted",
+      "cwe": "CWE-732",
+      "message": "By default, AWS CloudWatch Log Group is encrypted using AWS-managed keys. However, for added security, it's recommended to configure your own AWS KMS encryption key to protect your log group in CloudWatch. You can either create a new aws_kms_key resource or use the ARN of an existing key in your AWS account to do so."
+    },
+    {
+      "findingId": "af2d93d79c883fa6",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 18
+      },
+      "ruleId": "rules.terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "message": "Resources in the AWS subnet are assigned a public IP address. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application. Set `map_public_ip_on_launch` to false so that resources are not publicly-accessible."
+    },
+    {
+      "findingId": "a6fc83c5aa8ed531",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 122
+      },
+      "ruleId": "rules.terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "message": "ELB has no logging. Missing logs can cause missing important event information."
+    },
+    {
+      "findingId": "35b690cce06b93ac",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 160
+      },
+      "ruleId": "rules.terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "message": "Detected an AWS load balancer with an insecure TLS version. TLS versions less than 1.2 are considered insecure because they can be broken. To fix this, set your `ssl_policy` to `\"ELBSecurityPolicy-TLS13-1-2-Res-2021-06\"`, or include a default action to redirect to HTTPS."
+    },
+    {
+      "findingId": "f3c00e6844c393a2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "lib/antiCheat.ts",
+        "line": 202
+      },
+      "ruleId": "rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "message": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first."
+    },
+    {
+      "findingId": "ddbd4f30a82197c5",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "lib/codingChallenges.ts",
+        "line": 77
+      },
+      "ruleId": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "message": "RegExp() called with a `challengeKey` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    },
+    {
+      "findingId": "951bf2396285c42b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "lib/codingChallenges.ts",
+        "line": 79
+      },
+      "ruleId": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "message": "RegExp() called with a `challengeKey` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    },
+    {
+      "findingId": "4a00396f2f5c95ea",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 42
+      },
+      "ruleId": "rules.javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "message": "Detected a hardcoded hmac key. Avoid hardcoding secrets and consider using an alternate option such as reading the secret from a config file or using an environment variable."
+    },
+    {
+      "findingId": "a031498b20b7eb9f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 54
+      },
+      "ruleId": "rules.javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+      "cwe": "CWE-798",
+      "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+    },
+    {
+      "findingId": "ad9e9da17fb1f922",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "lib/insecurity.ts",
+        "line": 150
+      },
+      "ruleId": "rules.javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "message": "Detected a hardcoded hmac key. Avoid hardcoding secrets and consider using an alternate option such as reading the secret from a config file or using an environment variable."
+    },
+    {
+      "findingId": "9f0ecd1b4b958cdd",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "lib/utils.ts",
+        "line": 142
+      },
+      "ruleId": "rules.javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "message": "RegExp() called with a `regex` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    },
+    {
+      "findingId": "8aa4799bac26e9cf",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "routes/captcha.ts",
+        "line": 22
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "bdb9377a8e87172e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "routes/currentUser.ts",
+        "line": 31
+      },
+      "ruleId": "rules.javascript.express.security.audit.remote-property-injection.remote-property-injection",
+      "cwe": "CWE-522",
+      "message": "Bracket object notation with user input is present, this might allow an attacker to access all properties of the object and even it's prototype. Use literal values for object properties."
+    },
+    {
+      "findingId": "caefc28d0ca3e3b7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/fileServer.ts",
+        "line": 32
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing."
+    },
+    {
+      "findingId": "2ec32081e226d1bb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/keyServer.ts",
+        "line": 14
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing."
+    },
+    {
+      "findingId": "2b8f8220765adb05",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/logfileServer.ts",
+        "line": 14
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing."
+    },
+    {
+      "findingId": "8e78af6a9e0fe1b6",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "routes/login.ts",
+        "line": 34
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "3bc29bf432f1c366",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/quarantineServer.ts",
+        "line": 14
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "message": "The application processes user-input, this is passed to res.sendFile which can allow an attacker to arbitrarily read files on the system through path traversal. It is recommended to perform input validation in addition to canonicalizing the path. This allows you to validate the path against the intended directory it should be accessing."
+    },
+    {
+      "findingId": "1b4dbe267e051b4a",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "routes/redirect.ts",
+        "line": 18
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-open-redirect.express-open-redirect",
+      "cwe": "CWE-601",
+      "message": "The application redirects to a URL specified by user-supplied input `query` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website."
+    },
+    {
+      "findingId": "269c2f3a247e3ff4",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "routes/search.ts",
+        "line": 23
+      },
+      "ruleId": "rules.javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+    },
+    {
+      "findingId": "c19379f12d8199a3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "routes/userProfile.ts",
+        "line": 65
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "526afe3f6cacb9a5",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "routes/userProfile.ts",
+        "line": 65
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "efb0cf14fcea7bfb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "routes/videoHandler.ts",
+        "line": 71
+      },
+      "ruleId": "rules.javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+      "cwe": "CWE-79",
+      "message": "Cannot determine what 'subs' is and it is used with a '<script>' tag. This could be susceptible to cross-site scripting (XSS). Ensure 'subs' is not externally controlled, or sanitize this data."
+    },
+    {
+      "findingId": "2117a27a0f2b907d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 158
+      },
+      "ruleId": "rules.javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "cwe": "CWE-134",
+      "message": "Detected string concatenation with a non-literal variable in a util.format / console.log function. If an attacker injects a format specifier in the string, it will forge the log message. Try to use constant values for the format string."
+    },
+    {
+      "findingId": "cf525829726972a1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 271
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "message": "Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource."
+    },
+    {
+      "findingId": "abfccd9db1c7e64e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 292
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "message": "Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource."
+    },
+    {
+      "findingId": "c0a909f73c9ad970",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 296
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "message": "Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource."
+    },
+    {
+      "findingId": "c8ba30b2c89e03de",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 300
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "message": "Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource."
+    },
+    {
+      "findingId": "643f03f8907626b1",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.ts",
+        "line": 304
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "message": "Directory listing/indexing is enabled, which may lead to disclosure of sensitive directories and files. It is recommended to disable directory listing unless it is a public resource. If you need directory listing, ensure that sensitive files are inaccessible when querying the resource."
+    },
+    {
+      "findingId": "907d1ba91760ea90",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "terraform/main.tf",
+        "line": 126
+      },
+      "ruleId": "rules.terraform.aws.security.aws-cloudwatch-log-group-unencrypted.aws-cloudwatch-log-group-unencrypted",
+      "cwe": "CWE-732",
+      "message": "By default, AWS CloudWatch Log Group is encrypted using AWS-managed keys. However, for added security, it's recommended to configure your own AWS KMS encryption key to protect your log group in CloudWatch. You can either create a new aws_kms_key resource or use the ARN of an existing key in your AWS account to do so."
+    },
+    {
+      "findingId": "b738ad904e975073",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "terraform/networking.tf",
+        "line": 18
+      },
+      "ruleId": "rules.terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "message": "Resources in the AWS subnet are assigned a public IP address. Resources should not be exposed on the public internet, but should have access limited to consumers required for the function of your application. Set `map_public_ip_on_launch` to false so that resources are not publicly-accessible."
+    },
+    {
+      "findingId": "2dd2015797ce59c8",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "terraform/networking.tf",
+        "line": 122
+      },
+      "ruleId": "rules.terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "message": "ELB has no logging. Missing logs can cause missing important event information."
+    },
+    {
+      "findingId": "a5b43a93a204236c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "terraform/networking.tf",
+        "line": 160
+      },
+      "ruleId": "rules.terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "message": "Detected an AWS load balancer with an insecure TLS version. TLS versions less than 1.2 are considered insecure because they can be broken. To fix this, set your `ssl_policy` to `\"ELBSecurityPolicy-TLS13-1-2-Res-2021-06\"`, or include a default action to redirect to HTTPS."
+    },
+    {
+      "findingId": "432e2af07d336988",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/promotionVideo.pug",
+        "line": 75
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in a Pug template, using either '!=' or '!{...}'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    }
+  ]
+}

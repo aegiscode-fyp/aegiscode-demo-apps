@@ -1,0 +1,24 @@
+{
+  "id": "AUTH-02",
+  "set": "cwe",
+  "title": "Session cookie without HttpOnly and Secure",
+  "class": "insecure-auth-config",
+  "cwe": "CWE-1004",
+  "owasp2021": "A05:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/1004.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "https://cwe.mitre.org/data/definitions/614.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
+  }
+}

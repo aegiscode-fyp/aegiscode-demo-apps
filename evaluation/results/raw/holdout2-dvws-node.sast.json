@@ -1,0 +1,1268 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/holdout2/apps/dvws-node",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "startedAt": "2026-12-08T21:47:47.965Z",
+  "durationMs": 9664,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "3259e0dcdbd561bc",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/lib/components/vulnerable/UnsafeHTML.svelte",
+        "line": 14,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "fc95394ce887d5df",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/admin/+page.svelte",
+        "line": 105,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0c68762fdd9cef28",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/admin/users/create/+page.svelte",
+        "line": 71,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "185e313f845ea7d3",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/admin/users/status/+page.svelte",
+        "line": 104,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b7e80b4e0e4e4871",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/admin/users/status/+page.svelte",
+        "line": 105,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "d1465eb29ae3edcc",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/admin/users/status/+page.svelte",
+        "line": 106,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "d00af2fa69d716dc",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/notes/+page.svelte",
+        "line": 147,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ac35615b167150ed",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/search/+page.svelte",
+        "line": 94,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "0d7cc158b21b4c00",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/(app)/search/+page.svelte",
+        "line": 128,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "33fc5039dd33e014",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/+page.svelte",
+        "line": 118,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "79d65517435f15b4",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "frontend/src/routes/+page.svelte",
+        "line": 124,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e998fd8dba099dcc",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "scripts/seed-database.js",
+        "line": 103,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "c67a02f736c54681",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "scripts/seed-database.js",
+        "line": 127,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "fd2094144b75e5f6",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "This recursive merge/copy function walks every key of the source object and recurses into it without skipping \"__proto__\" and \"constructor\". Merging a parsed JSON body such as {\"__proto__\": {\"isAdmin\": true}} pollutes Object.prototype. Skip those keys (or check Object.hasOwn on the target) before recursing.",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 19,
+        "column": 13
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.unsafe-recursive-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "fd914b0906704185",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 45,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "6fadde6385d57ee3",
+      "engine": "SAST",
+      "vulnerabilityType": "prototype-pollution",
+      "severity": "medium",
+      "message": "Data from the request is deep-merged into an object (_.merge, defaultsDeep, $.extend(true, ...), a deepmerge helper). A body containing \"__proto__\" or \"constructor.prototype\" can pollute Object.prototype, especially with older library versions. Copy only the expected fields, or validate the body with a schema first.",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 51,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.prototype-pollution.tainted-deep-merge",
+      "cwe": "CWE-1321",
+      "confidence": "medium",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "6c45d436812b1cb8",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 67,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "67a4e952fe5dd69f",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 92,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "585f1d8e233163b0",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "res.sendFile() / res.download() is given a path built from request input without the `root` option. An attacker can use \"../\" to download any file the server can read. Pass the file name with { root: BASE_DIR } (Express then rejects \"..\") and allow only expected file names.",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 94,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-send-file",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "d3896e8c784e72eb",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 102,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "4a7c4cb2055dde89",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "src/controllers/files.js",
+        "line": 108,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "1c4c297b9d90e4de",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "Code built at run time is executed (eval, new Function, the vm module, or a string passed to setTimeout/setInterval). If any part of it can come from a user, a file or another service, an attacker can run code on the server. Avoid evaluating strings: use JSON.parse() for data and a fixed map of functions for behaviour.",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 11,
+        "column": 45
+      },
+      "ruleId": "aegiscode.javascript.code-injection.eval-non-literal",
+      "cwe": "CWE-95",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "57bbba1ae80844fe",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a shell command (child_process). An attacker can add their own commands with ; && | or $( ) and run anything on the server. Use execFile()/spawn() with a fixed program and pass user values as separate arguments, and validate them against an allow-list.",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 134,
+        "column": 50
+      },
+      "ruleId": "aegiscode.javascript.command-injection.tainted-exec",
+      "cwe": "CWE-78",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "36c147dfe8ab358b",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 134,
+        "column": 50
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "4c58384f9d16ef3e",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 134,
+        "column": 50
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "29e46a89458a77bb",
+      "engine": "SAST",
+      "vulnerabilityType": "path-traversal",
+      "severity": "high",
+      "message": "A file path built from request input is opened, written or deleted with the fs module. With \"../\" sequences (or an absolute path) an attacker can reach any file the server can, e.g. /etc/passwd or .env. Resolve the path against a base folder and reject it unless it still starts with that folder, or use path.basename() for plain file names.",
+      "location": {
+        "file": "src/controllers/integrations.js",
+        "line": 139,
+        "column": 49
+      },
+      "ruleId": "aegiscode.javascript.path-traversal.tainted-fs-path",
+      "cwe": "CWE-22",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "4f256612b7be9b53",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 20,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "ffa7c6da681f726c",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 45,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "c76a4c5e01aff31c",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 48,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "875738f3e7ece63c",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 49,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b59add29b75cea3d",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a shell command (child_process). An attacker can add their own commands with ; && | or $( ) and run anything on the server. Use execFile()/spawn() with a fixed program and pass user values as separate arguments, and validate them against an allow-list.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 69,
+        "column": 10
+      },
+      "ruleId": "aegiscode.javascript.command-injection.tainted-exec",
+      "cwe": "CWE-78",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8f2ea60ec94a1b68",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 106,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "0b6a2c6f74a851c1",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "critical",
+      "message": "Request data reaches a MongoDB $where clause. $where runs JavaScript inside the database, so an attacker can run their own code there (e.g. sleep() for denial of service, or always-true conditions). Replace $where with normal query operators.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 164,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "8562dd66bb6a6f80",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 167,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "fce72a76b6c3cf3a",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/notes.js",
+        "line": 213,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "96efe0ceffe1c7b3",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 14,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "fa69c8ad474104aa",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 39,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "bfdaef7da19ba49f",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 45,
+        "column": 33
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "78186f6881747910",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "SQL query is built by inserting a variable into the query text. If an attacker controls that variable they can change the query (SQL injection). Use a parameterized query instead, e.g. db.query(\"SELECT ... WHERE id = ?\", [id]).",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 58,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.string-built-query",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a502a7c071570247",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 59,
+        "column": 11
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "4e23b403596aeb50",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 75,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "4b0f161e65ba0a7f",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 85,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a268d255722903b0",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "src/controllers/passphrase.js",
+        "line": 96,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "bc7b049ca3859869",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 46,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "f4bbee7a678c38bf",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 80,
+        "column": 42
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "d4d448d916e54eac",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 120,
+        "column": 14
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "a175a3f315ed436b",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 126,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "515188aa1e8a1b84",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 131,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e69504b7c9b62008",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 138,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "578c1de58e589291",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 163,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "62789b9c0fb42de7",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 388,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b1c0cb70fd46eb69",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 413,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "f1328bbc5def7075",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 420,
+        "column": 31
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "2526fbad7a554223",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 424,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a0cccdc350c7c1a9",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 438,
+        "column": 20
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "71ee63160b09a5b1",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 461,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9d43ae302e98c22b",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 471,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "414590de101c0733",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 616,
+        "column": 23
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "4787565081ae2cba",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/controllers/users.js",
+        "line": 617,
+        "column": 39
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1707d43705721d87",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "high",
+      "message": "jwt.decode() reads a token without checking its signature, and no jwt.verify() runs first in this code path. Anyone can create a token with any content, so trusting decoded data (user id, role) lets them impersonate users. Use jwt.verify(token, key, { algorithms: [...] }) and trust only its result.",
+      "location": {
+        "file": "src/middleware/auth.js",
+        "line": 7,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-decode-without-verify",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "3b9e7584744537a9",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/middleware/auth.js",
+        "line": 50,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "5c3ea2e16ba37916",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Request data is run as JavaScript code (eval, new Function, or a string passed to setTimeout/setInterval). An attacker can execute any code on the server. Never evaluate input; parse it with JSON.parse() or map it to a fixed set of actions.",
+      "location": {
+        "file": "src/routes/notes.js",
+        "line": 25,
+        "column": 37
+      },
+      "ruleId": "aegiscode.javascript.code-injection.tainted-eval",
+      "cwe": "CWE-95",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "7a8031efcb7d3476",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/server.js",
+        "line": 101,
+        "column": 23
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "f4db69214014a44c",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "src/services/soap/user-service.js",
+        "line": 49,
+        "column": 40
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "3ce880cd73f7a41b",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "src/services/soap/user-service.js",
+        "line": 73,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "dc40942b468bc805",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "src/services/websocket-notifications.js",
+        "line": 35,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "app": "vuln-nodejs-app",
+  "commit": "bc3c90920ba4e1c668d954e5027d9ca814d2d5c6",
+  "method": "Each finding that matches no official item was checked by reading the code at the pinned commit, after the blind scan. \"real\" = a genuine weakness in AegisCode's classes that the official list does not name; \"false-positive\" = not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|controllers/auth_controller.js|18": {
+      "verdict": "real",
+      "reason": "jwt.verify() without an algorithms list (the weak secret of PY-03 is used here)."
+    },
+    "aegiscode.javascript.weak-crypto.weak-hash|controllers/auth_controller.js|55": {
+      "verdict": "real",
+      "reason": "Passwords are stored as unsalted MD5."
+    },
+    "aegiscode.javascript.xss.tainted-response|controllers/auth_controller.js|60": {
+      "verdict": "false-positive",
+      "reason": "The response is the JWT the server just signed."
+    },
+    "aegiscode.javascript.weak-crypto.weak-hash|controllers/auth_controller.js|81": {
+      "verdict": "real",
+      "reason": "Passwords are compared as unsalted MD5."
+    },
+    "aegiscode.javascript.xss.tainted-response|controllers/vuln_controller.js|115": {
+      "verdict": "real",
+      "reason": "The parsed XML comment (user input) is sent back as HTML."
+    },
+    "aegiscode.javascript.xss.tainted-response|controllers/vuln_controller.js|145": {
+      "verdict": "false-positive",
+      "reason": "The value comes from the requester's own cookie (self-XSS)."
+    },
+    "aegiscode.javascript.xss.tainted-response|controllers/vuln_controller.js|168": {
+      "verdict": "real",
+      "reason": "The SSTI page (PY-05) also reflects the path as HTML."
+    },
+    "aegiscode.javascript.weak-crypto.weak-hash|controllers/vuln_controller.js|231": {
+      "verdict": "real",
+      "reason": "Passwords are stored as unsalted MD5."
+    },
+    "aegiscode.javascript.xss.tainted-response|controllers/vuln_controller.js|255": {
+      "verdict": "real",
+      "reason": "req.body.orgname is sent back as HTML (reflected XSS)."
+    },
+    "aegiscode.javascript.weak-crypto.weak-hash|controllers/vuln_controller.js|354": {
+      "verdict": "real",
+      "reason": "Passwords are stored as unsalted MD5."
+    },
+    "aegiscode.javascript.insecure-auth-config.permissive-cors|controllers/vuln_controller.js|470": {
+      "verdict": "real",
+      "reason": "CORS echoes any Origin with credentials on another endpoint."
+    },
+    "aegiscode.javascript.insecure-auth-config.permissive-cors|controllers/vuln_controller.js|477": {
+      "verdict": "real",
+      "reason": "CORS echoes any Origin with credentials on another endpoint."
+    },
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|controllers/vuln_controller.js|506": {
+      "verdict": "real",
+      "reason": "A secret password and flag are written in the source."
+    },
+    "aegiscode.javascript.weak-crypto.weak-hash|controllers/vuln_controller.js|569": {
+      "verdict": "real",
+      "reason": "Passwords are stored as unsalted MD5."
+    },
+    "aegiscode.javascript.sql-injection.string-built-query|controllers/vuln_controller.js|571": {
+      "verdict": "real",
+      "reason": "GraphQL update query built from args by string concatenation (SQL injection), next to PY-15."
+    },
+    "aegiscode.javascript.sql-injection.string-built-query|controllers/vuln_controller.js|580": {
+      "verdict": "real",
+      "reason": "GraphQL query built from args by string concatenation (SQL injection)."
+    },
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|models/db.js|75": {
+      "verdict": "real",
+      "reason": "A seeded account password is written in the source."
+    },
+    "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms|server.js|40": {
+      "verdict": "real",
+      "reason": "jwt.verify() without an algorithms list."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/add-user.ejs|32": {
+      "verdict": "real",
+      "reason": "JSON.stringify(users) printed unescaped inside <script>; a username containing </script> breaks out."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/ticket-booking.ejs|13": {
+      "verdict": "real",
+      "reason": "Unescaped request values in the page that the PDF generator renders: the root cause of PY-07, reported as XSS."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/ticket-booking.ejs|15": {
+      "verdict": "real",
+      "reason": "Same as line 13."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/ticket-booking.ejs|17": {
+      "verdict": "real",
+      "reason": "Same as line 13."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/webmessage-api-token-popup.ejs|4": {
+      "verdict": "false-positive",
+      "reason": "apiToken is generated by the server."
+    }
+  }
+}

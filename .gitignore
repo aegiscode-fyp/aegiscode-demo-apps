@@ -147,3 +147,10 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Public apps downloaded by evaluation/fetch-apps.sh
+evaluation/apps/
+evaluation/compare/.cache/
+evaluation/holdout/apps/
+evaluation/holdout2/apps/
+evaluation/zero-upload/results/run/

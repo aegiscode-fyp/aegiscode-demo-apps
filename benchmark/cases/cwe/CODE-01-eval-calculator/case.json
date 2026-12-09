@@ -1,0 +1,24 @@
+{
+  "id": "CODE-01",
+  "set": "cwe",
+  "title": "Calculator evaluates the expression with eval()",
+  "class": "code-injection",
+  "cwe": "CWE-95",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/95.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html",
+      "https://cwe.mitre.org/data/definitions/95.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?expr=1+%2B+1",
+      "safe": "?expr=1+%2B+1"
+    }
+  }
+}

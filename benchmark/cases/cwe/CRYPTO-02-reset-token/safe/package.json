@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-crypto-02-reset-token-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case CRYPTO-02 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

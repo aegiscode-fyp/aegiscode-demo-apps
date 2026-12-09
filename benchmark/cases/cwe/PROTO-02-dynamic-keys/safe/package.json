@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-proto-02-dynamic-keys-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case PROTO-02 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

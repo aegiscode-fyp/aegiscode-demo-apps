@@ -1,0 +1,755 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/holdout2/apps/vuln-nodejs-app",
+  "aegiscode": {
+    "commit": "57edb356d4db535cbf7be0aafa6834faf70853b4",
+    "dirty": false,
+    "sastRules": 65
+  },
+  "startedAt": "2026-12-08T21:48:05.117Z",
+  "durationMs": 32611,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "ce4aa3b9d1d388d7",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "assets/js/run_prettify.js",
+        "line": 60,
+        "column": 398
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ff321436e0f0b89b",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 18,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "a8a5cd12530a5efd",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 55,
+        "column": 71
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "e36b05ec3243ad0e",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 60,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "cfc15d9389ef9478",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "controllers/auth_controller.js",
+        "line": 81,
+        "column": 58
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "59d132cb899c22a1",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "high",
+      "message": "A shell command is built from variables and run with exec()/execSync(). If any part comes from a user, file name or other untrusted source, an attacker can inject extra commands. Use execFile()/spawn() with an argument array instead.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 53,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.command-injection.exec-non-literal",
+      "cwe": "CWE-78",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "30eac84c391d0a05",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 83,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "b93ba107b1d28f43",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 115,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ee42121a741821f2",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 144,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "7cdcc95088d80e90",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 145,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "705ab5b22d56a3ee",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "high",
+      "message": "A template engine compiles a template that is not a fixed string (server-side template injection). If a user can influence the template text, they can run code on the server. Keep templates in files or constants and pass user input only as data.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 161,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.code-injection.template-from-variable",
+      "cwe": "CWE-1336",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "68331fd00d75a4af",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 168,
+        "column": 12
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "6c216045a48c6500",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 231,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "786b8d0b7adde198",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "high",
+      "message": "User input from the request is sent back in the response body. Express sends strings as HTML, so an attacker can inject a <script> (reflected XSS). Escape the value (e.g. with the escape-html package), send JSON with res.json(), or render it through a template engine that escapes output.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 255,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.tainted-response",
+      "cwe": "CWE-79",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "265e2cab64d4a4f8",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 337,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "47eb220a055426b6",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 349,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "1034363fa6ffb59b",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 354,
+        "column": 27
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "2b86b1e19028cfff",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 366,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "831dfb83a9ed424c",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 470,
+        "column": 3
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "552c68944a0996dd",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "CORS allows any origin together with credentials (origin: true / \"*\" with credentials: true, or the request's Origin header echoed back). Any website can then make logged-in requests to this API and read the answers. Allow only a fixed list of trusted origins.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 477,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.permissive-cors",
+      "cwe": "CWE-942",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "4919d53418f25b46",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 506,
+        "column": 50
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "488920835d48ef95",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 536,
+        "column": 41
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "67b57ddd5b941861",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "SQL query is built by inserting a variable into the query text. If an attacker controls that variable they can change the query (SQL injection). Use a parameterized query instead, e.g. db.query(\"SELECT ... WHERE id = ?\", [id]).",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 557,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.string-built-query",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "88289526db6686f6",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 569,
+        "column": 76
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "391689cd053421f3",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "SQL query is built by inserting a variable into the query text. If an attacker controls that variable they can change the query (SQL injection). Use a parameterized query instead, e.g. db.query(\"SELECT ... WHERE id = ?\", [id]).",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 571,
+        "column": 30
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.string-built-query",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "f89a298395e5f934",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "high",
+      "message": "SQL query is built by inserting a variable into the query text. If an attacker controls that variable they can change the query (SQL injection). Use a parameterized query instead, e.g. db.query(\"SELECT ... WHERE id = ?\", [id]).",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 580,
+        "column": 26
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.string-built-query",
+      "cwe": "CWE-89",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e56103700ffa1372",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "critical",
+      "message": "Request data reaches a MongoDB $where clause. $where runs JavaScript inside the database, so an attacker can run their own code there (e.g. sleep() for denial of service, or always-true conditions). Replace $where with normal query operators.",
+      "location": {
+        "file": "controllers/vuln_controller.js",
+        "line": 699,
+        "column": 43
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-where-operator",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e3942ff728917a26",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "A password, API key or token is written directly in the source code. Anyone who can read the repository or the built bundle gets it. Load it from an environment variable or a secrets manager (e.g. process.env.DB_PASSWORD) and rotate the exposed value.",
+      "location": {
+        "file": "models/db.js",
+        "line": 75,
+        "column": 24
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.credential-assignment",
+      "cwe": "CWE-798",
+      "confidence": "medium",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "bec747655d6b6d11",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "low",
+      "message": "jwt.verify() is called without an algorithms list, so the token's own \"alg\" header decides how it is checked. With old jsonwebtoken versions this accepts \"none\", and with an RSA public key it allows HS256 tokens signed with that public key. Pin the algorithm: jwt.verify(token, key, { algorithms: [\"HS256\"] }).",
+      "location": {
+        "file": "server.js",
+        "line": 40,
+        "column": 5
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.jwt-verify-without-algorithms",
+      "cwe": "CWE-347",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "fd42d65020dc1c48",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/add-user.ejs",
+        "line": 32,
+        "column": 25
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e0c4584c89ea8417",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 13,
+        "column": 56
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "97b1f3e84e889198",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 15,
+        "column": 29
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "a27e7390a2699900",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/ticket-booking.ejs",
+        "line": 17,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "498f593be33a0ced",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/webmessage-api-token-popup.ejs",
+        "line": 4,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e8e2ae898002edf4",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 22,
+        "column": 22
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "93675847b0580330",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/xss.ejs",
+        "line": 64,
+        "column": 13
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "9ed5a92e35a05f73",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "vuln_react_app/src/MyComponents/React_ref_innerHTML_xss.js",
+        "line": 34,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "cf1df8d2028f4089",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "vuln_react_app/src/MyComponents/React_ref_innerHTML_xss.js",
+        "line": 35,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "55f36e10fe71ca97",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "A non-constant value is written to innerHTML/outerHTML. If it contains user data, any HTML or script in it runs in the page (DOM XSS). Use textContent for text, or clean the HTML first with DOMPurify.sanitize().",
+      "location": {
+        "file": "vuln_react_app/src/MyComponents/React_ref_innerHTML_xss.js",
+        "line": 37,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.xss.inner-html",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    }
+  ]
+}

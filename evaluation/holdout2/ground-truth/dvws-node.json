@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "app": "dvws-node",
+  "repo": "https://github.com/snoopysecurity/dvws-node",
+  "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+  "license": "GPL-3.0",
+  "officialList": "CHALLENGES.md (the official challenge guide)",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once.",
+  "vulnerabilities": [
+    {
+      "id": "DW-01",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "1. SQL Injection",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "1. SQL Injection",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/passphrase.js",
+          "lines": [
+            44,
+            45,
+            58,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-02",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "2. NoSQL Injection",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "2. NoSQL Injection",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/notes.js",
+          "lines": [
+            164,
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-03",
+      "class": "command-injection",
+      "cwe": "CWE-78",
+      "title": "3. OS Command Injection",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "3. OS Command Injection",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/notes.js",
+          "lines": [
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-04",
+      "class": "ssrf",
+      "cwe": "CWE-918",
+      "title": "6. Server-Side Request Forgery",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "6. Server-Side Request Forgery",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/services/xml-rpc/server.js",
+          "lines": [
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-05",
+      "class": "code-injection",
+      "cwe": "CWE-502",
+      "title": "7. Insecure Deserialization (RCE)",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "7. Insecure Deserialization (RCE)",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/passphrase.js",
+          "lines": [
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-06",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "10. Path Traversal",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "10. Path Traversal",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/files.js",
+          "lines": [
+            93,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-07",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-347",
+      "title": "16. Broken Authentication - JWT \"none\" Algorithm",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "16. Broken Authentication - JWT \"none\" Algorithm",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/middleware/auth.js",
+          "lines": [
+            43,
+            50
+          ]
+        },
+        {
+          "file": "src/controllers/files.js",
+          "lines": [
+            11
+          ]
+        },
+        {
+          "file": "src/controllers/passphrase.js",
+          "lines": [
+            26
+          ]
+        },
+        {
+          "file": "src/controllers/notes.js",
+          "lines": [
+            33
+          ]
+        },
+        {
+          "file": "src/controllers/users.js",
+          "lines": [
+            17,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-08",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "17. JWT Secret Key Brute Force (secret \"access\" in the committed .env)",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "17. JWT Secret Key Brute Force (secret \"access\" in the committed .env)",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": ".env",
+          "lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-09",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "20. Open Redirect",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "20. Open Redirect",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/users.js",
+          "lines": [
+            138
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-10",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-942",
+      "title": "23. CORS Misconfiguration",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "23. CORS Misconfiguration",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/passphrase.js",
+          "lines": [
+            14,
+            15
+          ]
+        },
+        {
+          "file": "src/controllers/notes.js",
+          "lines": [
+            20,
+            21
+          ]
+        },
+        {
+          "file": "src/controllers/users.js",
+          "lines": [
+            46,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-11",
+      "class": "prototype-pollution",
+      "cwe": "CWE-1321",
+      "title": "28. Prototype Pollution",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "28. Prototype Pollution",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/files.js",
+          "lines": [
+            15,
+            19,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-12",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "34. GraphQL Arbitrary File Write",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "34. GraphQL Arbitrary File Write",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/graphql/schema.js",
+          "lines": [
+            123,
+            124
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-13",
+      "class": "code-injection",
+      "cwe": "CWE-94",
+      "title": "44. Server-Side Template Injection",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "44. Server-Side Template Injection",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/routes/notes.js",
+          "lines": [
+            25,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-14",
+      "class": "code-injection",
+      "cwe": "CWE-502",
+      "title": "45. Unsafe YAML Supplier Import",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "45. Unsafe YAML Supplier Import",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/integrations.js",
+          "lines": [
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-15",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "46. Cross-Customer Monthly Statement Path Traversal",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "46. Cross-Customer Monthly Statement Path Traversal",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/controllers/integrations.js",
+          "lines": [
+            137,
+            139
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-16",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-347",
+      "title": "56. JWT JKU Key Source Trust",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "56. JWT JKU Key Source Trust",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/middleware/auth.js",
+          "lines": [
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DW-17",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "57. JWT KID Path Traversal",
+      "inScope": true,
+      "official": {
+        "source": "CHALLENGES.md",
+        "item": "57. JWT KID Path Traversal",
+        "url": "https://github.com/snoopysecurity/dvws-node/blob/4221c04f132960a0ccca4bf5aa5f3a9f53172778/CHALLENGES.md"
+      },
+      "locations": [
+        {
+          "file": "src/middleware/auth.js",
+          "lines": [
+            27,
+            28
+          ]
+        }
+      ]
+    }
+  ],
+  "leftOut": [
+    "21a. XML XSS via SOAP: the HTML is only rendered by a client that is not in this repository.",
+    "21b. Content-Type XSS: the response is text/plain; current browsers do not sniff text/plain into HTML. The missing nosniff header is a header issue, not a code-level XSS.",
+    "XXE, XML bomb, XPath, LDAP, SOAP and XML injection, mass assignment, IDOR, access control, CSRF, CRLF, user enumeration, information disclosure, rate limits, GraphQL issues other than the file write, unrestricted upload, business logic and missing headers: outside the 12 classes."
+  ]
+}

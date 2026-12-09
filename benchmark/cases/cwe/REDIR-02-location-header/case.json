@@ -1,0 +1,23 @@
+{
+  "id": "REDIR-02",
+  "set": "cwe",
+  "title": "Location header set from \"returnTo\"",
+  "class": "open-redirect",
+  "cwe": "CWE-601",
+  "owasp2021": "A01:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/601.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?returnTo=cart",
+      "safe": "?returnTo=cart"
+    }
+  }
+}

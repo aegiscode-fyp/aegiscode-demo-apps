@@ -1,0 +1,227 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/apps/dvna",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T18:11:26.392Z",
+  "durationMs": 6707,
+  "findings": [
+    {
+      "findingId": "d5ef61bf7462e201",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_default",
+      "cwe": "CWE-522",
+      "message": "Consider changing the default session cookie name. An attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "178c7a087a68b3c5",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "aa078b69af77e2d5",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_no_maxage",
+      "cwe": "CWE-613",
+      "message": "Session middleware settings: `maxAge` not set. Use it to set expiration date for cookies."
+    },
+    {
+      "findingId": "0af47091a3dc72fc",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_no_path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "c39ecc619c9a59b7",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_no_samesite",
+      "cwe": "CWE-1275",
+      "message": "Default session middleware settings: `sameSite` attribute is not configured to strict or lax. These configurations provides protection against Cross Site Request Forgery attacks."
+    },
+    {
+      "findingId": "5df15a1d7eb03007",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "server.js",
+        "line": 23
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "7bba917d9e15330b",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/app.js",
+        "line": 23
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "ce775e381cde15d3",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "routes/app.js",
+        "line": 37
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "5a2aa0d792b822de",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 188
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "0c55540989721373",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 218
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "b168646e703c6279",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 235
+      },
+      "ruleId": "node_xxe",
+      "cwe": "CWE-611",
+      "message": "User controlled data in XML parsers can result in XML External or Internal Entity (XXE) Processing vulnerabilities"
+    },
+    {
+      "findingId": "d768a0ed4420dde8",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "config/db.js",
+        "line": 1
+      },
+      "ruleId": "sequelize_tls",
+      "cwe": "CWE-319",
+      "message": "The Sequelize connection string indicates that database server does not use TLS. Non TLS connections are susceptible to man in the middle (MITM) attacks.\n"
+    },
+    {
+      "findingId": "21a90ee0402f5b2f",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 51
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "e833262b411da596",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 53
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "16408becdcd22c6f",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 49
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "c5bfb1c96da418e2",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 50
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7bcdf8b3c085b70f",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 52
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "b72a3199543461e3",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 20
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    }
+  ]
+}

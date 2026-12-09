@@ -1,0 +1,31 @@
+{
+  "id": "V002",
+  "set": "osv",
+  "title": "Command-line style options parsed from a request pollute Object.prototype",
+  "class": "prototype-pollution",
+  "cwe": "CWE-1321",
+  "owasp2021": "A08:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "minimist@1.2.0",
+    "advisories": [
+      "GHSA-vh95-rmgr-6w4m",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "advisoryCwes": [
+      "CWE-1321"
+    ],
+    "severity": "CRITICAL",
+    "maxCvss": 9.8,
+    "url": "https://www.npmjs.com/package/minimist/v/1.2.0"
+  },
+  "safeTwin": "minimist@1.2.6 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?args=--verbose=true",
+      "safe": "?args=--verbose=true"
+    }
+  }
+}

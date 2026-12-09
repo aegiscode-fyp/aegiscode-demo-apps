@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-nosql-01-login-operator-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case NOSQL-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

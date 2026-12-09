@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-redir-02-location-header-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case REDIR-02 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}

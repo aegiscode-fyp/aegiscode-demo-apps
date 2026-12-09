@@ -1,0 +1,33 @@
+{
+  "id": "V009",
+  "set": "osv",
+  "title": "Visitor text used as an EJS template (server-side template injection)",
+  "class": "code-injection",
+  "cwe": "CWE-94",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "ejs@3.1.6",
+    "advisories": [
+      "GHSA-ghr5-ch3p-vcr6",
+      "GHSA-phwq-j96m-2c2q"
+    ],
+    "advisoryCwes": [
+      "CWE-1321",
+      "CWE-693",
+      "CWE-74"
+    ],
+    "severity": "CRITICAL",
+    "maxCvss": 9.8,
+    "url": "https://www.npmjs.com/package/ejs/v/3.1.6"
+  },
+  "safeTwin": "ejs@3.1.10 and safe usage",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?greeting=Hello",
+      "safe": "?greeting=Hello"
+    }
+  }
+}

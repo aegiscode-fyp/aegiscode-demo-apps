@@ -1,0 +1,83 @@
+{
+  "engine": "njsscan",
+  "target": "evaluation/holdout2/apps/DVSA",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T21:50:56.778Z",
+  "durationMs": 16104,
+  "findings": [
+    {
+      "findingId": "cb6b3daaa0bf7621",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 35
+      },
+      "ruleId": "generic_error_disclosure",
+      "cwe": "CWE-209",
+      "message": "Error messages with stack traces may expose sensitive information about the application."
+    },
+    {
+      "findingId": "04474f000c75c811",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 44
+      },
+      "ruleId": "generic_error_disclosure",
+      "cwe": "CWE-209",
+      "message": "Error messages with stack traces may expose sensitive information about the application."
+    },
+    {
+      "findingId": "6ee1003789f0df96",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 10
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "8a8f2d2128bc4084",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 11
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "ac820c25c813b970",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "client/src/components/ContactPage.js",
+        "line": 14
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "9d3a5ace8bd30c7f",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "client/src/reducers/shoppingCart.js",
+        "line": 4
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    }
+  ]
+}

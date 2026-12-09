@@ -1,0 +1,352 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/holdout/apps/nodejs-goof",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T20:33:53.547Z",
+  "durationMs": 13182,
+  "findings": [
+    {
+      "findingId": "477ea2b0d2399226",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 42
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "cc2a8b7938794402",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 46
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "73a191debea65bb2",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 57
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "dec8025a56a328e9",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 71
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "8bee16898af613ab",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-code-manual.yml",
+        "line": 11
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "8c189ac699cf97eb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-code-manual.yml",
+        "line": 13
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "4efae92735915e52",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-code.yml",
+        "line": 7
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "44381bc7940f9116",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-code.yml",
+        "line": 8
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "b3346d4cdb13b7a3",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-code.yml",
+        "line": 15
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "5b261cac1abd5274",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-test-sarif.yml",
+        "line": 7
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "0035f3f57b1798bf",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-test-sarif.yml",
+        "line": 8
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "a9c576137395f72e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": ".github/workflows/snyk-test-sarif.yml",
+        "line": 15
+      },
+      "ruleId": "rules.yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    },
+    {
+      "findingId": "937d8c9a9ee702cb",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "Dockerfile",
+        "line": 13
+      },
+      "ruleId": "rules.dockerfile.security.missing-user-entrypoint.missing-user-entrypoint",
+      "cwe": "CWE-269",
+      "message": "By not specifying a USER, a program in the container may run as 'root'. This is a security hazard. If an attacker can control a process running as root, they may have control over the container. Ensure that the last USER in a Dockerfile is a USER other than 'root'."
+    },
+    {
+      "findingId": "c99d80ccfce7d16c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 28
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+      "cwe": "CWE-352",
+      "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+    },
+    {
+      "findingId": "02b263cb322027d4",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "3d1c75b16a707376",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-expires",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+    },
+    {
+      "findingId": "badbee77981f4c6e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-httponly",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `httpOnly` not set. It ensures the cookie is sent only over HTTP(S), not client JavaScript, helping to protect against cross-site scripting attacks."
+    },
+    {
+      "findingId": "30883e09cb6c481b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "app.js",
+        "line": 42
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-cookie-settings.express-cookie-session-no-secure",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "f81b857a8d1a8ec7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "app.js",
+        "line": 43
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-session-hardcoded-secret.express-session-hardcoded-secret",
+      "cwe": "CWE-798",
+      "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+    },
+    {
+      "findingId": "688de938ad2c2870",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "app.js",
+        "line": 86
+      },
+      "ruleId": "rules.problem-based-packs.insecure-transport.js-node.using-http-server.using-http-server",
+      "cwe": "CWE-319",
+      "message": "Checks for any usage of http servers instead of https servers. Encourages the usage of https protocol instead of http, which does not have TLS and is therefore unencrypted. Using http can lead to man-in-the-middle attacks in which the attacker is able to read sensitive information."
+    },
+    {
+      "findingId": "53813c582ba152e7",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 15
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'goof-mongo' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "e395484576375532",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 15
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'goof-mongo' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "e30006a8b8e084ff",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 20
+      },
+      "ruleId": "rules.yaml.docker-compose.security.no-new-privileges.no-new-privileges",
+      "cwe": "CWE-732",
+      "message": "Service 'good-mysql' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+    },
+    {
+      "findingId": "2df5485c8e2d64c0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "docker-compose.yml",
+        "line": 20
+      },
+      "ruleId": "rules.yaml.docker-compose.security.writable-filesystem-service.writable-filesystem-service",
+      "cwe": "CWE-732",
+      "message": "Service 'good-mysql' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+    },
+    {
+      "findingId": "3e672eadc4e6e955",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/admin.ejs",
+        "line": 17
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "a154abb7b5af90f0",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/index.ejs",
+        "line": 20
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "ddbed74123be9e84",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/layout.ejs",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.ejs.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+    },
+    {
+      "findingId": "e85b66e0a71bd47f",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "views/layout.hbs",
+        "line": 12
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "message": "Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "AUTH-01",
+  "set": "cwe",
+  "title": "JWT decoded without verifying the signature",
+  "class": "insecure-auth-config",
+  "cwe": "CWE-347",
+  "owasp2021": "A02:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/347.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "",
+      "safe": ""
+    }
+  }
+}

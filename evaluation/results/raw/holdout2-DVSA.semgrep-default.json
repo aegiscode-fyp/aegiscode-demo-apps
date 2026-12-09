@@ -1,0 +1,232 @@
+{
+  "engine": "semgrep-default",
+  "target": "evaluation/holdout2/apps/DVSA",
+  "tool": {
+    "image": "semgrep/semgrep@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d",
+    "ruleset": {
+      "url": "https://semgrep.dev/c/p/default",
+      "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+      "downloadedAt": "2026-12-08T18:05:21.379Z"
+    }
+  },
+  "startedAt": "2026-12-08T21:49:06.003Z",
+  "durationMs": 28962,
+  "findings": [
+    {
+      "findingId": "170e8dd020fbb3cc",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "CONTENT/AWS/LESSONS/LESSON_07.md",
+        "line": 20
+      },
+      "ruleId": "rules.generic.secrets.security.detected-aws-session-token.detected-aws-session-token",
+      "cwe": "CWE-798",
+      "message": "AWS Session Token detected"
+    },
+    {
+      "findingId": "707b625d35d599a9",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "CONTENT/AWS/LESSONS/LESSON_07.md",
+        "line": 36
+      },
+      "ruleId": "rules.generic.secrets.security.detected-aws-access-key-id-value.detected-aws-access-key-id-value",
+      "cwe": "CWE-798",
+      "message": "AWS Access Key ID Value detected. This is a sensitive credential and should not be hardcoded here. Instead, read this value from an environment variable or keep it in a separate, private file."
+    },
+    {
+      "findingId": "230b91f9c8644a6e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/admin/admin_get_orders.py",
+        "line": 45
+      },
+      "ruleId": "rules.python.lang.security.audit.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "919505780b633a54",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 17
+      },
+      "ruleId": "rules.javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+      "cwe": "CWE-79",
+      "message": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML."
+    },
+    {
+      "findingId": "e792428fcad06d88",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 36
+      },
+      "ruleId": "rules.javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "b947306333d9bd17",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 36
+      },
+      "ruleId": "rules.javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "message": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible."
+    },
+    {
+      "findingId": "a96101ca64c8d231",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/admin/admin_shell.js",
+        "line": 36
+      },
+      "ruleId": "rules.javascript.aws-lambda.security.tainted-eval.tainted-eval",
+      "cwe": "CWE-95",
+      "message": "The `eval()` function evaluates JavaScript code represented as a string. Executing JavaScript from a string is an enormous security risk. It is far too easy for a bad actor to run arbitrary code when you use `eval()`. Ensure evaluated content is not definable by external sources."
+    },
+    {
+      "findingId": "113cb0c458440a05",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/admin/admin_update_orders.py",
+        "line": 51
+      },
+      "ruleId": "rules.python.lang.security.deserialization.avoid-jsonpickle.avoid-jsonpickle",
+      "cwe": "CWE-502",
+      "message": "Avoid using `jsonpickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data using `json` module."
+    },
+    {
+      "findingId": "a70a0e2dea43576d",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 10
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "361fc56ca358f820",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "backend/functions/order-manager/order-manager.js",
+        "line": 11
+      },
+      "ruleId": "rules.javascript.express.security.audit.express-third-party-object-deserialization.express-third-party-object-deserialization",
+      "cwe": "CWE-502",
+      "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+    },
+    {
+      "findingId": "f0dedc1fcd0a3a7b",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "backend/functions/processing/create_receipt.py",
+        "line": 108
+      },
+      "ruleId": "rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "cwe": "CWE-89",
+      "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy provides TextualSQL to easily used prepared statement with named parameters. For complex SQL composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy ORM will be a better option."
+    },
+    {
+      "findingId": "dc5d8d0ba6cd9936",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "backend/functions/processing/create_receipt.py",
+        "line": 108
+      },
+      "ruleId": "rules.python.aws-lambda.security.tainted-sql-string.tainted-sql-string",
+      "cwe": "CWE-89",
+      "message": "Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as Sequelize which will protect your queries."
+    },
+    {
+      "findingId": "4488234821433294",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "backend/functions/processing/feedback_uploads.py",
+        "line": 34
+      },
+      "ruleId": "rules.python.aws-lambda.security.dangerous-system-call.dangerous-system-call",
+      "cwe": "CWE-78",
+      "message": "Detected `os` function with argument tainted by `event` object. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a command injection vulnerability."
+    },
+    {
+      "findingId": "be9c31d7efbd8cff",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "backend/functions/processing/get_cart_total.py",
+        "line": 82
+      },
+      "ruleId": "rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "cwe": "CWE-89",
+      "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy provides TextualSQL to easily used prepared statement with named parameters. For complex SQL composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy ORM will be a better option."
+    },
+    {
+      "findingId": "3dacf433f681ba0c",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "sql-injection",
+      "location": {
+        "file": "backend/functions/processing/get_cart_total.py",
+        "line": 82
+      },
+      "ruleId": "rules.python.aws-lambda.security.tainted-sql-string.tainted-sql-string",
+      "cwe": "CWE-89",
+      "message": "Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as Sequelize which will protect your queries."
+    },
+    {
+      "findingId": "866f6913d6ea7ea5",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "backend/functions/processing/send_receipt_email.py",
+        "line": 78
+      },
+      "ruleId": "rules.python.aws-lambda.security.tainted-html-string.tainted-html-string",
+      "cwe": "CWE-79",
+      "message": "Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure this is safe, check that the HTML is rendered safely. Otherwise, use templates which will safely render HTML instead."
+    },
+    {
+      "findingId": "fad3e4d0b95e690e",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "client/public/index.html",
+        "line": 8
+      },
+      "ruleId": "rules.html.security.audit.missing-integrity.missing-integrity",
+      "cwe": "CWE-353",
+      "message": "This tag is missing an 'integrity' subresource integrity attribute. The 'integrity' attribute allows for the browser to verify that externally hosted files (for example from a CDN) are delivered without unexpected manipulation. Without this attribute, if an attacker can modify the externally hosted resource, this could lead to XSS and other types of attacks. To prevent this, include the base64-encoded cryptographic hash of the resource (file) you’re telling the browser to fetch in the 'integrity' attribute for all externally hosted files."
+    },
+    {
+      "findingId": "bb719cb8caad2e52",
+      "engine": "semgrep-default",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "client/public/index.html",
+        "line": 10
+      },
+      "ruleId": "rules.html.security.audit.missing-integrity.missing-integrity",
+      "cwe": "CWE-353",
+      "message": "This tag is missing an 'integrity' subresource integrity attribute. The 'integrity' attribute allows for the browser to verify that externally hosted files (for example from a CDN) are delivered without unexpected manipulation. Without this attribute, if an attacker can modify the externally hosted resource, this could lead to XSS and other types of attacks. To prevent this, include the base64-encoded cryptographic hash of the resource (file) you’re telling the browser to fetch in the 'integrity' attribute for all externally hosted files."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "app": "nodejs-goof",
+  "commit": "add14ba59e98240d9e00a235dd7d42cd61ae9912",
+  "method": "Each finding that matches no official item was checked by reading the code at the pinned commit, after the blind scan. \"real\" = a genuine weakness in AegisCode's classes that the official list does not name; \"false-positive\" = not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.insecure-auth-config.session-cookie-not-secure|app.js|42": {
+      "verdict": "real",
+      "reason": "express-session is set up with cookie: { path: \"/\" } only, so the session cookie has no Secure flag."
+    },
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|mongoose-db.js|52": {
+      "verdict": "real",
+      "reason": "The seeded admin account has a hard-coded password (SuperSecretPassword), the one the README logs in with."
+    },
+    "aegiscode.javascript.weak-crypto.insecure-random|routes/index.js|330": {
+      "verdict": "real",
+      "reason": "The admin password is generated with Math.random(), which is predictable."
+    },
+    "aegiscode.javascript.prototype-pollution.tainted-deep-merge|routes/index.js|360": {
+      "verdict": "real",
+      "reason": "req.body.message is deep-merged with lodash _.merge into the chat message; the README lists lodash prototype pollution among the exploitable dependencies."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/index.ejs|20": {
+      "verdict": "real",
+      "reason": "Todo content is rendered with marked() and printed with <%- %> unescaped (the marked XSS listed under dependencies)."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/layout.ejs|12": {
+      "verdict": "false-positive",
+      "reason": "<%- body %> inserts the already-rendered page template."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/layout.hbs|12": {
+      "verdict": "false-positive",
+      "reason": "{{{body}}} inserts the already-rendered page template."
+    }
+  }
+}

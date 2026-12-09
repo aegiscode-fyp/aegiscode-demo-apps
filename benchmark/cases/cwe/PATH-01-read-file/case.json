@@ -1,0 +1,23 @@
+{
+  "id": "PATH-01",
+  "set": "cwe",
+  "title": "File name from the query string read with fs.readFile()",
+  "class": "path-traversal",
+  "cwe": "CWE-22",
+  "owasp2021": "A01:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/22.html",
+      "https://owasp.org/www-community/attacks/Path_Traversal"
+    ]
+  },
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?page=shipping.txt",
+      "safe": "?page=shipping.txt"
+    }
+  }
+}

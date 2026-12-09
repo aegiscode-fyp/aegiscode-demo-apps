@@ -1,0 +1,24 @@
+{
+  "id": "XSS-02",
+  "set": "cwe",
+  "title": "Guestbook entry printed with unescaped <%- %> (stored XSS)",
+  "class": "xss",
+  "cwe": "CWE-79",
+  "owasp2021": "A03:2021",
+  "inScope": true,
+  "source": {
+    "basis": "CWE entry and OWASP guidance",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/79.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  "labelledFile": "views/guestbook.ejs",
+  "dast": {
+    "method": "GET",
+    "example": {
+      "vulnerable": "?entry=hello",
+      "safe": "?entry=hello"
+    }
+  }
+}

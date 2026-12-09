@@ -1,0 +1,551 @@
+{
+  "engine": "njsscan",
+  "target": "benchmark",
+  "tool": {
+    "image": "opensecurity/njsscan@sha256:a8059d8dc35f4fddf18e5ec4a00ee9e5f125edf8d6de56a87730bb864ff1210c"
+  },
+  "startedAt": "2026-12-08T18:10:36.011Z",
+  "durationMs": 13263,
+  "findings": [
+    {
+      "findingId": "0b59610a4b658d63",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "cookie_session_default",
+      "cwe": "CWE-522",
+      "message": "Consider changing the default session cookie name. An attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "f725567cf8e78c4e",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "cookie_session_default",
+      "cwe": "CWE-522",
+      "message": "Consider changing the default session cookie name. An attacker can use it to fingerprint the server and target attacks accordingly."
+    },
+    {
+      "findingId": "61be3314f646f5d7",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "922cb9cb7c917684",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "cookie_session_no_domain",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+    },
+    {
+      "findingId": "3361786cd84b9ae0",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "cookie_session_no_maxage",
+      "cwe": "CWE-613",
+      "message": "Session middleware settings: `maxAge` not set. Use it to set expiration date for cookies."
+    },
+    {
+      "findingId": "e39cb2df62d2b08f",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "cookie_session_no_maxage",
+      "cwe": "CWE-613",
+      "message": "Session middleware settings: `maxAge` not set. Use it to set expiration date for cookies."
+    },
+    {
+      "findingId": "62e2b68cd5accdbd",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "cookie_session_no_path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "dcdf2c062c89e1fd",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "cookie_session_no_path",
+      "cwe": "CWE-522",
+      "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+    },
+    {
+      "findingId": "6f8204c43df2b6bb",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "969395d3f0deed13",
+      "engine": "njsscan",
+      "vulnerabilityType": "insecure-auth-config",
+      "location": {
+        "file": "cases/cwe/SECRET-03-session-secret/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "cookie_session_no_secure",
+      "cwe": "CWE-614",
+      "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+    },
+    {
+      "findingId": "3ea0fd9564429830",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-01-eval-calculator/vulnerable/route.js",
+        "line": 8
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "5bfc551539ab1151",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-02-function-filter/vulnerable/route.js",
+        "line": 9
+      },
+      "ruleId": "eval_nodejs",
+      "cwe": "CWE-95",
+      "message": "User controlled data in eval() or similar functions may result in Server Side Injection or Remote Code Injection"
+    },
+    {
+      "findingId": "4df8fc71d7436c14",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/osv/V009-ejs/safe/route.js",
+        "line": 10
+      },
+      "ruleId": "express_lfr_warning",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in express render() function can result in arbitrary file read if hbs templating is used."
+    },
+    {
+      "findingId": "3e70f3595090aaea",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "cases/cwe/PATH-02-download/safe/route.js",
+        "line": 12
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "4765c429e689dcd8",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "cases/cwe/PATH-02-download/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "83fbb03f0ad36bf5",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "cases/cwe/REDIR-01-login-next/safe/route.js",
+        "line": 8
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "f77c23b1676c663e",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "cases/cwe/REDIR-01-login-next/vulnerable/route.js",
+        "line": 9
+      },
+      "ruleId": "express_open_redirect",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in redirect() can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "b8e9604bfd116bf8",
+      "engine": "njsscan",
+      "vulnerabilityType": "open-redirect",
+      "location": {
+        "file": "cases/cwe/REDIR-03-writehead/vulnerable/route.js",
+        "line": 8
+      },
+      "ruleId": "express_open_redirect2",
+      "cwe": "CWE-601",
+      "message": "Untrusted user input in response header('Location') can result in Open Redirect vulnerability. An http parameter may contain a URL value and could cause the web application to redirect the request to the specified URL. By modifying the URL value to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials. Because the server name in the modified link is identical to the original site, phishing attempts have a more trustworthy appearance. Whether this issue poses a vulnerability will be subject to the intended behavior of the application. For example, a search engine might intentionally provide redirects to arbitrary URLs."
+    },
+    {
+      "findingId": "536eb9a9afd569c6",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/safe/route.js",
+        "line": 9
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "e491dc074fe4af82",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-01-reflected-search/vulnerable/route.js",
+        "line": 8
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "9f20b98c6deee1b7",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V009-ejs/safe/route.js",
+        "line": 10
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "9c385746acb91658",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V009-ejs/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "2a66a8e700d090fe",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V023-marked/safe/route.js",
+        "line": 10
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "bfa8714ea2495185",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/osv/V023-marked/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "express_xss",
+      "cwe": "CWE-79",
+      "message": "Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability."
+    },
+    {
+      "findingId": "1d09544a0c0694b8",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "cases/cwe/CMDI-01-ping-exec/vulnerable/route.js",
+        "line": 9
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "76306a4f9d141c59",
+      "engine": "njsscan",
+      "vulnerabilityType": "command-injection",
+      "location": {
+        "file": "cases/cwe/CMDI-02-git-log/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "generic_os_command_exec",
+      "cwe": "CWE-78",
+      "message": "User controlled data in 'child_process.exec()' can result in Remote OS Command Execution."
+    },
+    {
+      "findingId": "2b2f0d5396b19515",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "generic_path_traversal",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in createReadStream()/readFile()/readFileSync()/readFileAsync() can end up in Directory Traversal Attack. A Directory Traversal Attack (also known as Path Traversal Attack) is a type of security vulnerability that occurs when an attacker is able to access files or directories on a server that are outside the intended directory structure. This attack leverages insufficient validation or sanitization of user inputs in applications that interact with the file system. Strictly validate user inputs. Ensure that user-supplied paths do not include sequences like ../ or ..\\\\ that could traverse directories. In Node.js, use the path module to safely handle and resolve file paths. The path.normalize() function can be used to ensure that paths do not go outside the intended directory."
+    },
+    {
+      "findingId": "98ee817bd87d488a",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "generic_path_traversal",
+      "cwe": "CWE-23",
+      "message": "Untrusted user input in createReadStream()/readFile()/readFileSync()/readFileAsync() can end up in Directory Traversal Attack. A Directory Traversal Attack (also known as Path Traversal Attack) is a type of security vulnerability that occurs when an attacker is able to access files or directories on a server that are outside the intended directory structure. This attack leverages insufficient validation or sanitization of user inputs in applications that interact with the file system. Strictly validate user inputs. Ensure that user-supplied paths do not include sequences like ../ or ..\\\\ that could traverse directories. In Node.js, use the path module to safely handle and resolve file paths. The path.normalize() function can be used to ensure that paths do not go outside the intended directory."
+    },
+    {
+      "findingId": "4707f78ffeedad71",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
+        "line": 5
+      },
+      "ruleId": "hardcoded_jwt_secret",
+      "cwe": "CWE-798",
+      "message": "Hardcoded JWT secret was found. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "661b049cc82d49b1",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/safe/route.js",
+        "line": 11
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "a3c93fbd94a1de9d",
+      "engine": "njsscan",
+      "vulnerabilityType": "path-traversal",
+      "location": {
+        "file": "cases/cwe/PATH-01-read-file/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "join_resolve_path_traversal",
+      "cwe": "CWE-22",
+      "message": "Path constructed with user input can result in Path Traversal. Ensure that user input does not reach `join()` or `resolve()`. "
+    },
+    {
+      "findingId": "1f3bf9d27c1ca142",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/osv/V006-node-serialize/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "node_deserialize",
+      "cwe": "CWE-502",
+      "message": "User controlled data in 'unserialize()' or 'deserialize()' function can result in Object Injection or Remote Code Injection."
+    },
+    {
+      "findingId": "f92032dd2fea3245",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "cases/cwe/CRYPTO-02-reset-token/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "f92032dd2fea3245",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "cases/cwe/CRYPTO-02-reset-token/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "node_insecure_random_generator",
+      "cwe": "CWE-327",
+      "message": "crypto.pseudoRandomBytes()/Math.random() is a cryptographically weak random number generator."
+    },
+    {
+      "findingId": "626eaf48af8265c5",
+      "engine": "njsscan",
+      "vulnerabilityType": "weak-crypto",
+      "location": {
+        "file": "cases/cwe/CRYPTO-01-md5-password/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "node_md5",
+      "cwe": "CWE-327",
+      "message": "MD5 is a a weak hash which is known to have collision. Use a strong hashing function."
+    },
+    {
+      "findingId": "f45dcc74e80c5721",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/safe/route.js",
+        "line": 15
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "d300811892cc0dd5",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "cases/cwe/NOSQL-01-login-operator/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "node_nosqli_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in findOne() function can result in NoSQL Injection."
+    },
+    {
+      "findingId": "0768a2e4317c4e96",
+      "engine": "njsscan",
+      "vulnerabilityType": "nosql-injection",
+      "location": {
+        "file": "cases/cwe/NOSQL-02-where-js/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "node_nosqli_js_injection",
+      "cwe": "CWE-943",
+      "message": "Untrusted user input in MongoDB $where operator can result in NoSQL JavaScript Injection."
+    },
+    {
+      "findingId": "6fc2bc08fae73aab",
+      "engine": "njsscan",
+      "vulnerabilityType": "hardcoded-secret",
+      "location": {
+        "file": "cases/cwe/SECRET-01-jwt-key/vulnerable/route.js",
+        "line": 8
+      },
+      "ruleId": "node_secret",
+      "cwe": "CWE-798",
+      "message": "A hardcoded secret is identified. Store it properly in an environment variable."
+    },
+    {
+      "findingId": "c41cfd1175ab801f",
+      "engine": "njsscan",
+      "vulnerabilityType": "ssrf",
+      "location": {
+        "file": "cases/cwe/SSRF-03-webhook-axios/vulnerable/route.js",
+        "line": 10
+      },
+      "ruleId": "node_ssrf",
+      "cwe": "CWE-918",
+      "message": "User controlled URL in http client libraries can result in Server Side Request Forgery (SSRF)."
+    },
+    {
+      "findingId": "7e3d0ccf9edf7c2a",
+      "engine": "njsscan",
+      "vulnerabilityType": "ssrf",
+      "location": {
+        "file": "cases/osv/V041-axios/vulnerable/route.js",
+        "line": 11
+      },
+      "ruleId": "node_ssrf",
+      "cwe": "CWE-918",
+      "message": "User controlled URL in http client libraries can result in Server Side Request Forgery (SSRF)."
+    },
+    {
+      "findingId": "fa596c7d10fd8d59",
+      "engine": "njsscan",
+      "vulnerabilityType": "other",
+      "location": {
+        "file": "cases/cwe/CODE-01-eval-calculator/safe/route.js",
+        "line": 9
+      },
+      "ruleId": "regex_dos",
+      "cwe": "CWE-185",
+      "message": "Ensure that the regex used to compare with user supplied input is safe from regular expression denial of service."
+    },
+    {
+      "findingId": "30045f9cc0664d95",
+      "engine": "njsscan",
+      "vulnerabilityType": "code-injection",
+      "location": {
+        "file": "cases/cwe/CODE-03-vm-rules/vulnerable/route.js",
+        "line": 12
+      },
+      "ruleId": "vm_code_injection",
+      "cwe": "CWE-94",
+      "message": "Untrusted user input reaching `vm` can result in code injection."
+    },
+    {
+      "findingId": "0d23af87076d5e20",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-02-ejs-unescaped/case.json",
+        "line": 4
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    },
+    {
+      "findingId": "7d3e487e8e491ef8",
+      "engine": "njsscan",
+      "vulnerabilityType": "xss",
+      "location": {
+        "file": "cases/cwe/XSS-02-ejs-unescaped/vulnerable/views/guestbook.ejs",
+        "line": 6
+      },
+      "ruleId": "ejs_ect_template",
+      "cwe": "CWE-79",
+      "message": "The EJS/ECT template has an unescaped variable. Untrusted user input passed to this variable results in Cross Site Scripting (XSS)."
+    }
+  ]
+}

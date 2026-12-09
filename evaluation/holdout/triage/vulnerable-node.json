@@ -1,0 +1,27 @@
+{
+  "app": "vulnerable-node",
+  "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+  "method": "Each finding that matches no official item was checked by reading the code at the pinned commit, after the blind scan. \"real\" = a genuine weakness in AegisCode's classes that the official list does not name; \"false-positive\" = not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.hardcoded-secret.connection-string-password|docker-compose.yml|46": {
+      "verdict": "real",
+      "reason": "The database URL with its password (nodebazaar:nodebazaar) is written in the compose file."
+    },
+    "aegiscode.javascript.sql-injection.string-built-query|model/db.js|114": {
+      "verdict": "real",
+      "reason": "updateProfile() puts the keys of req.body (routes/account.js:30) into the UPDATE as column names, so a crafted key changes the SQL. The official list names only the mass assignment here."
+    },
+    "aegiscode.javascript.path-traversal.tainted-fs-path|routes/progress.js|67": {
+      "verdict": "false-positive",
+      "reason": "The file name must be one of the allow-listed DOC_FILES values (checked with includes() on line 63)."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/layout.ejs|36": {
+      "verdict": "false-positive",
+      "reason": "<%- body %> inserts the already-rendered page template, as the layout pattern intends."
+    },
+    "aegiscode.javascript.xss.template-unescaped-output|views/products.ejs|14": {
+      "verdict": "real",
+      "reason": "The search term q is printed with <%- %> (reflected XSS); the official list names only the stored XSS."
+    }
+  }
+}

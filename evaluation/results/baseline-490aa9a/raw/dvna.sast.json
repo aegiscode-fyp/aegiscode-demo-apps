@@ -1,0 +1,394 @@
+{
+  "engine": "SAST",
+  "target": "evaluation/apps/dvna",
+  "aegiscode": {
+    "commit": "490aa9ae536b239fa88edc4e28d628fca6267313",
+    "dirty": false,
+    "sastRules": 56
+  },
+  "startedAt": "2026-12-08T15:01:58.460Z",
+  "durationMs": 3049,
+  "warnings": [],
+  "findings": [
+    {
+      "findingId": "852ccd7c8c8e94c7",
+      "engine": "SAST",
+      "vulnerabilityType": "sql-injection",
+      "severity": "critical",
+      "message": "User input from the request reaches a SQL query. An attacker can change the query (SQL injection) and read or modify the whole database. Pass the value as a query parameter instead, e.g. db.query(\"SELECT * FROM users WHERE id = ?\", [id]), or PostgreSQL's numbered placeholders.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 11,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.sql-injection.tainted-query",
+      "cwe": "CWE-89",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "92f7be45cc1804f9",
+      "engine": "SAST",
+      "vulnerabilityType": "command-injection",
+      "severity": "high",
+      "message": "A shell command is built from variables and run with exec()/execSync(). If any part comes from a user, file name or other untrusted source, an attacker can inject extra commands. Use execFile()/spawn() with an argument array instead.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 39,
+        "column": 2
+      },
+      "ruleId": "aegiscode.javascript.command-injection.exec-non-literal",
+      "cwe": "CWE-78",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "872970551de2850a",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 85,
+        "column": 19
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "49af8863e5caa021",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 107,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "53933f5997613d6f",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 145,
+        "column": 15
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ecd676efd0472c1e",
+      "engine": "SAST",
+      "vulnerabilityType": "open-redirect",
+      "severity": "medium",
+      "message": "The response redirects to a URL taken from the request (e.g. ?next=...). An attacker can send users a link to your site that forwards them to a phishing page. Redirect only to relative paths you check (starting with a single \"/\"), or to entries of an allow-list.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 188,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.open-redirect.tainted-redirect",
+      "cwe": "CWE-601",
+      "confidence": "high",
+      "owasp": [
+        "A01:2021",
+        "A01:2025"
+      ]
+    },
+    {
+      "findingId": "1eb7624e2c2b66ff",
+      "engine": "SAST",
+      "vulnerabilityType": "code-injection",
+      "severity": "critical",
+      "message": "Data is deserialized with a library that can rebuild functions (node-serialize, funcster or cryo). A crafted payload makes it run code on the server (remote code execution). Store data as plain JSON and read it with JSON.parse() instead.",
+      "location": {
+        "file": "core/appHandler.js",
+        "line": 218,
+        "column": 18
+      },
+      "ruleId": "aegiscode.javascript.code-injection.unsafe-deserialization",
+      "cwe": "CWE-502",
+      "confidence": "high",
+      "owasp": [
+        "A08:2021",
+        "A08:2025"
+      ]
+    },
+    {
+      "findingId": "7c1caae2cae25099",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/authHandler.js",
+        "line": 21,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "ec5862aaadcaec94",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/authHandler.js",
+        "line": 43,
+        "column": 16
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "468271623547009c",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "core/authHandler.js",
+        "line": 49,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "35fd184b844b9078",
+      "engine": "SAST",
+      "vulnerabilityType": "nosql-injection",
+      "severity": "high",
+      "message": "Request data is used as a MongoDB/Mongoose query filter without converting it to a plain value. A JSON body like {\"password\": {\"$ne\": null}} turns the check into \"any password\" and bypasses login (operator injection). Convert values with String() / Number(), validate the body with a schema, or use mongo-sanitize.",
+      "location": {
+        "file": "core/authHandler.js",
+        "line": 72,
+        "column": 17
+      },
+      "ruleId": "aegiscode.javascript.nosql-injection.tainted-query-filter",
+      "cwe": "CWE-943",
+      "confidence": "high",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "37aa6c28d2677f8f",
+      "engine": "SAST",
+      "vulnerabilityType": "weak-crypto",
+      "severity": "medium",
+      "message": "MD5 / SHA-1 (or another broken hash) is used. Collisions can be produced for these algorithms, so they must not protect passwords, signatures, tokens or file integrity. Use SHA-256 or better, and bcrypt/scrypt/argon2 for passwords.",
+      "location": {
+        "file": "core/authHandler.js",
+        "line": 78,
+        "column": 28
+      },
+      "ruleId": "aegiscode.javascript.weak-crypto.weak-hash",
+      "cwe": "CWE-328",
+      "confidence": "medium",
+      "owasp": [
+        "A02:2021",
+        "A04:2025"
+      ]
+    },
+    {
+      "findingId": "53124137376ac558",
+      "engine": "SAST",
+      "vulnerabilityType": "hardcoded-secret",
+      "severity": "high",
+      "message": "The session or cookie-signing secret is written in the source code. Anyone who sees it can forge session cookies and take over accounts. Load it from the environment (process.env.SESSION_SECRET) and use a long random value.",
+      "location": {
+        "file": "server.js",
+        "line": 23,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.hardcoded-secret.session-literal-secret",
+      "cwe": "CWE-798",
+      "confidence": "high",
+      "owasp": [
+        "A07:2021",
+        "A07:2025"
+      ]
+    },
+    {
+      "findingId": "ad9fb395f35de43b",
+      "engine": "SAST",
+      "vulnerabilityType": "insecure-auth-config",
+      "severity": "medium",
+      "message": "A session or auth cookie is set with httpOnly: false or secure: false. Without httpOnly any XSS can steal the cookie; without secure it is sent over plain HTTP where it can be sniffed. Set httpOnly: true, secure: true and sameSite: \"lax\" (or \"strict\").",
+      "location": {
+        "file": "server.js",
+        "line": 23,
+        "column": 9
+      },
+      "ruleId": "aegiscode.javascript.insecure-auth-config.insecure-cookie-flags",
+      "cwe": "CWE-614",
+      "confidence": "high",
+      "owasp": [
+        "A05:2021",
+        "A02:2025"
+      ]
+    },
+    {
+      "findingId": "d2f41aecd19f3d52",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 20,
+        "column": 71
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "117f8e66d8b880ce",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 49,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "e085a655de1872b4",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 50,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "c40e6f97486c6805",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 51,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "1bdb5e5a66e8989a",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 52,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    },
+    {
+      "findingId": "11cab534b69857e7",
+      "engine": "SAST",
+      "vulnerabilityType": "xss",
+      "severity": "medium",
+      "message": "This template prints a value without HTML escaping (EJS <%- %>, Handlebars {{{ }}}, Pug != or !{}, Vue v-html, Svelte {@html}). If the value contains user data, scripts in it run in the page (XSS). Use the escaping form instead (<%= %>, {{ }}, =, #{}, {{ }} text, plain {value}).",
+      "location": {
+        "file": "views/app/products.ejs",
+        "line": 53,
+        "column": 21
+      },
+      "ruleId": "aegiscode.javascript.xss.template-unescaped-output",
+      "cwe": "CWE-79",
+      "confidence": "medium",
+      "owasp": [
+        "A03:2021",
+        "A05:2025"
+      ]
+    }
+  ]
+}

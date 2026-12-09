@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "app": "dvna",
+  "repo": "https://github.com/appsecco/dvna",
+  "commit": "9ba473add536f66ac9007966acb2a775dd31277a",
+  "license": "MIT",
+  "officialList": "docs/solution/*.md (the official solutions guide)",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once, however many lines it has.",
+  "vulnerabilities": [
+    {
+      "id": "DV-01",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "User search query built from the login field",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A1 Injection: SQL Injection"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/appHandler.js#L11"
+      },
+      "locations": [
+        {
+          "file": "core/appHandler.js",
+          "lines": [
+            10,
+            11
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-02",
+      "class": "command-injection",
+      "cwe": "CWE-78",
+      "title": "Ping tool runs exec() with the address appended",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A1 Injection: Command Injection"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/appHandler.js#L39"
+      },
+      "locations": [
+        {
+          "file": "core/appHandler.js",
+          "lines": [
+            39
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-03",
+      "class": "weak-crypto",
+      "cwe": "CWE-640",
+      "title": "Password-reset token is md5(username), so anyone can compute it",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A2 Broken Authentication: Insecure Reset Password"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/authHandler.js#L49"
+      },
+      "locations": [
+        {
+          "file": "core/authHandler.js",
+          "lines": [
+            49,
+            78
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-04",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "Session secret is the tutorial value \"keyboard cat\"",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A2 Broken Authentication: Insecure Session Secret"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/server.js#L24"
+      },
+      "locations": [
+        {
+          "file": "server.js",
+          "lines": [
+            24
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-05",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Search term printed with <%- %> (reflected XSS)",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A7 XSS: Reflected XSS in Search Query"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/views/app/products.ejs#L20"
+      },
+      "locations": [
+        {
+          "file": "views/app/products.ejs",
+          "lines": [
+            20
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-06",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Product fields printed with <%- %> (stored XSS)",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A7 XSS: Stored XSS in Product Listing"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/views/app/products.ejs#L49"
+      },
+      "locations": [
+        {
+          "file": "views/app/products.ejs",
+          "lines": [
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-07",
+      "class": "code-injection",
+      "cwe": "CWE-502",
+      "title": "Legacy bulk import revives uploads with node-serialize",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A8 Insecure Deserialization"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/appHandler.js#L218"
+      },
+      "locations": [
+        {
+          "file": "core/appHandler.js",
+          "lines": [
+            218
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-08",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "Redirect endpoint sends the user to the url parameter",
+      "inScope": true,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "AX Unvalidated Redirects and Forwards"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/appHandler.js#L188"
+      },
+      "locations": [
+        {
+          "file": "core/appHandler.js",
+          "lines": [
+            188
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "DV-09",
+      "class": "code-injection",
+      "cwe": "CWE-94",
+      "title": "Calculator passes input to mathjs.eval() of a version with a known RCE",
+      "inScope": false,
+      "official": {
+        "source": "solution doc",
+        "items": [
+          "A9 Using Components with Known Vulnerabilities: mathjs"
+        ],
+        "url": "https://github.com/appsecco/dvna/blob/9ba473add536f66ac9007966acb2a775dd31277a/core/appHandler.js#L197"
+      },
+      "locations": [
+        {
+          "file": "core/appHandler.js",
+          "lines": [
+            197
+          ],
+          "role": "sink"
+        }
+      ],
+      "note": "Out of scope: the official guide files this under Using Components with Known Vulnerabilities; a dependency scanner reports the mathjs version."
+    }
+  ]
+}

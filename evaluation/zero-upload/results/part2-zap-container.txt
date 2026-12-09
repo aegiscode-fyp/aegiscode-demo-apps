@@ -1,0 +1,1 @@
+bridge ["-cmd","-silent","-autorun","/zap/wrk/plan.yaml"]

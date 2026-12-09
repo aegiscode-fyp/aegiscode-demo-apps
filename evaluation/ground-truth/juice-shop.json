@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "app": "juice-shop",
+  "repo": "https://github.com/juice-shop/juice-shop",
+  "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+  "version": "20.5.0",
+  "license": "MIT",
+  "officialList": "data/static/challenges.yml (challenge list) and \"vuln-code-snippet vuln-line\" markers in the source",
+  "matching": "A vulnerability is found when a finding of the same class lies within 2 lines of any of its locations. Each vulnerability counts once, however many lines it has.",
+  "vulnerabilities": [
+    {
+      "id": "JS-01",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "Login query built from email and password",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "loginAdminChallenge",
+          "loginBenderChallenge",
+          "loginJimChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/login.ts#L34"
+      },
+      "locations": [
+        {
+          "file": "routes/login.ts",
+          "lines": [
+            34
+          ],
+          "role": "official marker"
+        }
+      ]
+    },
+    {
+      "id": "JS-02",
+      "class": "sql-injection",
+      "cwe": "CWE-89",
+      "title": "Product search query built from the search term",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "unionSqlInjectionChallenge",
+          "dbSchemaChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/search.ts#L23"
+      },
+      "locations": [
+        {
+          "file": "routes/search.ts",
+          "lines": [
+            23
+          ],
+          "role": "official marker"
+        }
+      ]
+    },
+    {
+      "id": "JS-03",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Review update filter taken from the request, applied to many documents",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "noSqlReviewsChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/updateProductReviews.ts#L18"
+      },
+      "locations": [
+        {
+          "file": "routes/updateProductReviews.ts",
+          "lines": [
+            18,
+            20
+          ],
+          "role": "official marker"
+        }
+      ]
+    },
+    {
+      "id": "JS-04",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Product id pasted into a $where expression",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "noSqlCommandChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/showProductReviews.ts#L36"
+      },
+      "locations": [
+        {
+          "file": "routes/showProductReviews.ts",
+          "lines": [
+            36
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-05",
+      "class": "nosql-injection",
+      "cwe": "CWE-943",
+      "title": "Order id pasted into a $where expression",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "noSqlOrdersChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/trackOrder.ts#L18"
+      },
+      "locations": [
+        {
+          "file": "routes/trackOrder.ts",
+          "lines": [
+            18
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-06",
+      "class": "code-injection",
+      "cwe": "CWE-94",
+      "title": "B2B order lines evaluated with notevil inside node:vm",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "rceChallenge",
+          "rceOccupyChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/b2bOrder.ts#L23"
+      },
+      "locations": [
+        {
+          "file": "routes/b2bOrder.ts",
+          "lines": [
+            23
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-07",
+      "class": "code-injection",
+      "cwe": "CWE-95",
+      "title": "Username of the form #{...} passed to eval()",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "sstiChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/userProfile.ts#L65"
+      },
+      "locations": [
+        {
+          "file": "routes/userProfile.ts",
+          "lines": [
+            65
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-08",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Search term trusted as HTML in the search page (DOM XSS)",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "localXssChallenge",
+          "xssBonusChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/search-result/search-result.component.ts#L146"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/search-result/search-result.component.ts",
+          "lines": [
+            146
+          ],
+          "role": "official marker"
+        }
+      ]
+    },
+    {
+      "id": "JS-09",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Product description trusted as HTML (API-only persisted XSS)",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "restfulXssChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/search-result/search-result.component.ts#L113"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/search-result/search-result.component.ts",
+          "lines": [
+            113
+          ],
+          "role": "official marker"
+        }
+      ]
+    },
+    {
+      "id": "JS-10",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Order id from the URL trusted as HTML on the tracking page (reflected XSS)",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "reflectedXssChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/track-result/track-result.component.ts#L49"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/track-result/track-result.component.ts",
+          "lines": [
+            49
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-11",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "User email trusted as HTML in the admin page (persisted XSS)",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "persistedXssUserChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/administration/administration.component.ts#L74"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/administration/administration.component.ts",
+          "lines": [
+            74
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-12",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Stored True-Client-IP header trusted as HTML (HTTP-header XSS)",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "httpHeaderXssChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/last-login-ip/last-login-ip.component.ts#L40"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/last-login-ip/last-login-ip.component.ts",
+          "lines": [
+            40
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-13",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Username inserted into the profile Pug template source",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "usernameXssChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/userProfile.ts#L73"
+      },
+      "locations": [
+        {
+          "file": "routes/userProfile.ts",
+          "lines": [
+            73
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-14",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Subtitle file content inserted into a script tag of the video page",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "videoXssChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/videoHandler.ts#L71"
+      },
+      "locations": [
+        {
+          "file": "routes/videoHandler.ts",
+          "lines": [
+            71
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-15",
+      "class": "xss",
+      "cwe": "CWE-79",
+      "title": "Feedback comments trusted as HTML in the about and admin pages",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "persistedXssFeedbackChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/about/about.component.ts#L120"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/about/about.component.ts",
+          "lines": [
+            120
+          ],
+          "role": "sink"
+        },
+        {
+          "file": "frontend/src/app/administration/administration.component.ts",
+          "lines": [
+            92
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-16",
+      "class": "open-redirect",
+      "cwe": "CWE-601",
+      "title": "Redirect allow-list checked with url.includes(), so any URL containing an allowed one passes",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "redirectChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/lib/insecurity.ts#L136"
+      },
+      "locations": [
+        {
+          "file": "lib/insecurity.ts",
+          "lines": [
+            136
+          ],
+          "role": "official marker"
+        },
+        {
+          "file": "routes/redirect.ts",
+          "lines": [
+            18
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-17",
+      "class": "ssrf",
+      "cwe": "CWE-918",
+      "title": "Profile image downloaded from any URL the user gives",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "ssrfChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/profileImageUrlUpload.ts#L24"
+      },
+      "locations": [
+        {
+          "file": "routes/profileImageUrlUpload.ts",
+          "lines": [
+            24
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-18",
+      "class": "path-traversal",
+      "cwe": "CWE-22",
+      "title": "Zip entries written by their own names after a check that does not stop \"../\" (Zip Slip)",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "fileWriteChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/routes/fileUpload.ts#L34"
+      },
+      "locations": [
+        {
+          "file": "routes/fileUpload.ts",
+          "lines": [
+            31,
+            34
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-19",
+      "class": "weak-crypto",
+      "cwe": "CWE-916",
+      "title": "Passwords stored as unsalted MD5",
+      "inScope": true,
+      "official": {
+        "source": "vuln-code-snippet",
+        "items": [
+          "weakPasswordChallenge",
+          "weirdCryptoChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/models/user.ts#L73"
+      },
+      "locations": [
+        {
+          "file": "models/user.ts",
+          "lines": [
+            73
+          ],
+          "role": "official marker"
+        },
+        {
+          "file": "lib/insecurity.ts",
+          "lines": [
+            41
+          ],
+          "role": "root cause"
+        }
+      ]
+    },
+    {
+      "id": "JS-20",
+      "class": "hardcoded-secret",
+      "cwe": "CWE-798",
+      "title": "Valid testing credentials hard-coded in the login page",
+      "inScope": true,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "exposedCredentialsChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/frontend/src/app/login/login.component.ts#L73"
+      },
+      "locations": [
+        {
+          "file": "frontend/src/app/login/login.component.ts",
+          "lines": [
+            73
+          ],
+          "role": "sink"
+        }
+      ]
+    },
+    {
+      "id": "JS-21",
+      "class": "insecure-auth-config",
+      "cwe": "CWE-347",
+      "title": "JWTs verified without an algorithm list, with an old express-jwt/jsonwebtoken that accepts alg \"none\"",
+      "inScope": false,
+      "official": {
+        "source": "challenge",
+        "items": [
+          "jwtUnsignedChallenge",
+          "jwtForgedChallenge"
+        ],
+        "url": "https://github.com/juice-shop/juice-shop/blob/bbcf269708853b5b0456566e66f812e9104117cc/lib/insecurity.ts#L52"
+      },
+      "locations": [
+        {
+          "file": "lib/insecurity.ts",
+          "lines": [
+            52,
+            55,
+            189
+          ],
+          "role": "sink"
+        }
+      ],
+      "note": "Out of scope: Juice Shop files this under Vulnerable Components; the flaw is in the old library versions, which a dependency scanner reports."
+    }
+  ]
+}

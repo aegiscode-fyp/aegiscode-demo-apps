@@ -1,0 +1,10 @@
+{
+  "name": "bench-cwe-sqli-01-login-concat-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case SQLI-01 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "sqlite3": "6.0.1"
+  }
+}

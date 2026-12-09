@@ -1,0 +1,19 @@
+{
+  "app": "nodegoat",
+  "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+  "method": "Each finding that matches no item of the official list was checked by reading the code at the pinned commit. \"real\" means a genuine weakness in AegisCode's class that the official list does not name; \"false-positive\" means the flagged code is not exploitable, with the reason.",
+  "findings": {
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|config/env/all.js|8": {
+      "verdict": "real",
+      "reason": "Session cookie secret is a hard-coded literal."
+    },
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|config/env/development.js|6": {
+      "verdict": "real",
+      "reason": "ZAP API key is hard-coded in the source."
+    },
+    "aegiscode.javascript.hardcoded-secret.credential-assignment|config/env/test.js|6": {
+      "verdict": "real",
+      "reason": "ZAP API key is hard-coded in the source."
+    }
+  }
+}

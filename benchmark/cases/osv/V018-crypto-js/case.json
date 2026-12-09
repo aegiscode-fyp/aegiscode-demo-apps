@@ -1,0 +1,32 @@
+{
+  "id": "V018",
+  "set": "osv",
+  "title": "Passwords hashed with one PBKDF2 iteration and a fixed salt",
+  "class": "weak-crypto",
+  "cwe": "CWE-916",
+  "owasp2021": "A02:2021",
+  "inScope": true,
+  "source": {
+    "database": "OSV.dev / GitHub Advisory Database",
+    "package": "crypto-js@3.3.0",
+    "advisories": [
+      "GHSA-rg76-677x-56q9",
+      "GHSA-xwcq-pm8m-c4vf"
+    ],
+    "advisoryCwes": [
+      "CWE-327",
+      "CWE-328",
+      "CWE-331",
+      "CWE-334",
+      "CWE-338",
+      "CWE-916"
+    ],
+    "severity": "CRITICAL",
+    "maxCvss": 9.1,
+    "url": "https://www.npmjs.com/package/crypto-js/v/3.3.0"
+  },
+  "safeTwin": "safe usage without the library",
+  "note": "The safe twin uses Node crypto with 600,000 iterations and a random salt.",
+  "dast": null,
+  "dastNote": "POST route with a JSON or binary body; a crawler cannot discover it without an API description."
+}

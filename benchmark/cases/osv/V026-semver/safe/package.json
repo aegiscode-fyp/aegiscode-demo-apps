@@ -1,0 +1,10 @@
+{
+  "name": "bench-osv-v026-semver-safe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case V026 (safe). Safe twin; localhost only.",
+  "main": "route.js",
+  "dependencies": {
+    "semver": "5.7.2"
+  }
+}

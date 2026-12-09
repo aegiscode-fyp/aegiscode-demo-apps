@@ -1,0 +1,8 @@
+{
+  "name": "bench-cwe-nosql-03-filter-object-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisCode Benchmark case NOSQL-03 (vulnerable). Deliberately insecure; localhost only.",
+  "main": "route.js",
+  "dependencies": {}
+}
